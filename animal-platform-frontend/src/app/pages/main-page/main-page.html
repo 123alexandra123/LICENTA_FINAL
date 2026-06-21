@@ -1,0 +1,630 @@
+﻿<app-navbar></app-navbar>
+
+
+<section id="home" class="hero-section">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">🐾 AnimalCare Platform</h1>
+    <p class="hero-subtitle">A modern home for shelters, vets & adopters</p>
+  </div>
+
+  <div class="floating-shapes">
+    <span class="shape"></span>
+    <span class="shape"></span>
+    <span class="shape"></span>
+    <span class="shape"></span>
+  </div>
+</section>
+
+
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="inner-line"></div>
+    <h2 class="section-title">About Us</h2>
+    <p class="section-subtitle">Dedicated to caring for animals in need</p>
+
+    <div class="about-content">
+      <div class="about-text">
+        <p>We're a passionate team dedicated to creating a better world for animals. Our integrated platform connects shelters, veterinarians, and adopters to ensure every pet gets the love and care they deserve.</p>
+        <p>With years of experience in animal welfare, we've built a comprehensive system that streamlines animal care, medical records, and adoption processes. Through cutting-edge technology and compassionate care, we empower animal welfare organizations to manage their operations efficiently while matching animals with the perfect homes.</p>
+        <p>Join us in making a difference in the lives of countless animals who deserve a second chance at happiness.</p>
+      </div>
+
+      <div class="about-image">
+        <img src="/ABOUT_US_2.jpg" alt="Team caring for animals">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="features" class="features-section">
+  <div class="container">
+    <div class="inner-line"></div>
+    <h2 class="section-title">Features</h2>
+    <p class="section-subtitle">Everything you need for comprehensive animal care - from shelter management and veterinary records to AI-powered diagnostics and community-driven adoption services. Our platform brings together all the tools needed to ensure the best care for every animal.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🏠</div>
+        <h3>Shelter Management</h3>
+        <p>Organize, track and manage animals efficiently within your shelter with our comprehensive management system.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🩺</div>
+        <h3>Veterinary Module</h3>
+        <p>Integrated health records and treatment tracking for each animal with complete medical history.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Assistant</h3>
+        <p>Smart diagnosis suggestions and health recommendations powered by advanced Artificial Intelligence.</p>
+      </div>
+
+      <div class="feature-card">
+  <div class="feature-icon">🗨️</div>
+  <h3>Community & Communication</h3>
+  <p>Facilitate interaction between shelters, veterinarians, and adopters through an integrated chat and comments system right in the platform.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">❤️</div>
+        <h3>Adoption Portal</h3>
+        <p>Connect loving families with animals in need through our intuitive adoption matching system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="inner-line"></div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Comprehensive solutions for animal welfare</p>
+
+    <div class="services-grid">
+      <div class="service-item">
+        <img src="poza_services1.jpg" alt="Animal Care">
+        <div class="service-content">
+          <h3>Animal Care</h3>
+          <p>Professional veterinary care and daily animal welfare management with experienced staff.</p>
+          <ul>
+            <li>24/7 Medical monitoring</li>
+            <li>Nutrition planning</li>
+            <li>Exercise programs</li>
+            <li>Behavioral assessment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <img src="poza_services2_3.jpg" alt="Adoption Services">
+        <div class="service-content">
+          <h3>Adoption Services</h3>
+          <p>Connecting animals with loving families through our comprehensive adoption program.</p>
+          <ul>
+            <li>Pre-adoption counseling</li>
+            <li>Family matching</li>
+            <li>Post-adoption support</li>
+            <li>Home visits</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <img src="poza_services3.jpg" alt="Training Programs">
+        <div class="service-content">
+          <h3>Training Programs</h3>
+          <p>Professional training services for both animals and their new families.</p>
+          <ul>
+            <li>Basic obedience training</li>
+            <li>Socialization programs</li>
+            <li>Behavioral rehabilitation</li>
+            <li>Owner education</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="free-guides" class="free-guides-section">
+      <div class="guides-header">
+        <h3>Try Our Free Guides</h3>
+        <p>Download our expert guides to help you care for and understand your animals better</p>
+      </div>
+
+      <div class="guides-grid">
+        <div class="guide-card">
+          <div class="guide-icon">🧪</div>
+          <div class="guide-info">
+            <h4>Veterinary Lab Tests Guide</h4>
+            <p>Understand veterinary analyses, what they measure and how to interpret results.</p>
+          </div>
+          <button type="button" class="guide-download-btn" (click)="downloadGuide('guides/guide_veterinary_lab_tests.pdf')">
+            <span class="download-icon">⬇</span> Download
+          </button>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-icon">🐕</div>
+          <div class="guide-info">
+            <h4>Exercise & Proper Raising Guide</h4>
+            <p>Best practices for physical activity and healthy development of your animals.</p>
+          </div>
+          <button type="button" class="guide-download-btn" (click)="downloadGuide('guides/guide_exercise_and_raising.pdf')">
+            <span class="download-icon">⬇</span> Download
+          </button>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-icon">🥗</div>
+          <div class="guide-info">
+            <h4>Veterinary Nutrition Planning</h4>
+            <p>Expert advice on balanced diets, feeding schedules and nutritional needs.</p>
+          </div>
+          <button type="button" class="guide-download-btn" (click)="downloadGuide('guides/guide_nutrition_planning.pdf')">
+            <span class="download-icon">⬇</span> Download
+          </button>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-icon">🐾</div>
+          <div class="guide-info">
+            <h4>Animal Training Guide</h4>
+            <p>Professional training techniques for obedience, socialization and behavior.</p>
+          </div>
+          <button type="button" class="guide-download-btn" (click)="downloadGuide('guides/guide_training.pdf')">
+            <span class="download-icon">⬇</span> Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="inner-line"></div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">Get in touch with our team</p>
+
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>123 Animal Care Street<br>Pet City, PC 12345</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>+40726438272</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>info.animalcareprogram@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <h4>Hours</h4>
+            <p>Mon-Fri: 8AM-6PM<br>Weekend: 9AM-5PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form (ngSubmit)="onContactSubmit()">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" name="name" [(ngModel)]="contactForm.name" required [class.field-error]="contactErrors.name">
+            <span class="field-error-msg" *ngIf="contactErrors.name">{{ contactErrors.name }}</span>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" name="email" [(ngModel)]="contactForm.email" required [class.field-error]="contactErrors.email">
+            <span class="field-error-msg" *ngIf="contactErrors.email">{{ contactErrors.email }}</span>
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Subject" name="subject" [(ngModel)]="contactForm.subject" required [class.field-error]="contactErrors.subject">
+            <span class="field-error-msg" *ngIf="contactErrors.subject">{{ contactErrors.subject }}</span>
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Your Message" rows="5" name="message" [(ngModel)]="contactForm.message" required [class.field-error]="contactErrors.message"></textarea>
+            <span class="field-error-msg" *ngIf="contactErrors.message">{{ contactErrors.message }}</span>
+          </div>
+          <button type="submit" class="contact-btn" [disabled]="isSubmittingContact">
+            {{ isSubmittingContact ? 'Sending...' : 'Send Message' }}
+          </button>
+          <p *ngIf="contactStatusMessage" class="contact-status-msg" [class.success]="contactStatusType === 'success'" [class.error]="contactStatusType === 'error'">
+            {{ contactStatusMessage }}
+          </p>
+          <button type="button" class="chat-link-btn" (click)="scrollToChat()">
+            💬 Or Chat with Live Support
+            <span *ngIf="getVisibleTotalUnread() > 0" class="mini-unread-dot"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+
+    <div class="chat-buttons-section" *ngIf="isLoggedIn">
+      <h3 class="chat-section-title">💬 Live Chat Support</h3>
+
+
+      <div *ngIf="currentUser?.role === 'ADMIN'" class="chat-buttons-container">
+
+        <button class="chat-action-btn users-btn" (click)="toggleUsersList()">
+          <span class="btn-icon adopters-icon" aria-hidden="true">
+            <span></span><span></span>
+          </span>
+          <span class="btn-content">
+            <strong>Chat with Adopters</strong>
+            <small>View all adopters and start a conversation</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('USER')" class="mini-unread-dot"></span>
+          <span class="btn-arrow">{{ showUsersList ? '▼' : '▶' }}</span>
+        </button>
+
+
+        <div class="users-dropdown" *ngIf="showUsersList" [@slideDown]>
+          <div *ngIf="normalUsers.length > 0" class="dropdown-users-grid">
+            <div *ngFor="let user of normalUsers" class="dropdown-user-card" (click)="startChatWithUser(user, 'ADOPTION_INFO')">
+              <div class="user-avatar">
+                <img *ngIf="getAvatarUrl(user)" [src]="getAvatarUrl(user)" [alt]="user.username">
+                <div *ngIf="!getAvatarUrl(user)" class="avatar-placeholder">{{ user.username.charAt(0).toUpperCase() }}</div>
+              </div>
+              <div class="user-info">
+                <h4>{{ user.firstName || user.username }} {{ user.lastName || '' }}</h4>
+                <p class="user-role">USER</p>
+              </div>
+              <span *ngIf="hasUnreadFromUser(user.id)" class="mini-unread-dot"></span>
+            </div>
+          </div>
+          <p *ngIf="normalUsers.length === 0" class="no-users-dropdown">No adopters available</p>
+        </div>
+
+
+        <button class="chat-action-btn users-btn" (click)="toggleVetsList()">
+          <span class="btn-icon">🩺</span>
+          <span class="btn-content">
+            <strong>Chat with Veterinarians</strong>
+            <small>View all veterinarians and start a conversation</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('VET')" class="mini-unread-dot"></span>
+          <span class="btn-arrow">{{ showVetsList ? '▼' : '▶' }}</span>
+        </button>
+
+
+        <div class="users-dropdown" *ngIf="showVetsList" [@slideDown]>
+          <div *ngIf="vetUsers.length > 0" class="dropdown-users-grid">
+            <div *ngFor="let vet of vetUsers" class="dropdown-user-card" (click)="startChatWithUser(vet, 'MEDICAL_INFO')">
+              <div class="user-avatar">
+                <img *ngIf="getAvatarUrl(vet)" [src]="getAvatarUrl(vet)" [alt]="vet.username">
+                <div *ngIf="!getAvatarUrl(vet)" class="avatar-placeholder">{{ vet.username.charAt(0).toUpperCase() }}</div>
+              </div>
+              <div class="user-info">
+                <h4>{{ vet.firstName || vet.username }} {{ vet.lastName || '' }}</h4>
+                <p class="user-role">VET</p>
+              </div>
+              <span *ngIf="hasUnreadFromUser(vet.id)" class="mini-unread-dot"></span>
+            </div>
+          </div>
+          <p *ngIf="vetUsers.length === 0" class="no-users-dropdown">No veterinarians available</p>
+        </div>
+      </div>
+
+
+      <div *ngIf="currentUser?.role === 'VET'" class="chat-buttons-container">
+        <button class="chat-action-btn users-btn" (click)="toggleUsersList()">
+          <span class="btn-icon adopters-icon" aria-hidden="true">
+            <span></span><span></span>
+          </span>
+          <span class="btn-content">
+            <strong>Chat with Adopters</strong>
+            <small>View all adopters and start a conversation</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('USER')" class="mini-unread-dot"></span>
+          <span class="btn-arrow">{{ showUsersList ? '▼' : '▶' }}</span>
+        </button>
+
+
+        <div class="users-dropdown" *ngIf="showUsersList" [@slideDown]>
+          <div *ngIf="normalUsers.length > 0" class="dropdown-users-grid">
+            <div *ngFor="let user of normalUsers" class="dropdown-user-card" (click)="startChatWithUser(user, 'MEDICAL_INFO')">
+              <div class="user-avatar">
+                <img *ngIf="getAvatarUrl(user)" [src]="getAvatarUrl(user)" [alt]="user.username">
+                <div *ngIf="!getAvatarUrl(user)" class="avatar-placeholder">{{ user.username.charAt(0).toUpperCase() }}</div>
+              </div>
+              <div class="user-info">
+                <h4>{{ user.firstName || user.username }} {{ user.lastName || '' }}</h4>
+                <p class="user-role">USER</p>
+              </div>
+              <span *ngIf="hasUnreadFromUser(user.id)" class="mini-unread-dot"></span>
+            </div>
+          </div>
+          <p *ngIf="normalUsers.length === 0" class="no-users-dropdown">No users available</p>
+        </div>
+
+        <button class="chat-action-btn users-btn" (click)="toggleVetsList()">
+          <span class="btn-icon">🩺</span>
+          <span class="btn-content">
+            <strong>Chat with Veterinarians</strong>
+            <small>Discuss medical cases with other vets</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('VET')" class="mini-unread-dot"></span>
+          <span class="btn-arrow">{{ showVetsList ? '▼' : '▶' }}</span>
+        </button>
+
+        <div class="users-dropdown" *ngIf="showVetsList" [@slideDown]>
+          <div *ngIf="vetUsers.length > 0" class="dropdown-users-grid">
+            <div *ngFor="let vet of vetUsers" class="dropdown-user-card" (click)="startChatWithUser(vet, 'MEDICAL_INFO')">
+              <div class="user-avatar">
+                <img *ngIf="getAvatarUrl(vet)" [src]="getAvatarUrl(vet)" [alt]="vet.username">
+                <div *ngIf="!getAvatarUrl(vet)" class="avatar-placeholder">{{ vet.username.charAt(0).toUpperCase() }}</div>
+              </div>
+              <div class="user-info">
+                <h4>{{ vet.firstName || vet.username }} {{ vet.lastName || '' }}</h4>
+                <p class="user-role">VET</p>
+              </div>
+              <span *ngIf="hasUnreadFromUser(vet.id)" class="mini-unread-dot"></span>
+            </div>
+          </div>
+          <p *ngIf="vetUsers.length === 0" class="no-users-dropdown">No other veterinarians available</p>
+        </div>
+
+        <button class="chat-action-btn admin-btn" (click)="startAdoptionChat()">
+          <div class="btn-avatar" *ngIf="getAdminUser()">
+            <img *ngIf="getAvatarUrl(getAdminUser()!)" [src]="getAvatarUrl(getAdminUser()!)" [alt]="getAdminUser()!.username">
+            <div *ngIf="!getAvatarUrl(getAdminUser()!)" class="avatar-placeholder">{{ getAdminUser()!.username.charAt(0).toUpperCase() }}</div>
+          </div>
+          <span class="btn-icon" *ngIf="!getAdminUser()">👤</span>
+          <span class="btn-content">
+            <strong>Chat with Managers</strong>
+            <small>Direct line to administration</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('ADMIN')" class="mini-unread-dot"></span>
+        </button>
+      </div>
+
+
+      <div *ngIf="currentUser?.role === 'USER'" class="chat-buttons-container">
+        <button class="chat-action-btn users-btn" (click)="toggleUsersList()">
+          <span class="btn-icon">🩺</span>
+          <span class="btn-content">
+            <strong>Chat with Veterinarians</strong>
+            <small>Get medical advice from our vets</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('VET')" class="mini-unread-dot"></span>
+          <span class="btn-arrow">{{ showUsersList ? '▼' : '▶' }}</span>
+        </button>
+
+
+        <div class="users-dropdown" *ngIf="showUsersList" [@slideDown]>
+          <div *ngIf="vetUsers.length > 0" class="dropdown-users-grid">
+            <div *ngFor="let vet of vetUsers" class="dropdown-user-card" (click)="startChatWithUser(vet, 'MEDICAL_INFO')">
+              <div class="user-avatar">
+                <img *ngIf="getAvatarUrl(vet)" [src]="getAvatarUrl(vet)" [alt]="vet.username">
+                <div *ngIf="!getAvatarUrl(vet)" class="avatar-placeholder">{{ vet.username.charAt(0).toUpperCase() }}</div>
+              </div>
+              <div class="user-info">
+                <h4>{{ vet.firstName || vet.username }} {{ vet.lastName || '' }}</h4>
+                <p class="user-role">VET</p>
+              </div>
+              <span *ngIf="hasUnreadFromUser(vet.id)" class="mini-unread-dot"></span>
+            </div>
+          </div>
+          <p *ngIf="vetUsers.length === 0" class="no-users-dropdown">No veterinarians available</p>
+        </div>
+
+        <button class="chat-action-btn users-btn" (click)="toggleAdoptersList()">
+          <span class="btn-icon adopters-icon" aria-hidden="true">
+            <span></span><span></span>
+          </span>
+          <span class="btn-content">
+            <strong>Chat with Adopters</strong>
+            <small>Talk with other adopters from the platform</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('USER')" class="mini-unread-dot"></span>
+          <span class="btn-arrow">{{ showAdoptersList ? '▼' : '▶' }}</span>
+        </button>
+
+        <div class="users-dropdown" *ngIf="showAdoptersList" [@slideDown]>
+          <div *ngIf="normalUsers.length > 0" class="dropdown-users-grid">
+            <div *ngFor="let user of normalUsers" class="dropdown-user-card" (click)="startChatWithUser(user, 'ADOPTION_INFO')">
+              <div class="user-avatar">
+                <img *ngIf="getAvatarUrl(user)" [src]="getAvatarUrl(user)" [alt]="user.username">
+                <div *ngIf="!getAvatarUrl(user)" class="avatar-placeholder">{{ user.username.charAt(0).toUpperCase() }}</div>
+              </div>
+              <div class="user-info">
+                <h4>{{ user.firstName || user.username }} {{ user.lastName || '' }}</h4>
+                <p class="user-role">USER</p>
+              </div>
+              <span *ngIf="hasUnreadFromUser(user.id)" class="mini-unread-dot"></span>
+            </div>
+          </div>
+          <p *ngIf="normalUsers.length === 0" class="no-users-dropdown">No other adopters available</p>
+        </div>
+
+        <button class="chat-action-btn admin-btn" (click)="startAdoptionChat()">
+          <div class="btn-avatar" *ngIf="getAdminUser()">
+            <img *ngIf="getAvatarUrl(getAdminUser()!)" [src]="getAvatarUrl(getAdminUser()!)" [alt]="getAdminUser()!.username">
+            <div *ngIf="!getAvatarUrl(getAdminUser()!)" class="avatar-placeholder">{{ getAdminUser()!.username.charAt(0).toUpperCase() }}</div>
+          </div>
+          <span class="btn-icon" *ngIf="!getAdminUser()">👤</span>
+          <span class="btn-content">
+            <strong>Chat with Admin</strong>
+            <small>For adoption information</small>
+          </span>
+          <span *ngIf="hasUnreadForRole('ADMIN')" class="mini-unread-dot"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="petfinder-chatbot">
+
+
+  <div class="chatbot-panel" *ngIf="wizardStarted">
+    <div class="chatbot-panel-header">
+      <div class="chatbot-panel-avatar">
+        <div class="cat-avatar-sm"></div>
+      </div>
+      <div class="chatbot-panel-info">
+        <strong>PetFinder</strong>
+        <span class="chatbot-online"><span class="online-dot-green"></span> Online</span>
+      </div>
+      <button class="chatbot-panel-close" (click)="resetWizard()">✕</button>
+    </div>
+
+    <div class="chatbot-messages" #chatScrollRef>
+      <div *ngFor="let msg of wizardMessages"
+           class="chatbot-msg"
+           [class.chatbot-msg-bot]="msg.type === 'bot'"
+           [class.chatbot-msg-user]="msg.type === 'user'">
+        <div class="chatbot-msg-avatar" *ngIf="msg.type === 'bot'"><div class="cat-avatar-xs"></div></div>
+        <div class="chatbot-bubble">{{ msg.text }}</div>
+      </div>
+      <div *ngIf="wizardTyping" class="chatbot-msg chatbot-msg-bot">
+        <div class="chatbot-msg-avatar"><div class="cat-avatar-xs"></div></div>
+        <div class="chatbot-bubble typing-dots-wrap">
+          <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot-options" *ngIf="wizardStep < 5 && !wizardTyping">
+      <button *ngFor="let opt of wizardCurrentOptions"
+              class="chatbot-opt"
+              (click)="selectWizardOption(opt)">
+        {{ opt.label }}
+      </button>
+    </div>
+
+    <div class="chatbot-result" *ngIf="wizardStep === 5 && !wizardTyping">
+      <ng-container *ngIf="!wizardNoResults">
+        <button class="chatbot-find-btn" (click)="goToAnimals()">🔍 Show Matching Animals</button>
+        <button class="chatbot-restart-btn" (click)="startWizard()">🔄 Start Over</button>
+      </ng-container>
+      <ng-container *ngIf="wizardNoResults">
+        <button class="chatbot-restart-btn chatbot-restart-full" (click)="startWizard()">🔄 Try Again with Different Criteria</button>
+      </ng-container>
+    </div>
+  </div>
+
+
+  <div class="chatbot-trigger" (click)="wizardStarted ? resetWizard() : startWizard()">
+    <div class="cat-avatar-trigger"></div>
+    <span class="chatbot-badge" *ngIf="!wizardStarted">Find a pet! 🐾</span>
+  </div>
+</div>
+
+
+<div class="modal-overlay" *ngIf="showChatModal" (click)="closeChat()">
+  <div class="modal chat-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>
+        <span *ngIf="currentReceiverName" class="chat-title-user">
+          <span *ngIf="currentReceiverAvatar">
+            <img class="chat-title-avatar" [src]="currentReceiverAvatar" [alt]="currentReceiverName">
+          </span>
+          <span class="chat-title-avatar chat-title-avatar-placeholder" *ngIf="!currentReceiverAvatar">
+            {{ currentReceiverName.charAt(0).toUpperCase() }}
+          </span>
+          <span class="chat-title-text">
+            {{ currentReceiverName }}
+            <span class="role-badge" *ngIf="currentReceiverRole === 'ADMIN'">(Admin)</span>
+            <span class="role-badge" *ngIf="currentReceiverRole === 'VET'">(Veterinarian)</span>
+            <span class="role-badge" *ngIf="currentReceiverRole === 'USER'">(Adopter)</span>
+          </span>
+        </span>
+        <span *ngIf="!currentReceiverName && currentChatType === 'ADOPTION_INFO'">💬 Chat with Admin - Adoption Info</span>
+        <span *ngIf="!currentReceiverName && currentChatType === 'MEDICAL_INFO'">🩺 Chat with Veterinarian - Medical Info</span>
+      </h3>
+      <button class="close-btn" (click)="closeChat()">×</button>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-messages">
+        <div *ngIf="loadingMessages" class="loading-messages">
+          <div class="spinner"></div>
+          <p>Loading messages...</p>
+        </div>
+
+        <div *ngIf="!loadingMessages && chatMessages.length === 0" class="no-messages">
+          <p>No messages yet. Start the conversation!</p>
+        </div>
+
+        <div *ngFor="let message of chatMessages; trackBy: trackMessageById"
+             class="chat-message"
+             [class.own-message]="isSentByCurrentUser(message)"
+             [class.other-message]="!isSentByCurrentUser(message)"
+             (contextmenu)="openMessageContextMenu($event, message)">
+          <div class="message-header">
+            <span class="sender-name">{{ message.senderName }}</span>
+            <span class="sender-role" [class]="message.senderRole.toLowerCase()">
+              {{ message.senderRole }}
+            </span>
+            <button type="button"
+                    class="message-actions-trigger"
+                    title="Message options"
+                    (click)="openMessageContextMenu($event, message)">
+              ⋯
+            </button>
+          </div>
+          <div class="message-body" *ngIf="!isEditingMessage(message)">{{ message.message }}</div>
+          <div class="message-edit-box" *ngIf="isEditingMessage(message)">
+            <textarea
+              [(ngModel)]="editingMessageText"
+              (keydown)="onEditKeydown($event, message)"
+              rows="3"></textarea>
+            <div class="message-edit-actions">
+              <button type="button" class="btn-save-message" (click)="saveEditedMessage(message)">Save</button>
+              <button type="button" class="btn-cancel-message" (click)="cancelEditMessage()">Cancel</button>
+            </div>
+          </div>
+          <div class="message-time">{{ message.sentAt | date:'short' }}</div>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <textarea
+          [(ngModel)]="newMessage"
+          (keydown)="onKeyPress($event)"
+          placeholder="Type your message..."
+          rows="3"></textarea>
+        <button class="btn-send"
+                (click)="sendChatMessage()"
+                [disabled]="!newMessage.trim()">
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="message-context-menu"
+     *ngIf="messageContextMenu.visible"
+     [style.left.px]="messageContextMenu.x"
+     [style.top.px]="messageContextMenu.y"
+     (click)="$event.stopPropagation()">
+  <button type="button" (click)="copyMessageFromMenu()">Copy</button>
+  <button type="button" *ngIf="canModifyMessage(messageContextMenu.message)" (click)="startEditMessageFromMenu()">Edit</button>
+  <button type="button" *ngIf="canModifyMessage(messageContextMenu.message)" class="danger" (click)="deleteMessageFromMenu()">Delete</button>
+</div>

@@ -1,0 +1,124 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.58);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2500;
+}
+
+.dialog-card {
+  width: min(560px, 100%);
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+  border: 1px solid #e8ecf7;
+  font-family: 'Poppins', sans-serif;
+  animation: dialog-fade-in 0.18s ease;
+}
+
+.dialog-title {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.dialog-message {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: #4f5f6f;
+}
+
+.dialog-input-wrap {
+  margin-top: 16px;
+}
+
+.dialog-input {
+  width: 100%;
+  border: 1px solid #d9e0ea;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.16);
+  }
+}
+
+.dialog-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dialog-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.dialog-btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  box-shadow: 0 7px 16px rgba(102, 126, 234, 0.38);
+}
+
+.dialog-btn-secondary {
+  background: #e0e0e0;
+  color: #666666;
+}
+
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .dialog-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .dialog-title {
+    font-size: 1.3rem;
+  }
+
+  .dialog-message {
+    font-size: 1rem;
+  }
+
+  .dialog-actions {
+    justify-content: stretch;
+  }
+
+  .dialog-btn {
+    flex: 1;
+    min-width: 120px;
+  }
+}

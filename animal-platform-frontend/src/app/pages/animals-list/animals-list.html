@@ -1,0 +1,194 @@
+<app-navbar></app-navbar>
+
+<div class="animals-page">
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">Our Animals</h1>
+      <p class="page-subtitle">Explore all animals from our shelter and their medical status</p>
+
+
+    </div>
+  </section>
+
+
+  <section class="filter-bar-section">
+    <div class="container">
+      <div class="filter-bar">
+
+        <button class="filter-toggle-btn" [class.active]="filterPopupOpen || activeFilterCount > 0" (click)="toggleFilterPopup()">
+          <span>⚙️ Filters</span>
+          <span *ngIf="activeFilterCount > 0" class="filter-badge">{{ activeFilterCount }}</span>
+        </button>
+
+
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search by name, breed or species..."
+            [(ngModel)]="filters.query"
+            (ngModelChange)="onFilterChange()"
+          />
+          <button *ngIf="filters.query" class="search-clear-btn" (click)="filters.query = ''; onFilterChange()">✕</button>
+        </div>
+
+
+        <button *ngIf="canEdit()" class="add-animal-icon-btn" routerLink="/animals/add" title="Add New Animal">
+          +
+        </button>
+      </div>
+
+
+      <p class="results-info" *ngIf="!loading">
+        {{ filteredAnimals.length }} animals found
+        <span *ngIf="activeFilterCount > 0" class="clear-all-link" (click)="clearFilters()">· Clear filters</span>
+      </p>
+    </div>
+  </section>
+
+
+  <div class="filter-overlay" [class.open]="filterPopupOpen" (click)="closeFilterPopup()"></div>
+
+
+  <div class="filter-popup" [class.open]="filterPopupOpen">
+    <div class="filter-popup-header">
+      <h3>⚙️ Filters</h3>
+      <button class="popup-close-btn" (click)="closeFilterPopup()">✕</button>
+    </div>
+
+    <div class="filter-popup-body">
+
+      <div class="popup-field">
+        <label>Species</label>
+        <select [(ngModel)]="filters.species" (ngModelChange)="onFilterChange()">
+          <option value="">All species</option>
+          <option *ngFor="let species of speciesOptions" [value]="species">{{ species }}</option>
+        </select>
+      </div>
+
+
+      <div class="popup-field">
+        <label>Status</label>
+        <select [(ngModel)]="filters.status" (ngModelChange)="onFilterChange()">
+          <option value="">All statuses</option>
+          <option value="Available">🟢 Available</option>
+          <option value="Reserved">🟡 Reserved</option>
+          <option value="Adopted">🔵 Adopted</option>
+          <option value="Medical Treatment">🔴 Medical Treatment</option>
+        </select>
+      </div>
+
+
+      <div class="popup-field">
+        <label>Gender</label>
+        <select [(ngModel)]="filters.gender" (ngModelChange)="onFilterChange()">
+          <option value="">Any gender</option>
+          <option value="Male">♂ Male</option>
+          <option value="Female">♀ Female</option>
+        </select>
+      </div>
+
+
+      <div class="popup-field">
+        <label>Age (years)</label>
+        <div class="age-range-row">
+          <input type="number" placeholder="Min" min="0" max="30"
+            [(ngModel)]="filters.ageMin" (ngModelChange)="onFilterChange()" />
+          <span>—</span>
+          <input type="number" placeholder="Max" min="0" max="30"
+            [(ngModel)]="filters.ageMax" (ngModelChange)="onFilterChange()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-popup-footer">
+      <button class="btn-clear-popup" (click)="clearFilters()">Reset</button>
+      <button class="btn-apply-popup" (click)="closeFilterPopup()">Apply ({{ filteredAnimals.length }})</button>
+    </div>
+  </div>
+
+
+  <section class="animals-section">
+    <div class="container">
+
+      <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading animals...</p>
+      </div>
+
+
+      <div *ngIf="error && !loading" class="error-state">
+        <p>{{ error }}</p>
+      </div>
+
+
+      <div *ngIf="!loading && !error" class="animals-grid">
+        <div *ngFor="let animal of paginatedAnimals" class="animal-card" [routerLink]="['/animals', animal.id]">
+          <div class="card-image">
+            <img [src]="animal.imageUrl || '/Dog-Face-icon.png'"
+                 [alt]="animal.name"
+                 (error)="onAnimalImageError($event)">
+            <span class="status-badge" [ngClass]="getStatusClass(animal.status)">
+              {{ animal.status }}
+            </span>
+            <span *ngIf="userRole === 'ADMIN' && hasAdoptionRequest(animal.id!)" class="adoption-request-badge">
+              🔔 Adoption Request
+            </span>
+          </div>
+
+          <div class="card-content">
+            <h3 class="animal-name">{{ animal.name }}</h3>
+
+            <div class="animal-info">
+              <div class="info-item">
+                <span class="icon">🐾</span>
+                <span>{{ animal.breed || animal.species }}</span>
+              </div>
+              <div class="info-item">
+                <span class="icon">🎂</span>
+                <span>{{ getAgeDisplay(animal.age) }}</span>
+              </div>
+              <div class="info-item">
+                <span class="icon">⚥</span>
+                <span>{{ animal.gender }}</span>
+              </div>
+            </div>
+
+            <p class="animal-description">
+              {{ animal.description || 'No description available' }}
+            </p>
+
+            <div class="card-footer">
+              <div class="tags">
+                <span class="tag" *ngIf="animal.vaccinated">✓ Vaccinated</span>
+                <span class="tag" *ngIf="animal.neutered">✓ Neutered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div *ngIf="filteredAnimals.length === 0" class="empty-state">
+          <p>🐾 No animals found matching your criteria</p>
+        </div>
+      </div>
+
+
+      <div *ngIf="!loading && !error && filteredAnimals.length > 0" class="pagination">
+        <button class="pagination-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+          Previous
+        </button>
+        <span class="pagination-info">
+          Page {{ currentPage }} / {{ totalPages }} • {{ filteredAnimals.length }} animals
+        </span>
+        <button class="pagination-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+          Next
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

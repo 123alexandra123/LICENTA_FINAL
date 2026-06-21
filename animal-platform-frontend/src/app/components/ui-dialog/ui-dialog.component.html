@@ -1,0 +1,29 @@
+<div *ngIf="dialog as currentDialog" class="dialog-overlay" (click)="onBackdropClick()">
+  <div class="dialog-card" (click)="$event.stopPropagation()">
+    <h3 class="dialog-title">{{ currentDialog.title }}</h3>
+    <p class="dialog-message">{{ currentDialog.message }}</p>
+
+    <div *ngIf="currentDialog.type === 'prompt'" class="dialog-input-wrap">
+      <input
+        type="text"
+        class="dialog-input"
+        [(ngModel)]="promptValue"
+        [placeholder]="currentDialog.inputPlaceholder || 'Type here...'"
+      />
+    </div>
+
+    <div class="dialog-actions">
+      <button class="dialog-btn dialog-btn-primary" type="button" (click)="onConfirm()">
+        {{ currentDialog.confirmText }}
+      </button>
+      <button
+        *ngIf="currentDialog.type !== 'alert'"
+        class="dialog-btn dialog-btn-secondary"
+        type="button"
+        (click)="onCancel()"
+      >
+        {{ currentDialog.cancelText || 'Cancel' }}
+      </button>
+    </div>
+  </div>
+</div>

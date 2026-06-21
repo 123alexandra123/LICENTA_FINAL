@@ -1,0 +1,212 @@
+<app-navbar></app-navbar>
+
+<div class="our-vets-page">
+  <section class="page-header">
+    <div class="header-container">
+      <h1 class="page-title">Our Vets</h1>
+      <p class="page-subtitle">This page is intended exclusively for administrators to manage veterinarians.</p>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="filter-bar">
+
+      <button class="filter-toggle-btn" [class.active]="filterPopupOpen || activeFilterCount > 0" type="button" (click)="toggleFilterPopup()">
+        <span>⚙️ Filters</span>
+        <span *ngIf="activeFilterCount > 0" class="filter-badge">{{ activeFilterCount }}</span>
+      </button>
+
+
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input
+          type="text"
+          class="search-input"
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearchQueryChange()"
+          placeholder="Search by name, username, city or email"
+          aria-label="Search veterinarians"
+        />
+        <button *ngIf="searchQuery" class="search-clear-btn" type="button" (click)="searchQuery=''; onSearchQueryChange()">✕</button>
+      </div>
+
+
+      <button *ngIf="canCreateVetAccount()" class="add-vet-icon-btn" type="button" (click)="toggleAddVetForm()" [title]="showAddVetForm ? 'Close' : 'Add Vet Account'">
+        {{ showAddVetForm ? '✕' : '+' }}
+      </button>
+    </div>
+
+    <div *ngIf="canCreateVetAccount() && showAddVetForm" class="panel add-vet-panel">
+      <h3>Create Veterinarian Account</h3>
+      <div *ngIf="addVetError" class="mini-message error">{{ addVetError }}</div>
+      <div *ngIf="addVetSuccess" class="mini-message success">{{ addVetSuccess }}</div>
+      <form class="add-vet-form" (ngSubmit)="createVetAccount()" autocomplete="off">
+        <input type="text"     [(ngModel)]="newVet.username"  name="vetCreateUsername"  placeholder="Username *"         autocomplete="new-password" required />
+        <input type="email"    [(ngModel)]="newVet.email"     name="vetCreateEmail"     placeholder="Email *"            autocomplete="new-password" required />
+        <input type="password" [(ngModel)]="newVet.password"  name="vetCreatePassword"  placeholder="Password (min 6) *" autocomplete="new-password" required />
+        <input type="text"     [(ngModel)]="newVet.firstName" name="vetFirstName" placeholder="First Name" />
+        <input type="text"     [(ngModel)]="newVet.lastName"  name="vetLastName"  placeholder="Last Name" />
+        <input type="text"     [(ngModel)]="newVet.phone"     name="vetPhone"     placeholder="Phone" />
+        <input type="text"     [(ngModel)]="newVet.city"      name="vetCity"      placeholder="City" />
+        <input type="text"     [(ngModel)]="newVet.country"   name="vetCountry"   placeholder="Country" />
+        <input type="text"     [(ngModel)]="newVet.address"   name="vetAddress"   placeholder="Address" />
+        <button type="submit" [disabled]="creatingVet">
+          {{ creatingVet ? 'Creating...' : 'Create Vet Account' }}
+        </button>
+      </form>
+    </div>
+
+    <div *ngIf="canCreateVetAccount() && !showAddVetForm && addVetSuccess" class="panel add-vet-panel">
+      <div class="mini-message success">{{ addVetSuccess }}</div>
+    </div>
+
+
+    <p class="results-info" *ngIf="!loading">
+      {{ activeCount }} vets found
+      <span *ngIf="activeFilterCount > 0" class="clear-all-link" (click)="clearFilters()"> · Clear filters</span>
+    </p>
+  </section>
+
+
+  <div class="filter-overlay" [class.open]="filterPopupOpen" (click)="closeFilterPopup()"></div>
+
+
+  <div class="filter-popup" [class.open]="filterPopupOpen">
+    <div class="filter-popup-header">
+      <h3>⚙️ Filters</h3>
+      <button class="popup-close-btn" type="button" (click)="closeFilterPopup()">✕</button>
+    </div>
+
+    <div class="filter-popup-body">
+
+      <div class="popup-field" *ngIf="cityOptions.length > 0">
+        <label>City</label>
+        <select [(ngModel)]="filters.city" (ngModelChange)="onFilterChange()">
+          <option value="">All cities</option>
+          <option *ngFor="let city of cityOptions" [value]="city">{{ city }}</option>
+        </select>
+      </div>
+
+
+      <div class="popup-field" *ngIf="countryOptions.length > 0">
+        <label>Country</label>
+        <select [(ngModel)]="filters.country" (ngModelChange)="onFilterChange()">
+          <option value="">All countries</option>
+          <option *ngFor="let country of countryOptions" [value]="country">{{ country }}</option>
+        </select>
+      </div>
+
+
+      <div class="popup-field" *ngIf="yearOptions.length > 0">
+        <label>Member since</label>
+        <select [(ngModel)]="filters.year" (ngModelChange)="onFilterChange()">
+          <option value="">Any year</option>
+          <option *ngFor="let year of yearOptions" [value]="year">{{ year }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-popup-footer">
+      <button class="btn-clear-popup" type="button" (click)="clearFilters()">Reset</button>
+      <button class="btn-apply-popup" type="button" (click)="closeFilterPopup()">Apply ({{ activeCount }})</button>
+    </div>
+  </div>
+
+  <section class="content">
+    <div *ngIf="loading" class="panel">Loading veterinarians...</div>
+    <div *ngIf="!loading && error" class="panel error">{{ error }}</div>
+    <div *ngIf="!loading && !error && filteredVets.length === 0" class="panel empty">
+      No veterinarians match your filters.
+    </div>
+
+    <div *ngIf="!loading && !error && filteredVets.length > 0">
+
+
+      <div class="vet-list">
+        <ng-container *ngFor="let vet of paginatedVets">
+
+          <div
+            class="vet-row"
+            [class.active]="selectedVet?.id === vet.id"
+          >
+            <div class="vet-row-left">
+              <img [src]="getAvatarUrl(vet)" [alt]="vet.username" class="row-avatar" />
+              <div class="row-name">
+                <span class="row-fullname">{{ (vet.firstName || '') + ' ' + (vet.lastName || '') || vet.username }}</span>
+                <span class="row-username">&#64;{{ vet.username }}</span>
+              </div>
+            </div>
+            <button class="btn-view" type="button" (click)="selectVet(vet)">
+              {{ selectedVet?.id === vet.id ? 'Close' : 'View Vet Info' }}
+            </button>
+          </div>
+
+
+          <div class="vet-detail-card" *ngIf="selectedVet?.id === vet.id">
+            <div class="detail-header">
+              <img [src]="getAvatarUrl(vet)" [alt]="vet.username" class="detail-avatar" />
+              <div class="detail-identity">
+                <h2>{{ (vet.firstName || '') + ' ' + (vet.lastName || '') || vet.username }}</h2>
+                <p class="detail-username">&#64;{{ vet.username }}</p>
+                <span class="detail-badge">VET</span>
+              </div>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="detail-label">Email</span>
+                <a [href]="'mailto:' + vet.email" class="detail-value link">{{ vet.email }}</a>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Phone</span>
+                <a *ngIf="vet.phone" [href]="'tel:' + vet.phone" class="detail-value link">{{ vet.phone }}</a>
+                <span *ngIf="!vet.phone" class="detail-value muted">Not provided</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">City</span>
+                <span class="detail-value">{{ vet.city || '—' }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Country</span>
+                <span class="detail-value">{{ vet.country || '—' }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Address</span>
+                <span class="detail-value">{{ vet.address || '—' }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Member since</span>
+                <span class="detail-value">{{ vet.createdAt ? (vet.createdAt | date:'mediumDate') : '—' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-actions">
+              <button class="btn-copy" type="button" (click)="copyEmail(vet)">
+                {{ copiedEmailVetId === vet.id ? 'Email copied' : '📋 Copy Email' }}
+              </button>
+              <button
+                *ngIf="canCreateVetAccount()"
+                class="btn-delete"
+                type="button"
+                [disabled]="deletingVetId === vet.id"
+                (click)="deleteVetAccount(vet)"
+              >
+                🗑️ {{ deletingVetId === vet.id ? 'Deleting...' : 'Delete Account' }}
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+
+      <div class="pagination">
+        <button class="pagination-btn" (click)="previousPage()" [disabled]="currentPage === 1">Previous</button>
+        <span class="pagination-info">Page {{ currentPage }} / {{ totalPages }} • {{ filteredVets.length }} veterinarians</span>
+        <button class="pagination-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+      </div>
+
+    </div>
+  </section>
+</div>

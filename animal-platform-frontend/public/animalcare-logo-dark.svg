@@ -1,0 +1,42 @@
+<svg width="380" height="82" viewBox="0 0 380 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconFlow" x1="8" y1="10" x2="72" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C8BFF"/>
+      <stop offset="0.52" stop-color="#667EEA"/>
+      <stop offset="1" stop-color="#8A56C2"/>
+    </linearGradient>
+    <radialGradient id="iconGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(42 34) rotate(90) scale(30)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="signatureFillDark" x1="88" y1="14" x2="348" y2="68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F2A3A"/>
+      <stop offset="0.58" stop-color="#30435F"/>
+      <stop offset="1" stop-color="#3A5E9E"/>
+    </linearGradient>
+    <linearGradient id="underlineDark" x1="120" y1="62" x2="352" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5D77D8"/>
+      <stop offset="1" stop-color="#2F4E97"/>
+    </linearGradient>
+    <filter id="softShadow" x="0" y="0" width="380" height="82" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <g>
+      <path d="M13 44C12 28 20 14 37 12C53 10 66 20 68 35C70 52 57 67 40 68C27 69 16 61 13 44Z" fill="url(#iconFlow)"/>
+      <circle cx="41" cy="38" r="26" fill="url(#iconGlow)"/>
+
+      <circle cx="28" cy="29" r="5" fill="#F7FAFF"/>
+      <circle cx="39" cy="24" r="5" fill="#F7FAFF"/>
+      <circle cx="50" cy="29" r="5" fill="#F7FAFF"/>
+      <path d="M41 37C46 37 50 41 50 45.8C50 50.7 45.6 54.5 40.9 54.5C36.1 54.5 31.8 50.7 31.8 45.8C31.8 41 36 37 41 37Z" fill="#F7FAFF"/>
+
+      <path d="M56.2 17.2C58.1 14.6 60.8 13.2 63.8 13.2C67.6 13.2 70.7 16.2 70.7 20C70.7 25.8 64.8 29.4 60.8 33.2C57 29.7 51.2 25.8 51.2 20.1C51.2 16.2 54.2 13.2 58.1 13.2C60.1 13.2 62 14 63.4 15.4" stroke="#FFD86D" stroke-width="2.1" stroke-linecap="round"/>
+    </g>
+
+    <text x="88" y="50" fill="url(#signatureFillDark)" font-family="Brush Script MT, Segoe Script, Pacifico, cursive" font-size="48" font-weight="400" letter-spacing="0.3">AnimalCare</text>
+    <path d="M118 63C160 72 226 71 351 58" stroke="url(#underlineDark)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "version": "final-model-v1",
+  "source_model_dir": "AI_MODEL/models_final_training",
+  "dataset": "AI_MODEL/dataset/final_dataset.csv",
+  "dataset_size": 100000,
+  "train_size": 80000,
+  "test_size": 20000,
+  "diagnosis": {
+    "accuracy": 0.8826,
+    "balanced_accuracy": 0.8826,
+    "macro_f1": 0.8825112202357143,
+    "top3_accuracy": 0.9902,
+    "classes": 100
+  },
+  "severity": {
+    "accuracy": 0.8613,
+    "balanced_accuracy": 0.8404662239974824,
+    "macro_f1": 0.8578182662015289,
+    "top3_accuracy": 0.97565,
+    "classes": 3
+  },
+  "probability_policy": {
+    "HIGH": "confidence >= 85",
+    "MEDIUM": "60 <= confidence < 85",
+    "LOW": "35 <= confidence < 60",
+    "VERY LOW": "confidence < 35"
+  },
+  "urgency_policy": {
+    "Mild": "Low",
+    "Moderate": "Medium",
+    "Severe": "High",
+    "Critical": "Critical"
+  }
+}

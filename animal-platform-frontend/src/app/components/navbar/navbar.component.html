@@ -1,0 +1,66 @@
+<nav class="navbar" [class.on-light-bg]="isOnLightBackground && !menuOpen">
+  <div class="nav-container">
+
+    <button class="hamburger" [class.active]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-logo">
+      <a class="logo-link" routerLink="/" (click)="scrollToTop(); closeMenu()" aria-label="AnimalCare Home">
+        <img [src]="getNavbarLogoUrl()" alt="AnimalCare logo" class="logo-image" />
+      </a>
+    </div>
+
+    <ul class="nav-menu" [class.active]="menuOpen">
+      <li class="nav-item">
+        <a routerLink="/" class="nav-link" [class.active]="isHomeActive" (click)="scrollToTop(); closeMenu()">Home</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/animals" class="nav-link" routerLinkActive="active" (click)="closeMenu()">Our Animals</a>
+      </li>
+      <li class="nav-item" *ngIf="canAccessOurVets()">
+        <a routerLink="/our-vets" class="nav-link" routerLinkActive="active" (click)="closeMenu()">Our Vets</a>
+      </li>
+      <li class="nav-item">
+        <a (click)="navigateToSection('about'); closeMenu()" class="nav-link" [class.active]="activeSection === 'about'" style="cursor: pointer;">About Us</a>
+      </li>
+      <li class="nav-item">
+        <a (click)="navigateToSection('features'); closeMenu()" class="nav-link" [class.active]="activeSection === 'features'" style="cursor: pointer;">Features</a>
+      </li>
+      <li class="nav-item">
+        <a (click)="navigateToSection('services'); closeMenu()" class="nav-link" [class.active]="activeSection === 'services'" style="cursor: pointer;">Services</a>
+      </li>
+      <li class="nav-item">
+        <a (click)="navigateToSection('free-guides'); closeMenu()" class="nav-link" [class.active]="activeSection === 'free-guides'" style="cursor: pointer;">Free Guides</a>
+      </li>
+      <li class="nav-item">
+        <a (click)="navigateToSection('contact'); closeMenu()" class="nav-link nav-link-with-dot" [class.active]="activeSection === 'contact'" style="cursor: pointer;">
+          Contact
+          <span *ngIf="hasUnreadContactMessages" class="contact-unread-dot"></span>
+        </a>
+      </li>
+      <li class="nav-item" *ngIf="isLoggedIn">
+        <a routerLink="/help" class="nav-link" routerLinkActive="active" (click)="closeMenu()">Help</a>
+      </li>
+    </ul>
+    <div class="nav-buttons">
+
+      <div *ngIf="isLoggedIn" class="profile-menu">
+        <button class="profile-icon-btn" (click)="goToProfile(); closeMenu()" [title]="username">
+          <span class="avatar-circle">
+            <img [src]="getNavbarAvatarUrl()" [alt]="username || 'Profile'" />
+          </span>
+          <span class="username-text">{{ username }}</span>
+        </button>
+      </div>
+
+
+      <ng-container *ngIf="!isLoggedIn">
+        <button routerLink="/login" class="nav-btn login" (click)="closeMenu()">Login</button>
+        <button routerLink="/register" class="nav-btn register" (click)="closeMenu()">Register</button>
+      </ng-container>
+    </div>
+  </div>
+</nav>

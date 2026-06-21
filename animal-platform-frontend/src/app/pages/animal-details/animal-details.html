@@ -1,0 +1,623 @@
+<app-navbar></app-navbar>
+
+<div class="animal-details-page">
+  <div class="container">
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading animal details...</p>
+    </div>
+
+
+    <div *ngIf="error && !loading" class="error-state">
+      <p>{{ error }}</p>
+      <button routerLink="/animals" class="btn-back">← Back to Animals</button>
+    </div>
+
+
+    <div *ngIf="animal && !loading" class="details-container">
+
+      <div class="animal-header">
+        <div class="header-left">
+          <button routerLink="/animals" class="btn-back">← Back</button>
+          <h1>{{ animal.name }}</h1>
+          <span class="status-badge" [ngClass]="animal.status.toLowerCase().replace(' ', '-')">
+            {{ animal.status }}
+          </span>
+        </div>
+
+        <div class="header-actions" *ngIf="canEdit()">
+          <button *ngIf="!isEditMode" class="btn-primary" (click)="enableEditMode()">
+            ✏️ Edit
+          </button>
+          <button *ngIf="isEditMode" class="btn-success" (click)="saveAnimal()">
+            ✓ Save
+          </button>
+          <button *ngIf="isEditMode" class="btn-secondary" (click)="cancelEdit()">
+            ✗ Cancel
+          </button>
+          <button *ngIf="canDelete()" class="btn-danger" (click)="deleteAnimal()">
+            🗑️ Delete
+          </button>
+        </div>
+      </div>
+
+
+      <div class="details-content">
+
+        <div class="image-section">
+          <div class="animal-photo-wrapper">
+            <img [src]="getAnimalImageUrl()"
+                 [alt]="(editedAnimal?.name || animal.name)"
+                 class="animal-image">
+
+            <label *ngIf="canEdit() && isEditMode" for="animal-photo-upload" class="animal-photo-edit" title="Change photo">
+              <span>📷</span>
+              <input
+                id="animal-photo-upload"
+                type="file"
+                accept="image/*"
+                (change)="onAnimalImageSelected($event)"
+                hidden
+              />
+            </label>
+
+            <button
+              *ngIf="canEdit() && isEditMode && !isDefaultAnimalImage()"
+              type="button"
+              class="animal-photo-delete"
+              (click)="removeAnimalImage()"
+              title="Use default photo">
+              <span>🗑️</span>
+            </button>
+          </div>
+
+
+          <div class="quick-actions" *ngIf="canEdit() || isVet()">
+            <h3>Quick Actions</h3>
+            <button *ngIf="canEdit()" (click)="changeStatus('Available')" class="status-btn available">
+              🟢 Mark Available
+            </button>
+            <button *ngIf="canEdit()" (click)="changeStatus('Reserved')" class="status-btn reserved">
+              🟡 Mark Reserved
+            </button>
+            <button *ngIf="canEdit()" (click)="changeStatus('Adopted')" class="status-btn adopted">
+              🔵 Mark Adopted
+            </button>
+            <button *ngIf="canEdit() || (isVet() && animal.status !== 'Medical Treatment')" (click)="changeStatus('Medical Treatment')" class="status-btn medical">
+              🔴 Medical Treatment
+            </button>
+            <button *ngIf="isVet() && !canEdit() && animal.status === 'Medical Treatment'" (click)="changeStatus('Available')" class="status-btn available">
+              🟢 Remove Medical Treatment
+            </button>
+          </div>
+        </div>
+
+
+        <div class="info-section">
+
+          <div class="tabs-nav">
+            <button
+              [class.active]="activeTab === 'general'"
+              (click)="setActiveTab('general')">
+              General Info
+            </button>
+
+            <button
+              *ngIf="isUser()"
+              [class.active]="activeTab === 'adoption'"
+              (click)="setActiveTab('adoption')">
+              Adoption Info
+            </button>
+
+            <button
+              *ngIf="canEdit()"
+              [class.active]="activeTab === 'adoptions'"
+              (click)="setActiveTab('adoptions')">
+              Adoption Requests
+            </button>
+
+            <button
+              [class.active]="activeTab === 'medical'"
+              (click)="setActiveTab('medical')">
+              Medical Info
+            </button>
+
+            <button
+              *ngIf="isVet()"
+              [class.active]="activeTab === 'ai-diagnosis'"
+              (click)="setActiveTab('ai-diagnosis')">
+              AI Diagnosis
+            </button>
+
+            <button
+              *ngIf="isUser()"
+              [class.active]="activeTab === 'shelter'"
+              (click)="setActiveTab('shelter')">
+              Shelter Info
+            </button>
+          </div>
+
+
+          <div class="tab-content">
+
+            <div *ngIf="activeTab === 'general'" class="tab-pane">
+              <h2>General Information</h2>
+
+              <div class="info-grid" *ngIf="!isEditMode">
+                <div class="info-item">
+                  <label>Name:</label>
+                  <span>{{ animal.name }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Species:</label>
+                  <span>{{ animal.species }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Breed:</label>
+                  <span>{{ animal.breed || 'Mixed' }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Age:</label>
+                  <span>{{ getAgeDisplay(animal.age) }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Gender:</label>
+                  <span>{{ animal.gender }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Color:</label>
+                  <span>{{ animal.color || 'N/A' }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Weight:</label>
+                  <span>{{ animal.weight ? animal.weight + ' kg' : 'N/A' }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Vaccinated:</label>
+                  <span>{{ animal.vaccinated ? '✓ Yes' : '✗ No' }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Neutered:</label>
+                  <span>{{ animal.neutered ? '✓ Yes' : '✗ No' }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Date Arrived:</label>
+                  <span>{{ animal.dateArrived }}</span>
+                </div>
+              </div>
+
+
+              <div class="edit-form" *ngIf="isEditMode && editedAnimal">
+                <div class="form-group">
+                  <label>Name:</label>
+                  <input type="text" [(ngModel)]="editedAnimal.name" />
+                </div>
+                <div class="form-group">
+                  <label>Species:</label>
+                  <input type="text" [(ngModel)]="editedAnimal.species" />
+                </div>
+                <div class="form-group">
+                  <label>Breed:</label>
+                  <input type="text" [(ngModel)]="editedAnimal.breed" />
+                </div>
+                <div class="form-group">
+                  <label>Age (months):</label>
+                  <input type="number" [(ngModel)]="editedAnimal.age" />
+                </div>
+                <div class="form-group">
+                  <label>Gender:</label>
+                  <select [(ngModel)]="editedAnimal.gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Color:</label>
+                  <input type="text" [(ngModel)]="editedAnimal.color" />
+                </div>
+                <div class="form-group">
+                  <label>Weight (kg):</label>
+                  <input type="number" [(ngModel)]="editedAnimal.weight" step="0.1" />
+                </div>
+                <div class="form-group checkbox vaccinated-field">
+                  <label>
+                    <input type="checkbox" [(ngModel)]="editedAnimal.vaccinated" />
+                    Vaccinated
+                  </label>
+                </div>
+                <div class="form-group checkbox neutered-field">
+                  <label>
+                    <input type="checkbox" [(ngModel)]="editedAnimal.neutered" />
+                    Neutered
+                  </label>
+                </div>
+
+                <div class="form-group full-width">
+                  <label>Description:</label>
+                  <textarea class="edit-description" [(ngModel)]="editedAnimal.description" rows="2"></textarea>
+                </div>
+              </div>
+
+              <div class="description-section" *ngIf="!isEditMode">
+                <h3>Description</h3>
+                <p>{{ animal.description || 'No description available.' }}</p>
+              </div>
+
+            </div>
+
+
+            <div *ngIf="activeTab === 'adoption' && isUser()" class="tab-pane">
+              <h2>Adoption Information</h2>
+              <div class="adoption-section">
+
+
+                <div *ngIf="userAdoptionRequest" class="user-adoption-status">
+                  <h3>Your Adoption Request</h3>
+                  <div class="status-card" [class]="userAdoptionRequest.status.toLowerCase()">
+                    <div class="status-header">
+                      <span class="status-badge" [class]="userAdoptionRequest.status.toLowerCase()">
+                        {{ userAdoptionRequest.status }}
+                      </span>
+                      <span class="date">Submitted: {{ userAdoptionRequest.requestDate | date }}</span>
+                    </div>
+
+                    <div class="status-body">
+                      <p><strong>Your Message:</strong></p>
+                      <p class="message-text">{{ userAdoptionRequest.message }}</p>
+
+                      <div *ngIf="userAdoptionRequest.responseMessage" class="admin-response">
+                        <p><strong>Admin Response:</strong></p>
+                        <p class="response-text">{{ userAdoptionRequest.responseMessage }}</p>
+                        <span class="response-date">Responded: {{ userAdoptionRequest.responseDate | date }}</span>
+                      </div>
+
+                      <div *ngIf="userAdoptionRequest.status === 'PENDING'" class="pending-notice">
+                        <p>Your request is being reviewed by our team. You will receive a response soon!</p>
+                      </div>
+
+                      <div *ngIf="userAdoptionRequest.status === 'APPROVED'" class="approved-notice">
+                        <p>Congratulations! Your adoption request has been approved. We will contact you shortly with next steps on email.</p>
+                      </div>
+
+                      <div *ngIf="userAdoptionRequest.status === 'REJECTED'" class="rejected-notice">
+                        <p>Unfortunately, your adoption request was not approved. Please see the admin's response above for more details.</p>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+
+                <div *ngIf="!userAdoptionRequest">
+                  <p class="info-text">
+                    Thank you for your interest in adopting <strong>{{ animal.name }}</strong>!
+                    Please click the button below to submit your adoption request.
+                  </p>
+
+                  <div class="adoption-requirements">
+                    <h3>Requirements for Adoption:</h3>
+                    <ul>
+                      <li>✓ Be at least 18 years old</li>
+                      <li>✓ Have a stable living situation</li>
+                      <li>✓ Be able to provide proper care and attention</li>
+                      <li>✓ Complete the adoption application</li>
+                    </ul>
+                  </div>
+
+                  <button class="btn-adopt" *ngIf="animal.status === 'Available'" (click)="openAdoptionModal()">
+                    💖 Adopt {{ animal.name }}
+                  </button>
+
+                  <div class="alert-info" *ngIf="animal.status !== 'Available'">
+                    <p>This animal is currently not available for adoption (Status: {{ animal.status }})</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div *ngIf="activeTab === 'adoptions' && canEdit()" class="tab-pane">
+              <div class="adoption-requests-header">
+                <h2>Adoption Requests</h2>
+                <button class="btn-clean-adoptions" type="button" (click)="cleanRejectedAdoptionRequests()">
+                  Clean adoption req for this animal
+                </button>
+              </div>
+
+              <div *ngIf="loadingAdoptions" class="loading-state">
+                <p>Loading adoption requests...</p>
+              </div>
+
+              <div *ngIf="!loadingAdoptions && adoptionRequests.length === 0" class="no-data">
+                <p>No adoption requests yet for this animal</p>
+              </div>
+
+              <div *ngIf="!loadingAdoptions && adoptionRequests.length > 0" class="adoption-requests-list">
+                <div *ngFor="let request of adoptionRequests" class="adoption-request-card">
+                  <div class="request-header">
+                    <span class="request-status" [class]="request.status.toLowerCase()">
+                      {{ request.status }}
+                    </span>
+                    <span class="request-date">{{ request.requestDate | date }}</span>
+                  </div>
+
+                  <div class="request-body">
+                    <p><strong>Username:</strong> {{ getAdoptionRequesterDisplay(request) }}</p>
+                    <p><strong>Message:</strong></p>
+                    <p class="request-message">{{ request.message }}</p>
+
+                    <div *ngIf="request.responseMessage" class="response-section">
+                      <p><strong>Admin Response:</strong></p>
+                      <p>{{ request.responseMessage }}</p>
+                      <span class="response-date">Responded: {{ request.responseDate | date }}</span>
+                    </div>
+                  </div>
+
+                  <div *ngIf="request.status === 'PENDING'" class="request-actions">
+                    <button class="btn-success" (click)="approveAdoption(request.id)">✓ Approve</button>
+                    <button class="btn-danger" (click)="rejectAdoption(request.id)">✗ Reject</button>
+                  </div>
+
+                  <div *ngIf="request.status === 'APPROVED'" class="request-actions">
+                    <button class="btn-revoke" (click)="revokeApproval(request.id)">↩ Revoke Approval</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div *ngIf="activeTab === 'medical'" class="tab-pane">
+              <h2>Medical Information</h2>
+
+              <div class="medical-summary">
+                <div class="medical-stat">
+                  <span class="icon">💉</span>
+                  <div>
+                    <strong>Vaccinations</strong>
+                    <p>{{ animal.vaccinated ? 'Up to date' : 'Not vaccinated' }}</p>
+                  </div>
+                </div>
+                <div class="medical-stat">
+                  <span class="icon">⚕️</span>
+                  <div>
+                    <strong>Neutered/Spayed</strong>
+                    <p>{{ animal.neutered ? 'Yes' : 'No' }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="medical-records">
+                <h3>Medical Records</h3>
+                <p *ngIf="isLoggedIn()" class="info-text">
+                  {{
+                    isVet()
+                      ? 'Add and manage medical records for this animal.'
+                      : 'View medical history and treatment records.'
+                  }}
+                </p>
+
+                <button *ngIf="isVet()" class="btn-primary btn-add-medical" (click)="openMedicalModal()">
+                  ➕ Add Medical Record
+                </button>
+
+                <div *ngIf="!isLoggedIn()" class="medical-login-required">
+                  <h4>Login required</h4>
+                  <p>To view this animal's medical records, please log in. Vaccination and neutering status remain visible above.</p>
+                  <button type="button" class="btn-login-records" (click)="goToLogin()">Login</button>
+                </div>
+
+                <div *ngIf="isLoggedIn() && medicalRecords.length === 0" class="no-data">
+                  <p>No medical records available yet.</p>
+                </div>
+
+                <div *ngIf="isLoggedIn() && medicalRecords.length > 0" class="medical-records-list">
+                  <div *ngFor="let record of medicalRecords" class="medical-record-card">
+                    <div class="record-summary">
+                      <div class="record-summary-main">
+                        <span class="record-type">{{ getMedicalRecordTypeDisplay(record) }}</span>
+                        <span class="record-meta">{{ getMedicalRecordCreatorDisplay(record) }}</span>
+                        <span class="record-date">{{ record.recordDate | date:'mediumDate' }}</span>
+                      </div>
+                      <button class="btn-view-record" type="button" (click)="selectMedicalRecord(record)">
+                        {{ selectedMedicalRecord?.id === record.id ? 'Close' : 'View Medical Record Info' }}
+                      </button>
+                    </div>
+
+                    <div class="medical-record-detail-card" *ngIf="selectedMedicalRecord?.id === record.id">
+                      <div class="detail-grid">
+                        <div class="detail-item" *ngIf="record.symptoms">
+                          <span class="detail-label">Symptoms</span>
+                          <span class="detail-value">{{ record.symptoms }}</span>
+                        </div>
+                        <div class="detail-item" *ngIf="record.diagnosis">
+                          <span class="detail-label">Diagnosis</span>
+                          <span class="detail-value">{{ record.diagnosis }}</span>
+                        </div>
+                        <div class="detail-item" *ngIf="record.treatment">
+                          <span class="detail-label">Treatment</span>
+                          <span class="detail-value">{{ record.treatment }}</span>
+                        </div>
+                        <div class="detail-item" *ngIf="record.medications">
+                          <span class="detail-label">Medications</span>
+                          <span class="detail-value">{{ record.medications }}</span>
+                        </div>
+                      </div>
+
+                      <span *ngIf="record.isAiDiagnosis" class="ai-badge">🤖 AI Assisted ({{ record.aiConfidence }}% confidence)</span>
+
+                      <div *ngIf="isVet()" class="record-actions">
+                        <button class="btn-secondary" (click)="openMedicalModal(record)">Edit</button>
+                        <button class="btn-danger" (click)="deleteMedicalRecord(record.id)">Delete</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div *ngIf="activeTab === 'ai-diagnosis' && isVet()" class="tab-pane ai-diagnosis-tab">
+
+
+              <app-vet-ai-chat
+                [embedded]="true"
+                [prefilledSpecies]="animal.species || 'Dog'"
+                [prefilledAnimalName]="animal!.name || ''">
+              </app-vet-ai-chat>
+
+            </div>
+
+
+            <div *ngIf="activeTab === 'shelter'" class="tab-pane">
+              <h2>Shelter Information</h2>
+              <div class="shelter-info">
+                <div class="shelter-item">
+                  <span class="icon">📍</span>
+                  <div>
+                    <strong>Address</strong>
+                    <p>{{ shelterContact.addressLine1 }}</p>
+                    <p>{{ shelterContact.addressLine2 }}</p>
+                  </div>
+                </div>
+                <div class="shelter-item">
+                  <span class="icon">📞</span>
+                  <div>
+                    <strong>Phone</strong>
+                    <p>{{ shelterContact.phone }}</p>
+                  </div>
+                </div>
+                <div class="shelter-item">
+                  <span class="icon">✉️</span>
+                  <div>
+                    <strong>Email</strong>
+                    <p>{{ shelterContact.email }}</p>
+                  </div>
+                </div>
+                <div class="shelter-item">
+                  <span class="icon">🕒</span>
+                  <div>
+                    <strong>Hours</strong>
+                    <p>{{ shelterContact.hoursWeek }}</p>
+                    <p>{{ shelterContact.hoursWeekend }}</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div *ngIf="showAdoptionModal" class="modal-overlay" (click)="closeAdoptionModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Adoption Application for {{ animal?.name }}</h2>
+      <button class="modal-close" (click)="closeAdoptionModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Please tell us why you would like to adopt {{ animal?.name }} and how you can provide a loving home:</p>
+      <textarea
+        [(ngModel)]="adoptionMessage"
+        placeholder="Explain your living situation, experience with pets, and why you're interested in adopting this animal..."
+        rows="6"
+        class="adoption-textarea">
+      </textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeAdoptionModal()">Cancel</button>
+      <button class="btn-primary" (click)="submitAdoptionRequest()">Submit Application</button>
+    </div>
+  </div>
+</div>
+
+
+<div *ngIf="showMedicalModal" class="modal-overlay" (click)="closeMedicalModal()">
+  <div class="modal-content medical-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="header-content">
+        <div class="icon-wrapper">
+          <span class="modal-icon">🏥</span>
+        </div>
+        <h2>{{ editingMedicalRecord?.id ? 'Edit' : 'Add' }} Medical Record</h2>
+      </div>
+      <button class="modal-close" (click)="closeMedicalModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label>
+            Record Type
+          </label>
+          <select
+            [(ngModel)]="editingMedicalRecord!.recordType"
+            (ngModelChange)="onMedicalRecordTypeChange($event)">
+            <option value="CHECKUP">Checkup</option>
+            <option value="VACCINATION">Vaccination</option>
+            <option value="SURGERY">Surgery</option>
+            <option value="EMERGENCY">Emergency</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="editingMedicalRecord!.recordType === 'OTHER'">
+        <label>
+          Other record type details
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="editingMedicalRecord!.notes"
+          placeholder="Write what this other medical record type means..." />
+      </div>
+
+      <div class="form-group">
+        <label>
+          Symptoms
+        </label>
+        <textarea [(ngModel)]="editingMedicalRecord!.symptoms"
+                  rows="3"
+                  placeholder="Describe observed symptoms..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>
+          Diagnosis
+        </label>
+        <textarea [(ngModel)]="editingMedicalRecord!.diagnosis"
+                  rows="3"
+                  placeholder="Enter diagnosis details..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>
+          Treatment
+        </label>
+        <textarea [(ngModel)]="editingMedicalRecord!.treatment"
+                  rows="3"
+                  placeholder="Describe treatment plan..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>
+          Medications
+        </label>
+        <input type="text"
+               [(ngModel)]="editingMedicalRecord!.medications"
+               placeholder="List medications prescribed..." />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeMedicalModal()">Cancel</button>
+      <button class="btn-save" (click)="saveMedicalRecord()">
+        <span class="btn-icon">💾</span>
+        Save Record
+      </button>
+    </div>
+  </div>
+</div>
+

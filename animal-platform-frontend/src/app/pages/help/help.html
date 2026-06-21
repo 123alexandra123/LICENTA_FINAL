@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+
+<div class="help-page" [ngClass]="role.toLowerCase()">
+  <section class="page-header">
+    <div class="container">
+      <h1>{{ roleTitle }}</h1>
+      <p>{{ roleIntro }}</p>
+
+      <div class="quick-actions">
+        <a [routerLink]="primaryLink" class="help-action primary">{{ primaryLabel }}</a>
+        <a [routerLink]="secondaryLink" class="help-action secondary">{{ secondaryLabel }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="help-content">
+    <div class="container">
+      <div class="help-grid">
+        <article
+          class="help-card"
+          *ngFor="let section of sections; let i = index">
+          <div class="card-index">{{ i + 1 }}</div>
+          <h2>{{ section.title }}</h2>
+          <p class="card-text">{{ section.text }}</p>
+
+          <div class="steps">
+            <div class="step" *ngFor="let action of section.actions">
+              <h3>{{ action.title }}</h3>
+              <p>{{ action.text }}</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="support-panel">
+        <div>
+          <h2>{{ supportTitle }}</h2>
+          <p>{{ supportText }}</p>
+        </div>
+        <a routerLink="/" class="help-action secondary">Home</a>
+      </div>
+    </div>
+  </section>
+</div>

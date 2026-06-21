@@ -1,0 +1,232 @@
+<div class="register-container">
+  <div class="form-box">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join AnimalCare and start helping today 🐶</p>
+
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm" autocomplete="off">
+
+      <input type="text" style="display:none;" autocomplete="off">
+      <input type="password" style="display:none;" autocomplete="off">
+
+
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Username *"
+          [(ngModel)]="registerData.username"
+          name="username"
+          autocomplete="off"
+          required
+          minlength="3"
+          #username="ngModel"
+          [class.error]="username.invalid && username.touched"
+        />
+        <div *ngIf="username.invalid && username.touched" class="field-error">
+          Username must be at least 3 characters
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="First Name *"
+          [(ngModel)]="registerData.firstName"
+          name="firstName"
+          autocomplete="off"
+          required
+          #firstName="ngModel"
+          [class.error]="firstName.invalid && firstName.touched"
+        />
+        <div *ngIf="firstName.invalid && firstName.touched" class="field-error">
+          First name is required
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Last Name *"
+          [(ngModel)]="registerData.lastName"
+          name="lastName"
+          autocomplete="off"
+          required
+          #lastName="ngModel"
+          [class.error]="lastName.invalid && lastName.touched"
+        />
+        <div *ngIf="lastName.invalid && lastName.touched" class="field-error">
+          Last name is required
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <input
+          type="email"
+          placeholder="Email *"
+          [(ngModel)]="registerData.email"
+          name="email"
+          autocomplete="new-email"
+          required
+          #email="ngModel"
+          [class.error]="email.invalid && email.touched"
+        />
+        <div *ngIf="email.invalid && email.touched" class="field-error">
+          Please enter a valid email
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <input
+          type="tel"
+          placeholder="Phone *"
+          [(ngModel)]="registerData.phone"
+          name="phone"
+          autocomplete="off"
+          required
+          #phone="ngModel"
+          [class.error]="phone.invalid && phone.touched"
+        />
+        <div *ngIf="phone.invalid && phone.touched" class="field-error">
+          Phone number is required
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Address (optional)"
+          [(ngModel)]="registerData.address"
+          name="address"
+          autocomplete="off"
+        />
+      </div>
+
+
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="City *"
+          [(ngModel)]="registerData.city"
+          name="city"
+          autocomplete="off"
+          required
+          #city="ngModel"
+          [class.error]="city.invalid && city.touched"
+        />
+        <div *ngIf="city.invalid && city.touched" class="field-error">
+          City is required
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <input
+          type="text"
+          placeholder="Country *"
+          [(ngModel)]="registerData.country"
+          name="country"
+          autocomplete="off"
+          required
+          #country="ngModel"
+          [class.error]="country.invalid && country.touched"
+        />
+        <div *ngIf="country.invalid && country.touched" class="field-error">
+          Country is required
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input type="text" value="Pet Adopter Account" readonly />
+        <div class="role-description">
+          Public registration creates only adopter accounts.
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <div class="password-field">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Password"
+            [(ngModel)]="registerData.password"
+            name="password"
+            autocomplete="new-password"
+            required
+            minlength="6"
+            #password="ngModel"
+            [class.error]="password.invalid && password.touched"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+          >
+            {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+          </button>
+        </div>
+        <div *ngIf="password.invalid && password.touched" class="field-error">
+          Password must be at least 6 characters
+        </div>
+      </div>
+
+
+      <div class="input-group">
+        <div class="password-field">
+          <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            placeholder="Confirm Password"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            autocomplete="new-password"
+            required
+            #confirmPwd="ngModel"
+            [class.error]="(confirmPwd.invalid && confirmPwd.touched) || (confirmPassword !== registerData.password && confirmPassword !== '')"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="toggleConfirmPasswordVisibility()"
+          >
+            {{ showConfirmPassword ? '👁️' : '👁️‍🗨️' }}
+          </button>
+        </div>
+        <div *ngIf="confirmPassword !== registerData.password && confirmPassword !== ''" class="field-error">
+          Passwords do not match
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="register-btn"
+        [disabled]="registerForm.invalid || isLoading || confirmPassword !== registerData.password"
+        [class.loading]="isLoading"
+      >
+        <span *ngIf="!isLoading">🚀 Create Account</span>
+        <span *ngIf="isLoading">⏳ Creating Account...</span>
+      </button>
+    </form>
+
+
+
+    <p class="redirect">
+      Already have an account?
+      <a routerLink="/login">Login here</a>
+    </p>
+
+
+  </div>
+</div>

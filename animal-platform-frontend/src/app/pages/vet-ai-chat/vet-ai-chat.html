@@ -1,0 +1,232 @@
+<app-navbar *ngIf="!embedded"></app-navbar>
+
+<div class="vet-chat-page" [class.embedded-mode]="embedded">
+
+
+  <div class="page-header" *ngIf="!embedded">
+    <div class="header-inner">
+      <div class="header-icon">🩺</div>
+      <div>
+        <h1>Dr. AI &mdash; Consultație Veterinară Clinică</h1>
+        <p>Asistent diagnostic &middot; Dr. {{ currentUsername }}</p>
+      </div>
+      <div class="api-status" *ngIf="apiOnline !== null">
+        <span class="status-dot" [class.online]="apiOnline" [class.offline]="!apiOnline"></span>
+        <span>{{ apiOnline ? 'AI online' : 'AI offline' }}</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="config-wrapper" *ngIf="!chatStarted && !embedded">
+    <div class="config-card">
+      <h2>Înregistrare caz nou</h2>
+      <p class="config-subtitle">Completați datele pacientului pentru a iniția consultul clinic</p>
+
+      <div class="form-group">
+        <label for="speciesSelect">Specia *</label>
+        <select id="speciesSelect" [(ngModel)]="animalSpecies" (ngModelChange)="onSetupChange()" class="form-control">
+          <option *ngFor="let s of speciesOptions" [value]="s.value">{{ s.label }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="animalNameInput">
+          Numele animalului
+          <span class="optional">(opțional)</span>
+        </label>
+        <input
+          id="animalNameInput"
+          type="text"
+          [(ngModel)]="animalName"
+          (ngModelChange)="onSetupChange()"
+          class="form-control"
+          placeholder="ex: Rex, Mimi, Bruno..."
+          (keydown.enter)="startChat()"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="api-warning" *ngIf="apiOnline === false">
+        <span>⚠ Python AI API offline &mdash; rulați: <code>python AI_MODEL/vet_chat.py --api</code></span>
+      </div>
+
+      <div class="lang-toggle">
+        <span class="lang-label">Language / Limbă:</span>
+        <div class="lang-buttons">
+          <button [class.active]="language === 'ro'" (click)="setLanguage('ro')">🇷🇴 Română</button>
+          <button [class.active]="language === 'en'" (click)="setLanguage('en')">🇬🇧 English</button>
+        </div>
+      </div>
+
+      <button class="btn-start" (click)="startChat()" [disabled]="!animalSpecies">
+        <span class="btn-icon">🔍</span> Inițiați Consultul Clinic
+      </button>
+    </div>
+  </div>
+
+
+  <div class="embedded-start" *ngIf="embedded && !chatStarted">
+    <h2>🩺 AI Veterinary Assistant</h2>
+    <p class="info-text">
+      <strong>Chat with Dr. AI</strong> — The veterinary assistant asks guided questions to obtain a diagnosis based on our machine learning model trained on real veterinary data.
+      This model is advisory and does not replace the expertise of a veterinarian — it is designed to support clinicians in complex cases.
+    </p>
+    <div class="chat-start">
+      <div class="start-card">
+        <div class="doctor-avatar">🩺</div>
+        <h3>Start a conversation with Dr. AI</h3>
+        <p>AI-guided consultation for an accurate ML-based veterinary diagnosis.</p>
+        <ul class="benefits-list">
+          <li>Fast AI-based diagnosis</li>
+          <li>Specialist-guided questions</li>
+          <li>Treatment recommendations</li>
+        </ul>
+        <div class="start-actions">
+          <div class="lang-toggle">
+            <span class="lang-label">Language:</span>
+            <div class="lang-buttons">
+              <button [class.active]="language === 'ro'" (click)="setLanguage('ro')">🇷🇴 Română</button>
+              <button [class.active]="language === 'en'" (click)="setLanguage('en')">🇬🇧 English</button>
+            </div>
+          </div>
+          <button class="btn-ai" (click)="startChat()" [disabled]="!animalSpecies">
+            💬 Start Conversation
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="chat-wrapper" *ngIf="chatStarted">
+
+
+    <div class="animal-bar" *ngIf="!embedded">
+      <div class="animal-info">
+        <span class="species-icon">{{ getSpeciesIcon(animalSpecies) }}</span>
+        <span class="species-label">{{ animalSpecies }}</span>
+        <span class="animal-name" *ngIf="animalName">&middot; {{ animalName }}</span>
+      </div>
+      <button class="btn-new" (click)="resetChat()">+ Caz nou</button>
+    </div>
+
+
+    <div class="messages-area" #messagesContainer>
+
+      <div
+        *ngFor="let msg of displayMessages"
+        class="msg-row"
+        [class.msg-user]="msg.role === 'user'"
+        [class.msg-ai]="msg.role === 'assistant'"
+      >
+        <span class="msg-avatar" *ngIf="msg.role === 'assistant'">🩺</span>
+        <div class="msg-bubble">{{ msg.content }}</div>
+        <span class="msg-avatar" *ngIf="msg.role === 'user'">👨‍⚕️</span>
+      </div>
+
+
+      <div class="msg-row msg-ai" *ngIf="loading">
+        <span class="msg-avatar">🩺</span>
+        <div class="msg-bubble typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+
+      <div class="diagnosis-card" *ngIf="mlResult">
+      <div class="diag-header">
+        <span>📋</span>
+        <h3>{{ language === 'en' ? 'Differential Diagnosis Report' : 'Raport Diagnostic Diferențial' }}</h3>
+      </div>
+
+      <div class="diag-grid">
+
+        <div class="diag-item span-2">
+          <span class="diag-label">{{ language === 'en' ? 'Primary diagnosis' : 'Diagnostic principal' }}</span>
+          <span class="diag-value primary">{{ mlResult.primaryDiagnosis }}</span>
+          <div class="confidence-bar-wrap">
+            <div class="confidence-bar" [style.width.%]="mlResult.confidence"></div>
+          </div>
+          <span class="confidence-text">{{ language === 'en' ? 'Model confidence' : 'Confidență model' }}: {{ mlResult.confidence }}%</span>
+          <div class="confidence-note" *ngIf="mlResult.lowConfidence">
+            {{ language === 'en'
+              ? 'Low model confidence: the primary result is shown as a clinical syndrome and the differential list should be interpreted cautiously.'
+              : 'Încredere scăzută: rezultatul principal este afișat ca sindrom clinic, iar lista diferențială trebuie interpretată cu prudență.' }}
+          </div>
+        </div>
+
+        <div class="diag-item">
+          <span class="diag-label">{{ language === 'en' ? 'Urgency' : 'Urgență' }}</span>
+          <span class="badge" [ngClass]="urgencyClass(mlResult.urgencyLevel)">
+            {{ mlResult.urgencyLevel }}
+          </span>
+        </div>
+
+        <div class="diag-item">
+          <span class="diag-label">{{ language === 'en' ? 'Severity' : 'Severitate' }}</span>
+          <span class="badge badge-neutral">{{ mlResult.severityLevel }}</span>
+        </div>
+
+        <div class="diag-item">
+          <span class="diag-label">{{ language === 'en' ? 'Disease probability' : 'Probabilitate boală' }}</span>
+          <span class="badge badge-neutral">{{ mlResult.probabilityLevel }}</span>
+        </div>
+
+      </div>
+
+      <div class="diag-section">
+        <h4>{{ differentialHeading() }}</h4>
+        <ol class="diff-list">
+          <li *ngFor="let d of mlResult.differentialDiagnoses">{{ d }}</li>
+        </ol>
+      </div>
+
+      <div class="diag-section">
+        <h4>{{ language === 'en' ? 'Recommended diagnostic investigations' : 'Investigații paraclinice recomandate' }}</h4>
+        <ul class="diag-bullets">
+          <li *ngFor="let item of mlResult.recommendedInvestigations">{{ item }}</li>
+        </ul>
+      </div>
+
+      <div class="diag-section">
+        <h4>{{ language === 'en' ? 'Initial management' : 'Conduită inițială' }}</h4>
+        <ul class="diag-bullets">
+          <li *ngFor="let item of mlResult.initialManagement">{{ item }}</li>
+        </ul>
+      </div>
+
+      <div class="diag-actions">
+        <button class="btn-download-report" type="button" (click)="downloadDiagnosisReportPdf()">
+          {{ language === 'en' ? 'Download report as PDF' : 'Descarcă raportul ca PDF' }}
+        </button>
+        <button class="btn-start" (click)="resetChat()">{{ language === 'en' ? '+ New case' : '+ Caz nou' }}</button>
+      </div>
+    </div>
+
+    </div>
+
+
+    <div class="input-area" *ngIf="!diagnosisDone">
+      <textarea
+        #chatTextarea
+        [(ngModel)]="userInput"
+        (ngModelChange)="onDraftChange()"
+        (keydown.enter)="onEnter($event)"
+        placeholder="Descrieți semnele clinice, parametrii vitali, examenul fizic..."
+        [disabled]="loading"
+        rows="2"
+        class="chat-textarea"
+      ></textarea>
+      <button
+        class="btn-send"
+        (click)="sendMessage()"
+        [disabled]="loading || !userInput.trim()"
+      >
+        <span *ngIf="!loading">➤</span>
+        <span *ngIf="loading" class="spinner">⟳</span>
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-05-29T23:02:46.135820",
+  "dataset": "dataset/newdataset_v2_100000_100d_s5.csv",
+  "dataset_size": 100000,
+  "train_size": 80000,
+  "test_size": 20000,
+  "diagnosis": {
+    "accuracy": 0.8826,
+    "balanced_accuracy": 0.8826,
+    "macro_f1": 0.8825112202357143,
+    "top3_accuracy": 0.9902,
+    "classes": 100
+  },
+  "severity": {
+    "accuracy": 0.8613,
+    "balanced_accuracy": 0.8404662239974824,
+    "macro_f1": 0.8578182662015289,
+    "top3_accuracy": 0.97565,
+    "classes": 3
+  },
+  "category": {
+    "accuracy": 0.9988,
+    "balanced_accuracy": 0.9985824561403508,
+    "macro_f1": 0.9988332316816694,
+    "top3_accuracy": 1.0,
+    "classes": 5
+  }
+}

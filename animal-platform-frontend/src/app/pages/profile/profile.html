@@ -1,0 +1,155 @@
+<app-navbar></app-navbar>
+
+<div class="profile-page">
+  <div class="container">
+    <header class="account-page-header">
+      <h1>My Account</h1>
+    </header>
+
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="error" class="alert alert-error">
+      {{ error }}
+    </div>
+
+
+    <div class="profile-content">
+
+      <div class="profile-section personal-info-section">
+        <div class="card-top-actions">
+          <div class="action-buttons">
+            <button *ngIf="!editMode" class="btn btn-primary" (click)="toggleEditMode()">
+              ✏️ Edit Profile
+            </button>
+            <button *ngIf="editMode" class="btn btn-success" (click)="saveProfile()" [disabled]="loading">
+              💾 Save Changes
+            </button>
+            <button *ngIf="editMode" class="btn btn-secondary" (click)="toggleEditMode()">
+              ❌ Cancel
+            </button>
+          </div>
+          <div class="member-since-top">
+            Member since {{ user.createdAt | date:'MMMM yyyy' }}
+          </div>
+        </div>
+
+        <div class="personal-overview">
+          <div class="avatar-section">
+            <div class="avatar-wrapper">
+              <img [src]="getAvatarUrl()" [alt]="user.username" class="avatar">
+              <label for="avatar-upload" class="avatar-edit" title="Change photo">
+                <span>📷</span>
+                <input type="file" id="avatar-upload" accept="image/*" (change)="onFileSelected($event)" style="display: none;">
+              </label>
+              <button *ngIf="!isDefaultAvatar()" class="avatar-delete" (click)="deleteAvatar()" title="Delete photo">
+                <span>🗑️</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="header-info">
+            <h1 class="username">{{ user.username }}</h1>
+            <span class="role-badge" [ngClass]="getRoleBadgeClass()">{{ user.role }}</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Personal Information</h2>
+        <div class="info-grid">
+          <div class="info-column">
+            <div class="info-item">
+              <label>Username</label>
+              <input *ngIf="editMode" type="text" [(ngModel)]="user.username" class="form-input">
+              <p *ngIf="!editMode">{{ user.username }}</p>
+            </div>
+
+            <div class="info-item">
+              <label>First Name</label>
+              <input *ngIf="editMode" type="text" [(ngModel)]="user.firstName" class="form-input">
+              <p *ngIf="!editMode">{{ user.firstName || 'Not provided' }}</p>
+            </div>
+
+            <div class="info-item">
+              <label>Last Name</label>
+              <input *ngIf="editMode" type="text" [(ngModel)]="user.lastName" class="form-input">
+              <p *ngIf="!editMode">{{ user.lastName || 'Not provided' }}</p>
+            </div>
+
+            <div class="info-item">
+              <label>Email</label>
+              <input *ngIf="editMode" type="email" [(ngModel)]="user.email" class="form-input">
+              <p *ngIf="!editMode">{{ user.email }}</p>
+            </div>
+          </div>
+
+          <div class="info-column">
+            <div class="info-item">
+              <label>Address</label>
+              <input *ngIf="editMode" type="text" [(ngModel)]="user.address" class="form-input">
+              <p *ngIf="!editMode">{{ user.address || 'Not provided' }}</p>
+            </div>
+
+            <div class="info-item">
+              <label>Country</label>
+              <input *ngIf="editMode" type="text" [(ngModel)]="user.country" class="form-input">
+              <p *ngIf="!editMode">{{ user.country || 'Not provided' }}</p>
+            </div>
+
+            <div class="info-item">
+              <label>City</label>
+              <input *ngIf="editMode" type="text" [(ngModel)]="user.city" class="form-input">
+              <p *ngIf="!editMode">{{ user.city || 'Not provided' }}</p>
+            </div>
+
+            <div class="info-item">
+              <label>Phone</label>
+              <input *ngIf="editMode" type="tel" [(ngModel)]="user.phone" class="form-input">
+              <p *ngIf="!editMode">{{ user.phone || 'Not provided' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-secondary-grid">
+
+        <div class="profile-section compact-card security-card">
+          <h2 class="section-title">Account Security</h2>
+
+          <button class="btn btn-secondary" (click)="togglePasswordChange()">
+            🔒 {{ showPasswordChange ? 'Cancel' : 'Change Password' }}
+          </button>
+
+          <div *ngIf="showPasswordChange" class="password-change-form">
+            <div class="form-group">
+              <label>Old Password</label>
+              <input type="password" [(ngModel)]="oldPassword" class="form-input" placeholder="Enter old password">
+            </div>
+
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" [(ngModel)]="newPassword" class="form-input" placeholder="Enter new password">
+            </div>
+
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <input type="password" [(ngModel)]="confirmPassword" class="form-input" placeholder="Confirm new password">
+            </div>
+
+            <button class="btn btn-primary" (click)="changePassword()" [disabled]="loading">
+              Update Password
+            </button>
+          </div>
+        </div>
+
+
+        <div class="profile-section compact-card actions-card">
+          <h2 class="section-title">Account Actions</h2>
+          <button class="btn btn-danger" (click)="logout()">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

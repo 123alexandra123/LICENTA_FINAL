@@ -1,0 +1,43 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+
+@Component({
+  selector: 'app-forgot-password',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './forgot-password.html',
+  styleUrl: './forgot-password.scss'
+})
+export class ForgotPasswordComponent {
+  email = '';
+  loading = false;
+  errorMessage = '';
+  successMessage = '';
+
+  constructor(private authService: AuthService) {}
+
+  onSubmit(): void {
+    if (!this.email.trim()) {
+      this.errorMessage = 'Please enter your email.';
+      return;
+    }
+
+    this.loading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    this.authService.forgotPassword({ email: this.email.trim() }).subscribe({
+      next: (message) => {
+        this.successMessage = message;
+        this.loading = false;
+      },
+      error: (error) => {
+        this.errorMessage = error.message;
+        this.loading = false;
+      }
+    });
+  }
+}
