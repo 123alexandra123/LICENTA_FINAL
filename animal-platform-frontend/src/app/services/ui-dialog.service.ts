@@ -1,5 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+/** logica frontend din ui-dialog.service.ts */
 
+import { Injectable, signal } from '@angular/core';
+/** limitează tipurile de dialoguri acceptate de serviciul comun */
 export type UiDialogType = 'alert' | 'confirm' | 'prompt';
 
 interface UiDialogState {
@@ -13,13 +15,14 @@ interface UiDialogState {
   resolve: (value: boolean | string | null) => void;
 }
 
+/** oferă o interfață comună pentru dialoguri în toată aplicația */
 @Injectable({
   providedIn: 'root'
 })
 export class UiDialogService {
   private readonly dialogState = signal<UiDialogState | null>(null);
   readonly dialog = this.dialogState.asReadonly();
-
+  /** gestionează pasul alert din fluxul componentei */
   alert(message: string, title = 'Notification', confirmText = 'OK'): Promise<void> {
     return new Promise<void>((resolve) => {
       this.dialogState.set({
@@ -77,7 +80,7 @@ export class UiDialogService {
       });
     });
   }
-
+  /** închide secțiunea asociată cu close */
   close(result: boolean | string | null): void {
     const currentDialog = this.dialogState();
     if (!currentDialog) {

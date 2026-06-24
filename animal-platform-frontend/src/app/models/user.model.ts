@@ -1,3 +1,5 @@
+/** definește structura datelor folosite pentru un utilizator în frontend */
+
 export interface User {
   id?: number;
   username: string;

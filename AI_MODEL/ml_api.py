@@ -1,3 +1,5 @@
+"""expune prin Flask predicțiile modelului veterinar într-un format compatibil cu backend-ul Java"""
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import joblib
@@ -179,11 +181,13 @@ EN_SYNONYMS = {
 
 
 def _pair_slug(symptom_name):
+    """transformă denumirea unui simptom într-o cheie stabilă pentru combinații"""
     s = re.sub(r'[^a-z0-9]+', '_', symptom_name.lower().strip())
     return s.strip('_') or 'x'
 
 
 def parse_symptoms_to_features(symptoms_text):
+    """transformă textul simptomelor în caracteristicile binare așteptate de model"""
     expected_features = metadata.get('feature_names', metadata.get('feature_columns', []))
 
 
@@ -202,10 +206,12 @@ def parse_symptoms_to_features(symptoms_text):
     features = {f: 0 for f in expected_features}
 
     def activate(feature_key):
+        """setează pe 1 simptomul găsit, ca modelul să știe că apare în textul primit"""
         if feature_key in features:
             features[feature_key] = 1
 
     def activate_by_symptom_name(name: str) -> bool:
+        """verifică dacă simptomul primit există în lista folosită de model și îl marchează ca prezent"""
         name_lower = name.strip().lower()
         matched = False
 
@@ -307,6 +313,7 @@ def parse_symptoms_to_features(symptoms_text):
 
 
 def split_symptoms_for_homefocus(symptoms_text, active_has):
+    """separă simptomele într-o listă curată pentru modelul final"""
     symptoms = []
     for col in active_has:
         clean = col[4:].strip() if col.startswith('has_') else col.strip()
@@ -331,6 +338,7 @@ def split_symptoms_for_homefocus(symptoms_text, active_has):
 
 
 def predict_homefocus(species, age, symptoms_text, active_has):
+    """rulează modelul final folosind specia, vârsta și simptomele primite"""
     if not HOMEFOCUS_LOADED:
         return None
 
@@ -366,6 +374,7 @@ def map_to_java_response(
     possible_conditions_override=None,
     ai_model_version=None,
 ):
+    """transformă rezultatul modelului în răspunsul trimis către backend, cu toate câmpurile necesare"""
     java_urgency = urgency
 
 
@@ -460,12 +469,14 @@ DISEASE_TREATMENTS = {
 
 
 def get_recommended_treatments_from_differentials(disease_names, severity, urgency):
+    """reunește recomandările potrivite diagnosticelor diferențiale și nivelului de urgență"""
     GENERIC_DISEASES = {'Internal Parasites', 'Viral Infection (Unspecified)', 'Malnutrition'}
 
     treatments = []
     seen = set()
 
     def add_treatments_for(disease):
+        """adaugă recomandările cunoscute pentru diagnosticul indicat, fără duplicate"""
         for keyword, tx_list in DISEASE_TREATMENTS.items():
             if keyword.lower() in disease.lower():
                 for tx in tx_list:
@@ -513,6 +524,7 @@ def get_recommended_treatments_from_differentials(disease_names, severity, urgen
 
 
 def build_diagnostic_notes(disease, probability, severity, urgency):
+    """compune explicațiile și avertismentele afișate lângă diagnostic"""
     notes = []
 
 
@@ -538,6 +550,7 @@ def build_diagnostic_notes(disease, probability, severity, urgency):
 
 @app.route('/api/health', methods=['GET'])
 def health_check():
+    """verifică dacă API-ul Python (ml_api.py) funcționează și dacă modelele sunt pregătite"""
     return jsonify({
         "status": "healthy",
         "models_loaded": MODELS_LOADED,
@@ -547,6 +560,7 @@ def health_check():
 
 @app.route('/api/models/info', methods=['GET'])
 def model_info():
+    """arată ce informații are modelul încărcat și ce tipuri de rezultate poate trimite"""
     if not MODELS_LOADED:
         return jsonify({"error": "Models not loaded"}), 500
 
@@ -562,6 +576,7 @@ def model_info():
 
 @app.route('/api/predict', methods=['POST'])
 def predict():
+    """rulează predicția și întoarce rezultatul clinic într-o formă structurată"""
     if not MODELS_LOADED:
         return jsonify({"error": "ML models not loaded"}), 500
 

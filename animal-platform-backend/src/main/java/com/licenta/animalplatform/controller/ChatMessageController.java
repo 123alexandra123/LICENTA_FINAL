@@ -15,6 +15,9 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * oferă acces REST la conversațiile dintre utilizatori și medicii veterinari
+ */
 @RestController
 @RequestMapping("/api/chat")
 public class ChatMessageController {
@@ -31,6 +34,9 @@ public class ChatMessageController {
     @Autowired
     private UserRepository userRepository;
 
+    /**
+     * validează și salvează mesajul, apoi îl transmite către destinatar
+     */
     @PostMapping("/send")
     public ResponseEntity<ChatMessage> sendMessage(@RequestBody ChatMessage message) {
         User currentUser = authenticatedUserService.getCurrentUser();
@@ -43,6 +49,9 @@ public class ChatMessageController {
         return ResponseEntity.ok(savedMessage);
     }
 
+    /**
+     * întoarce, în ordine cronologică, conversația dintre cei doi utilizatori
+     */
     @GetMapping("/conversation")
     public ResponseEntity<List<ChatMessage>> getConversation(
             @RequestParam Integer user1,
@@ -57,6 +66,9 @@ public class ChatMessageController {
         return ResponseEntity.ok(messages);
     }
 
+    /**
+     * întoarce toate mesajele în care este implicat utilizatorul indicat
+     */
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<ChatMessage>> getAllMessagesForUser(@PathVariable Integer userId) {
         authenticatedUserService.requireSelfOrAdmin(userId);
@@ -64,6 +76,9 @@ public class ChatMessageController {
         return ResponseEntity.ok(messages);
     }
 
+    /**
+     * întoarce mesajele care nu au fost încă citite de utilizator
+     */
     @GetMapping("/unread/{userId}")
     public ResponseEntity<List<ChatMessage>> getUnreadMessages(@PathVariable Integer userId) {
         authenticatedUserService.requireSelfOrAdmin(userId);
@@ -71,6 +86,9 @@ public class ChatMessageController {
         return ResponseEntity.ok(messages);
     }
 
+    /**
+     * întoarce mesajele utilizatorului care aparțin tipului de conversație cerut
+     */
     @GetMapping("/type")
     public ResponseEntity<List<ChatMessage>> getMessagesByType(
             @RequestParam Integer userId,
@@ -81,6 +99,9 @@ public class ChatMessageController {
         return ResponseEntity.ok(messages);
     }
 
+    /**
+     * marchează mesajul indicat ca fiind citit
+     */
     @PatchMapping("/{messageId}/read")
     public ResponseEntity<Void> markAsRead(@PathVariable Long messageId) {
         User currentUser = authenticatedUserService.getCurrentUser();
@@ -88,6 +109,9 @@ public class ChatMessageController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * schimbă textul unui mesaj existent, dacă utilizatorul are dreptul să îl modifice
+     */
     @PatchMapping("/{messageId}")
     public ResponseEntity<ChatMessage> updateMessage(
             @PathVariable Long messageId,
@@ -98,6 +122,9 @@ public class ChatMessageController {
         return ResponseEntity.ok(updatedMessage);
     }
 
+    /**
+     * șterge mesajul și notifică participanții conversației în timp real
+     */
     @DeleteMapping("/{messageId}")
     public ResponseEntity<Void> deleteMessage(
             @PathVariable Long messageId,
@@ -107,6 +134,9 @@ public class ChatMessageController {
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     * marchează drept citite toate mesajele din conversația indicată
+     */
     @PatchMapping("/read-all")
     public ResponseEntity<Void> markAllAsRead(
             @RequestParam Integer senderId,
@@ -116,6 +146,9 @@ public class ChatMessageController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * construiește lista persoanelor cu care utilizatorul a purtat conversații
+     */
     @GetMapping("/partners/{userId}")
     public ResponseEntity<List<Map<String, Object>>> getConversationPartners(@PathVariable Integer userId) {
         authenticatedUserService.requireSelfOrAdmin(userId);
@@ -123,11 +156,17 @@ public class ChatMessageController {
         return ResponseEntity.ok(partners);
     }
 
+    /**
+     * publică mesajul pe canalele WebSocket ale expeditorului și destinatarului
+     */
     private void broadcastMessage(ChatMessage message) {
         messagingTemplate.convertAndSend("/queue/messages/" + message.getReceiverId(), message);
         messagingTemplate.convertAndSend("/queue/messages/" + message.getSenderId(), message);
     }
 
+    /**
+     * pune în mesaj datele utilizatorului autentificat, ca expeditorul să nu poată fi falsificat din frontend
+     */
     private void applySenderFromAuthenticatedUser(ChatMessage message, User currentUser) {
         message.setSenderId(currentUser.getId());
         message.setSenderName(getDisplayName(currentUser));
@@ -139,6 +178,9 @@ public class ChatMessageController {
         });
     }
 
+    /**
+     * alege numele afișat în conversație din datele disponibile în profil
+     */
     private String getDisplayName(User user) {
         String fullName = ((user.getFirstName() != null ? user.getFirstName() : "") + " "
                 + (user.getLastName() != null ? user.getLastName() : "")).trim();

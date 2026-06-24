@@ -13,6 +13,9 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * expune operațiile REST folosite pentru trimiterea și administrarea cererilor de adopție
+ */
 @RestController
 @RequestMapping("/api/adoptions")
 public class AdoptionController {
@@ -23,7 +26,9 @@ public class AdoptionController {
     @Autowired
     private AuthenticatedUserService authenticatedUserService;
 
-
+    /**
+     * creează o cerere de adopție nouă după verificarea datelor și a disponibilității animalului
+     */
     @PostMapping
     public ResponseEntity<Adoption> createAdoptionRequest(@RequestBody Adoption adoption) {
         User currentUser = authenticatedUserService.getCurrentUser();
@@ -37,7 +42,9 @@ public class AdoptionController {
         }
     }
 
-
+    /**
+     * întoarce toate cererile de adopție înregistrate
+     */
     @GetMapping
     public ResponseEntity<List<Adoption>> getAllAdoptions() {
         authenticatedUserService.requireAdmin(authenticatedUserService.getCurrentUser());
@@ -45,7 +52,9 @@ public class AdoptionController {
         return ResponseEntity.ok(adoptions);
     }
 
-
+    /**
+     * întoarce cererile de adopție depuse pentru animalul indicat
+     */
     @GetMapping("/animal/{animalId}")
     public ResponseEntity<List<Adoption>> getAdoptionsByAnimal(@PathVariable Long animalId) {
         authenticatedUserService.requireAdmin(authenticatedUserService.getCurrentUser());
@@ -53,7 +62,9 @@ public class AdoptionController {
         return ResponseEntity.ok(adoptions);
     }
 
-
+    /**
+     * întoarce cererile de adopție trimise de utilizatorul indicat
+     */
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<Adoption>> getAdoptionsByUser(@PathVariable Integer userId) {
         authenticatedUserService.requireSelfOrAdmin(userId);
@@ -61,7 +72,9 @@ public class AdoptionController {
         return ResponseEntity.ok(adoptions);
     }
 
-
+    /**
+     * filtrează cererile de adopție după starea lor curentă
+     */
     @GetMapping("/status/{status}")
     public ResponseEntity<List<Adoption>> getAdoptionsByStatus(@PathVariable String status) {
         authenticatedUserService.requireAdmin(authenticatedUserService.getCurrentUser());
@@ -69,7 +82,9 @@ public class AdoptionController {
         return ResponseEntity.ok(adoptions);
     }
 
-
+    /**
+     * caută o cerere de adopție după identificator
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Adoption> getAdoptionById(@PathVariable Long id) {
         Adoption adoption = adoptionService.getAdoptionById(id)
@@ -81,7 +96,9 @@ public class AdoptionController {
         return ResponseEntity.ok(adoption);
     }
 
-
+    /**
+     * schimbă starea cererii de adopție și păstrează răspunsul oferit solicitantului
+     */
     @PatchMapping("/{id}")
     public ResponseEntity<Adoption> updateAdoptionStatus(
             @PathVariable Long id,
@@ -97,7 +114,9 @@ public class AdoptionController {
         }
     }
 
-
+    /**
+     * șterge cererea de adopție indicată
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAdoption(@PathVariable Long id) {
         try {
@@ -108,7 +127,9 @@ public class AdoptionController {
         }
     }
 
-
+    /**
+     * elimină cererile respinse rămase pentru un animal și întoarce numărul lor
+     */
     @DeleteMapping("/animal/{animalId}/rejected")
     public ResponseEntity<Map<String, Long>> deleteRejectedAdoptionsForAnimal(@PathVariable Long animalId) {
         long deletedCount = adoptionService.deleteRejectedAdoptionsForAnimal(animalId);

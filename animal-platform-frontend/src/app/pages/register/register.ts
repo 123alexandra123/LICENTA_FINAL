@@ -1,9 +1,12 @@
+/** logica frontend din register.ts */
+
 import { Component } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService, RegisterRequest } from '../../services/auth.service';
 
+/** gestionează formularul de creare a unui cont nou */
 @Component({
   selector: 'app-register',
   imports: [RouterLink, FormsModule, CommonModule],
@@ -53,7 +56,7 @@ export class Register {
       this.confirmPassword = '';
     }, 200);
   }
-
+  /** validează formularul și trimite datele către serviciul potrivit */
   onSubmit(): void {
     this.registerData.username = this.registerData.username.trim();
     this.registerData.email = this.registerData.email.trim();
@@ -87,7 +90,7 @@ export class Register {
       }
     });
   }
-
+  /** verifică dacă formularul conține date suficiente pentru trimitere */
   isFormValid(): boolean {
     if (!this.registerData.username || !this.registerData.email ||
         !this.registerData.password || !this.confirmPassword ||
@@ -114,20 +117,20 @@ export class Register {
 
     return true;
   }
-
+  /** verifică formatul de bază al unei adrese de e-mail */
   isValidEmail(email: string): boolean {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   }
-
+  /** schimbă vizibilitatea câmpului de parolă */
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
-
+  /** schimbă vizibilitatea confirmării parolei */
   toggleConfirmPasswordVisibility(): void {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
-
+  /** întoarce valoarea calculată pentru get role info */
   getRoleInfo(roleValue: string) {
     return this.availableRoles.find(role => role.value === roleValue);
   }

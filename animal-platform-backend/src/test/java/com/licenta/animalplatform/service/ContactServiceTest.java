@@ -23,6 +23,9 @@ import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+/**
+ * verifică trimiterea mesajului principal și a confirmării din formularul de contact
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("ContactService Unit Tests")
 class ContactServiceTest {
@@ -33,6 +36,9 @@ class ContactServiceTest {
     private ContactService contactService;
     private ContactRequest request;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         contactService = new ContactService(
@@ -48,6 +54,9 @@ class ContactServiceTest {
         request.setMessage("I would like more information about adoption.");
     }
 
+    /**
+     * verifică metoda {@code sendContactMessage} atunci când sunt trimise atât mesajul de suport, cât și confirmarea
+     */
     @Test
     @DisplayName("sendContactMessage - trimite mesajul catre support si confirmarea catre utilizator")
     void sendContactMessage_SendsSupportAndConfirmationEmails() {
@@ -70,6 +79,9 @@ class ContactServiceTest {
         assertThat(confirmationMail.getText()).contains("Hello Simona");
     }
 
+    /**
+     * verifică metoda {@code sendContactMessage} atunci când confirmarea eșuează fără a pierde mesajul principal
+     */
     @Test
     @DisplayName("sendContactMessage - nu esueaza daca pica doar emailul de confirmare")
     void sendContactMessage_ConfirmationFailure_DoesNotThrow() {
@@ -84,6 +96,9 @@ class ContactServiceTest {
         verify(mailSender, times(2)).send(any(SimpleMailMessage.class));
     }
 
+    /**
+     * verifică metoda {@code sendContactMessage} atunci când mesajul principal nu poate fi livrat
+     */
     @Test
     @DisplayName("sendContactMessage - arunca exceptie daca pica emailul principal")
     void sendContactMessage_SupportFailure_ThrowsContactDeliveryException() {

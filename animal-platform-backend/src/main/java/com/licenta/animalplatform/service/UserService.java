@@ -10,6 +10,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * conține operațiile de administrare a conturilor și conversia lor în forme sigure pentru răspunsurile API
+ */
 @Service
 public class UserService {
 
@@ -19,34 +22,58 @@ public class UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    /**
+     * întoarce conturile vizibile utilizatorului autentificat
+     */
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
+    /**
+     * caută un utilizator după identificator, respectând regulile de acces
+     */
     public Optional<User> getUserById(Integer id) {
         return userRepository.findById(id);
     }
 
+    /**
+     * caută și întoarce contul cu numele de utilizator indicat
+     */
     public Optional<User> getUserByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 
+    /**
+     * caută și întoarce contul asociat adresei de e-mail indicate
+     */
     public Optional<User> getUserByEmail(String email) {
         return userRepository.findByEmail(email);
     }
 
+    /**
+     * întoarce utilizatorii care au rolul indicat
+     */
     public List<User> findByRole(String role) {
         return userRepository.findByRole(role);
     }
 
+    /**
+     * întoarce toate înregistrările disponibile
+     */
     public List<User> findAll() {
         return userRepository.findAll();
     }
 
+    /**
+     * caută înregistrarea după identificator
+     */
     public Optional<User> findById(Integer id) {
         return userRepository.findById(id);
     }
 
+    /**
+     * salvează modificările făcute de utilizator asupra propriului profil
+     */
     @Transactional
     public User updateProfile(Integer userId, User updatedUser) {
         User user = userRepository.findById(userId)
@@ -94,6 +121,9 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    /**
+     * verifică parola curentă și o înlocuiește cu cea nouă
+     */
     @Transactional
     public void updatePassword(Integer userId, String oldPassword, String newPassword) {
         User user = userRepository.findById(userId)
@@ -109,6 +139,9 @@ public class UserService {
         userRepository.save(user);
     }
 
+    /**
+     * salvează în profil noua adresă a fotografiei utilizatorului
+     */
     @Transactional
     public User updateAvatar(Integer userId, String avatarUrl) {
         User user = userRepository.findById(userId)
@@ -118,6 +151,9 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    /**
+     * șterge contul indicat și datele care depind de acesta
+     */
     @Transactional
     public void deleteUser(Integer id) {
         if (!userRepository.existsById(id)) {

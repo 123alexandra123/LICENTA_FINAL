@@ -28,6 +28,9 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+/**
+ * testează prin MockMvc înregistrarea, autentificarea și recuperarea parolei
+ */
 @WebMvcTest(AuthController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
 @DisplayName("AuthController Integration Tests (MockMvc)")
@@ -54,6 +57,9 @@ class AuthControllerTest {
     private RegisterRequest validRegisterRequest;
     private User savedUser;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         validRegisterRequest = new RegisterRequest();
@@ -72,6 +78,9 @@ class AuthControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/register - înregistrare reușită întoarce 200 cu token
+     */
     @Test
     @DisplayName("POST /api/auth/register - inregistrare reusita returneaza 200 cu token")
     void register_ValidRequest_Returns200() throws Exception {
@@ -88,6 +97,9 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.token").value("mock.jwt.token"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/register - username deja existent întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/register - username deja existent returneaza 400")
     void register_DuplicateUsername_Returns400() throws Exception {
@@ -100,6 +112,9 @@ class AuthControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/register - email deja existent întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/register - email deja existent returneaza 400")
     void register_DuplicateEmail_Returns400() throws Exception {
@@ -113,6 +128,9 @@ class AuthControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/register - username lipsa întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/register - username lipsa returneaza 400")
     void register_MissingUsername_Returns400() throws Exception {
@@ -125,6 +143,9 @@ class AuthControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/register - parola lipsa întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/register - parola lipsa returneaza 400")
     void register_MissingPassword_Returns400() throws Exception {
@@ -137,6 +158,9 @@ class AuthControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/register - email lipsa întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/register - email lipsa returneaza 400")
     void register_MissingEmail_Returns400() throws Exception {
@@ -150,6 +174,9 @@ class AuthControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/login - autentificare reușită întoarce 200 cu token
+     */
     @Test
     @DisplayName("POST /api/auth/login - autentificare reusita returneaza 200 cu token")
     void login_ValidCredentials_Returns200WithToken() throws Exception {
@@ -167,6 +194,9 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.token").value("auth.jwt.token"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/login - email inexistent întoarce 401
+     */
     @Test
     @DisplayName("POST /api/auth/login - email inexistent returneaza 401")
     void login_UnknownEmail_Returns401() throws Exception {
@@ -181,6 +211,9 @@ class AuthControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/login - body gol întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/login - body gol returneaza 400")
     void login_EmptyBody_Returns400() throws Exception {
@@ -192,6 +225,9 @@ class AuthControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/forgot-password - email valid întoarce mesaj generic
+     */
     @Test
     @DisplayName("POST /api/auth/forgot-password - email valid returneaza mesaj generic")
     void forgotPassword_ValidEmail_ReturnsGenericMessage() throws Exception {
@@ -207,6 +243,9 @@ class AuthControllerTest {
         verify(passwordResetService).createResetRequest("newuser@example.com");
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/forgot-password - email lipsa întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/forgot-password - email lipsa returneaza 400")
     void forgotPassword_MissingEmail_Returns400() throws Exception {
@@ -221,6 +260,9 @@ class AuthControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/reset-password - token valid întoarce mesaj de succes
+     */
     @Test
     @DisplayName("POST /api/auth/reset-password - token valid returneaza mesaj de succes")
     void resetPassword_ValidToken_ReturnsSuccessMessage() throws Exception {
@@ -234,6 +276,9 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.message").value("Password reset successfully"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/reset-password - parola prea scurtă întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/reset-password - parola prea scurta returneaza 400")
     void resetPassword_ShortPassword_Returns400() throws Exception {
@@ -247,6 +292,9 @@ class AuthControllerTest {
         verify(passwordResetService, never()).resetPassword(anyString(), anyString());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/auth/reset-password - token invalid întoarce 400
+     */
     @Test
     @DisplayName("POST /api/auth/reset-password - token invalid returneaza 400")
     void resetPassword_InvalidToken_Returns400() throws Exception {

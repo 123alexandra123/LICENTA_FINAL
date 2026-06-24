@@ -12,17 +12,26 @@ import org.springframework.stereotype.Component;
 
 import java.security.Principal;
 
+/**
+ * autentifică mesajele STOMP (Simple Text Oriented Messaging Protocol) pe baza tokenului JWT trimis la conectarea WebSocket
+ */
 @Component
 public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
 
     private final JwtUtil jwtUtil;
     private final UserRepository userRepository;
 
+    /**
+     * construiește o instanță de WebSocketAuthChannelInterceptor și inițializează datele de care aceasta are nevoie
+     */
     public WebSocketAuthChannelInterceptor(JwtUtil jwtUtil, UserRepository userRepository) {
         this.jwtUtil = jwtUtil;
         this.userRepository = userRepository;
     }
 
+    /**
+     * verifică tokenul de la conectare și atașează utilizatorul autentificat mesajului STOMP
+     */
     @Override
     public Message<?> preSend(Message<?> message, MessageChannel channel) {
         StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
@@ -41,13 +50,22 @@ public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
         return message;
     }
 
+    /**
+     * păstrează identitatea utilizatorului autentificat pe durata unei sesiuni STOMP
+     */
     private static class StompPrincipal implements Principal {
         private final String name;
 
+        /**
+         * creează identitatea STOMP asociată adresei de e-mail autentificate
+         */
         private StompPrincipal(String name) {
             this.name = name;
         }
 
+        /**
+         * oferă acces la numele din această înregistrare
+         */
         @Override
         public String getName() {
             return name;

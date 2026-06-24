@@ -1,3 +1,5 @@
+/** logica frontend din help.ts */
+
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -15,6 +17,7 @@ interface HelpSection {
   actions: HelpAction[];
 }
 
+/** afișează ghiduri și instrucțiuni adaptate rolului utilizatorului */
 @Component({
   selector: 'app-help',
   standalone: true,
@@ -25,7 +28,7 @@ interface HelpSection {
 export class HelpComponent implements OnInit {
   user: User | null = null;
   role = 'USER';
-
+  /** inițializează datele și abonările necesare componentei */
   ngOnInit(): void {
     window.scrollTo(0, 0);
     this.user = this.authService.getCurrentUser();

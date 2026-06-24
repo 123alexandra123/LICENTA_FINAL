@@ -30,6 +30,9 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+/**
+ * testează prin MockMvc endpoint-urile pentru cererile de adopție și regulile lor de acces
+ */
 @WebMvcTest(AdoptionController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
 @DisplayName("AdoptionController Integration Tests (MockMvc)")
@@ -57,6 +60,9 @@ class AdoptionControllerTest {
     private Adoption approved;
     private User currentUser;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         pending = new Adoption();
@@ -87,6 +93,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: POST /api/adoptions - creează cerere adopție întoarce 201
+     */
     @Test
     @DisplayName("POST /api/adoptions - creeaza cerere adoptie returneaza 201")
     @WithMockUser
@@ -102,6 +111,9 @@ class AdoptionControllerTest {
                 .andExpect(jsonPath("$.animalId").value(10));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/adoptions - utilizator neautentificat nu poate crea cerere
+     */
     @Test
     @DisplayName("POST /api/adoptions - utilizator neautentificat nu poate crea cerere")
     void createAdoptionRequest_AnonymousUser_ReturnsForbidden() throws Exception {
@@ -113,6 +125,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/adoptions - întoarce toate cererile
+     */
     @Test
     @DisplayName("GET /api/adoptions - returneaza toate cererile")
     @WithMockUser(roles = "ADMIN")
@@ -124,6 +139,9 @@ class AdoptionControllerTest {
                 .andExpect(jsonPath("$.length()").value(2));
     }
 
+    /**
+     * verifică scenariul HTTP: GET /api/adoptions - utilizator neautentificat nu poate consulta cereri
+     */
     @Test
     @DisplayName("GET /api/adoptions - utilizator neautentificat nu poate citi cereri")
     void getAllAdoptions_AnonymousUser_ReturnsForbidden() throws Exception {
@@ -132,6 +150,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/adoptions/{id} - cerere găsită întoarce 200
+     */
     @Test
     @DisplayName("GET /api/adoptions/{id} - cerere gasita returneaza 200")
     @WithMockUser
@@ -144,6 +165,9 @@ class AdoptionControllerTest {
                 .andExpect(jsonPath("$.status").value("PENDING"));
     }
 
+    /**
+     * verifică scenariul HTTP: GET /api/adoptions/{id} - ID inexistent întoarce 404
+     */
     @Test
     @DisplayName("GET /api/adoptions/{id} - ID inexistent returneaza 404")
     @WithMockUser
@@ -155,6 +179,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/adoptions/user/{userId} - întoarce cererile utilizatorului
+     */
     @Test
     @DisplayName("GET /api/adoptions/user/{userId} - returneaza cererile utilizatorului")
     @WithMockUser
@@ -168,6 +195,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/adoptions/animal/{animalId} - întoarce cererile pentru un animal
+     */
     @Test
     @DisplayName("GET /api/adoptions/animal/{animalId} - returneaza cererile pentru un animal")
     @WithMockUser(roles = "ADMIN")
@@ -181,6 +211,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/adoptions/status/{status} - filtrează după status
+     */
     @Test
     @DisplayName("GET /api/adoptions/status/{status} - filtreaza dupa status")
     @WithMockUser(roles = "ADMIN")
@@ -193,6 +226,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: PATCH /api/adoptions/{id}/approve - aprobă cererea
+     */
     @Test
     @DisplayName("PATCH /api/adoptions/{id}/approve - aproba cererea")
     @WithMockUser(roles = "ADMIN")
@@ -208,6 +244,9 @@ class AdoptionControllerTest {
                 .andExpect(jsonPath("$.status").value("APPROVED"));
     }
 
+    /**
+     * verifică scenariul HTTP: PATCH /api/adoptions/{id} - rol USER nu poate modifica statusul
+     */
     @Test
     @DisplayName("PATCH /api/adoptions/{id} - rol USER nu poate modifica statusul")
     @WithMockUser(roles = "USER")
@@ -220,6 +259,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: PATCH /api/adoptions/{id}/reject - respinge cererea
+     */
     @Test
     @DisplayName("PATCH /api/adoptions/{id}/reject - respinge cererea")
     @WithMockUser(roles = "ADMIN")
@@ -236,6 +278,9 @@ class AdoptionControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: DELETE /api/adoptions/{id} - șterge cererea întoarce 204
+     */
     @Test
     @DisplayName("DELETE /api/adoptions/{id} - sterge cererea returneaza 204")
     @WithMockUser(roles = "ADMIN")
@@ -247,6 +292,9 @@ class AdoptionControllerTest {
                 .andExpect(status().isNoContent());
     }
 
+    /**
+     * verifică scenariul HTTP: DELETE /api/adoptions/{id} - rol USER nu poate șterge cererea
+     */
     @Test
     @DisplayName("DELETE /api/adoptions/{id} - rol USER nu poate sterge cererea")
     @WithMockUser(roles = "USER")

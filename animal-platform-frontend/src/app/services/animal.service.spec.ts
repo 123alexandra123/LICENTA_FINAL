@@ -1,3 +1,5 @@
+/** verifică serviciul de animale pentru listare, filtrare, creare, actualizare, ștergere și încărcare de imagini */
+
 import { TestBed } from '@angular/core/testing';
 import {
   HttpClientTestingModule,

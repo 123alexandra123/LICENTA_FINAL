@@ -18,10 +18,12 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * oferă endpoint-urile pentru consultarea, adăugarea și administrarea animalelor din platformă
+ */
 @RestController
 @RequestMapping("/api/animals")
 public class AnimalController {
-
     private static final Logger log = LoggerFactory.getLogger(AnimalController.class);
 
     @Autowired
@@ -30,7 +32,9 @@ public class AnimalController {
     @Value("${app.upload-dir:${user.dir}/uploads}")
     private String uploadBaseDir;
 
-
+    /**
+     * întoarce animalele din dashboard, aplicând filtrele primite atunci când acestea sunt prezente
+     */
     @GetMapping
     public ResponseEntity<List<Animal>> getAllAnimals(
             @RequestParam(required = false) String species,
@@ -44,7 +48,9 @@ public class AnimalController {
         return ResponseEntity.ok(animals);
     }
 
-
+    /**
+     * caută animalul după identificator și întoarce datele sale complete
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Animal> getAnimalById(@PathVariable Long id) {
         return animalService.getAnimalById(id)
@@ -52,40 +58,53 @@ public class AnimalController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-
+    /**
+     * întoarce animalele care sunt încă disponibile pentru adopție
+     */
     @GetMapping("/available")
     public ResponseEntity<List<Animal>> getAvailableAnimals() {
         List<Animal> animals = animalService.getAvailableAnimals();
         return ResponseEntity.ok(animals);
     }
 
+    /**
+     * întoarce lista speciilor existente, fără valori duplicate
+     */
     @GetMapping("/species")
     public ResponseEntity<List<String>> getDistinctSpecies() {
         return ResponseEntity.ok(animalService.getDistinctSpecies());
     }
 
-
+    /**
+     * filtrează animalele după specia indicată
+     */
     @GetMapping("/species/{species}")
     public ResponseEntity<List<Animal>> getAnimalsBySpecies(@PathVariable String species) {
         List<Animal> animals = animalService.getAnimalsBySpecies(species);
         return ResponseEntity.ok(animals);
     }
 
-
+    /**
+     * filtrează animalele după starea curentă a adopției
+     */
     @GetMapping("/status/{status}")
     public ResponseEntity<List<Animal>> getAnimalsByStatus(@PathVariable String status) {
         List<Animal> animals = animalService.getAnimalsByStatus(status);
         return ResponseEntity.ok(animals);
     }
 
-
+    /**
+     * validează și salvează un animal nou în catalog
+     */
     @PostMapping
     public ResponseEntity<Animal> createAnimal(@RequestBody Animal animal) {
         Animal createdAnimal = animalService.createAnimal(animal);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdAnimal);
     }
 
-
+    /**
+     * actualizează datele animalului identificat prin URL
+     */
     @PutMapping("/{id}")
     public ResponseEntity<Animal> updateAnimal(@PathVariable Long id, @RequestBody Animal animal) {
         try {
@@ -96,7 +115,9 @@ public class AnimalController {
         }
     }
 
-
+    /**
+     * schimbă starea adopției pentru animalul indicat
+     */
     @PatchMapping("/{id}/status")
     public ResponseEntity<Animal> updateAnimalStatus(@PathVariable Long id, @RequestBody String status) {
         try {
@@ -115,12 +136,18 @@ public class AnimalController {
         }
     }
 
+    /**
+     * verifică dacă identitatea autentificată deține rolul cerut
+     */
     private boolean hasRole(Authentication authentication, String role) {
         return authentication != null && authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .anyMatch(role::equals);
     }
 
+    /**
+     * verifică dacă medicul veterinar poate face tranziția de status solicitată
+     */
     private boolean isVetStatusChangeAllowed(Long animalId, String requestedStatus) {
         String normalizedRequestedStatus = requestedStatus == null ? "" : requestedStatus.trim();
         if ("Medical Treatment".equals(normalizedRequestedStatus)) {
@@ -136,7 +163,9 @@ public class AnimalController {
                 .orElse(false);
     }
 
-
+    /**
+     * șterge animalul și curăță informațiile dependente care nu mai sunt necesare
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAnimal(@PathVariable Long id) {
         try {
@@ -147,7 +176,9 @@ public class AnimalController {
         }
     }
 
-
+    /**
+     * salvează imaginea unui animal și întoarce adresa publică a fișierului
+     */
     @PostMapping("/upload-image")
     public ResponseEntity<?> uploadAnimalImage(@RequestParam("file") MultipartFile file) {
         try {

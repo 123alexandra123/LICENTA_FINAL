@@ -33,6 +33,9 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+/**
+ * testează prin MockMvc operațiile REST și autorizarea pentru catalogul de animale
+ */
 @WebMvcTest(AnimalController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
 @DisplayName("AnimalController Integration Tests (MockMvc)")
@@ -56,6 +59,9 @@ class AnimalControllerTest {
     private Animal rex;
     private Animal whiskers;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         rex = new Animal();
@@ -76,6 +82,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals - întoarce lista tuturor animalelor
+     */
     @Test
     @DisplayName("GET /api/animals - returneaza lista tuturor animalelor")
     @WithMockUser
@@ -89,6 +98,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$[1].name").value("Whiskers"));
     }
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals - listă goală întoarce 200 cu array gol
+     */
     @Test
     @DisplayName("GET /api/animals - lista goala returneaza 200 cu array gol")
     @WithMockUser
@@ -100,6 +112,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$.length()").value(0));
     }
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals - acces public permis fără autentificare
+     */
     @Test
     @DisplayName("GET /api/animals - acces public permis fara autentificare")
     void getAllAnimals_PublicEndpoint_Returns200() throws Exception {
@@ -111,6 +126,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals/{id} - animal existent întoarce 200
+     */
     @Test
     @DisplayName("GET /api/animals/{id} - animal existent returneaza 200")
     @WithMockUser
@@ -123,6 +141,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$.species").value("Dog"));
     }
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals/{id} - animal inexistent întoarce 404
+     */
     @Test
     @DisplayName("GET /api/animals/{id} - animal inexistent returneaza 404")
     @WithMockUser
@@ -134,6 +155,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals/available - întoarce animalele disponibile
+     */
     @Test
     @DisplayName("GET /api/animals/available - returneaza animalele disponibile")
     @WithMockUser
@@ -146,6 +170,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$[0].status").value("Available"));
     }
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals/species - întoarce speciile distincte
+     */
     @Test
     @DisplayName("GET /api/animals/species - returneaza speciile distincte")
     @WithMockUser
@@ -160,6 +187,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: GET /api/animals/species/{species} - filtrează după specie
+     */
     @Test
     @DisplayName("GET /api/animals/species/{species} - filtreaza dupa specie")
     @WithMockUser
@@ -173,6 +203,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: POST /api/animals - creează animal nou întoarce 201
+     */
     @Test
     @DisplayName("POST /api/animals - creaza animal nou returneaza 201")
     @WithMockUser(roles = "ADMIN")
@@ -187,6 +220,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$.name").value("Rex"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/animals - utilizator neautentificat nu poate crea animal
+     */
     @Test
     @DisplayName("POST /api/animals - utilizator neautentificat nu poate crea animal")
     void createAnimal_AnonymousUser_ReturnsForbidden() throws Exception {
@@ -197,6 +233,9 @@ class AnimalControllerTest {
                 .andExpect(status().isForbidden());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/animals - rol USER nu poate crea animal
+     */
     @Test
     @DisplayName("POST /api/animals - rol USER nu poate crea animal")
     @WithMockUser(roles = "USER")
@@ -209,6 +248,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: PUT /api/animals/{id} - actualizează animal întoarce 200
+     */
     @Test
     @DisplayName("PUT /api/animals/{id} - actualizeaza animal returneaza 200")
     @WithMockUser(roles = "ADMIN")
@@ -224,6 +266,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$.name").value("Rex Updated"));
     }
 
+    /**
+     * verifică scenariul HTTP: PUT /api/animals/{id} - rol USER nu poate actualiza animal
+     */
     @Test
     @DisplayName("PUT /api/animals/{id} - rol USER nu poate actualiza animal")
     @WithMockUser(roles = "USER")
@@ -236,6 +281,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: DELETE /api/animals/{id} - șterge animal întoarce 204
+     */
     @Test
     @DisplayName("DELETE /api/animals/{id} - sterge animal returneaza 204")
     @WithMockUser(roles = "ADMIN")
@@ -247,6 +295,9 @@ class AnimalControllerTest {
                 .andExpect(status().isNoContent());
     }
 
+    /**
+     * verifică scenariul HTTP: DELETE /api/animals/{id} - rol USER nu poate șterge animal
+     */
     @Test
     @DisplayName("DELETE /api/animals/{id} - rol USER nu poate sterge animal")
     @WithMockUser(roles = "USER")
@@ -257,6 +308,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: PATCH /api/animals/{id}/status - schimbă statusul
+     */
     @Test
     @DisplayName("PATCH /api/animals/{id}/status - schimba statusul")
     @WithMockUser(roles = "ADMIN")
@@ -272,6 +326,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$.status").value("Adopted"));
     }
 
+    /**
+     * verifică scenariul HTTP: PATCH /api/animals/{id}/status - rol USER nu poate schimbă statusul
+     */
     @Test
     @DisplayName("PATCH /api/animals/{id}/status - rol USER nu poate schimba statusul")
     @WithMockUser(roles = "USER")
@@ -284,6 +341,9 @@ class AnimalControllerTest {
     }
 
 
+    /**
+     * verifică scenariul HTTP: POST /api/animals/upload-image - imagine validă întoarce URL
+     */
     @Test
     @DisplayName("POST /api/animals/upload-image - imagine valida returneaza URL")
     @WithMockUser(roles = "ADMIN")
@@ -313,6 +373,9 @@ class AnimalControllerTest {
         }
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/animals/upload-image - fișier gol întoarce 400
+     */
     @Test
     @DisplayName("POST /api/animals/upload-image - fisier gol returneaza 400")
     @WithMockUser(roles = "ADMIN")
@@ -326,6 +389,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$.error").value("File is required"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/animals/upload-image - tip invalid întoarce 400
+     */
     @Test
     @DisplayName("POST /api/animals/upload-image - tip invalid returneaza 400")
     @WithMockUser(roles = "ADMIN")
@@ -339,6 +405,9 @@ class AnimalControllerTest {
                 .andExpect(jsonPath("$.error").value("Only image files are allowed"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/animals/upload-image - fișier prea mare întoarce 400
+     */
     @Test
     @DisplayName("POST /api/animals/upload-image - fisier prea mare returneaza 400")
     @WithMockUser(roles = "ADMIN")

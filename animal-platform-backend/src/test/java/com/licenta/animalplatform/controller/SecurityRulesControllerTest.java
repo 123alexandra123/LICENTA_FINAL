@@ -29,6 +29,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * verifică regulile de acces pentru diagnosticul AI și fișele medicale
+ */
 @WebMvcTest({AiDiagnosisController.class, MedicalRecordController.class})
 @Import({SecurityConfig.class, TestSecurityBeans.class})
 @DisplayName("Security rules for AI and medical endpoints")
@@ -52,6 +55,9 @@ class SecurityRulesControllerTest {
     @MockBean
     private CustomUserDetailsService customUserDetailsService;
 
+    /**
+     * verifică scenariul HTTP: POST /api/ai/diagnose - rol VET are acces
+     */
     @Test
     @DisplayName("POST /api/ai/diagnose - rol VET are acces")
     @WithMockUser(roles = "VET")
@@ -74,6 +80,9 @@ class SecurityRulesControllerTest {
                 .andExpect(jsonPath("$.primaryDiagnosis").value("Gastroenteritis"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/ai/diagnose - rol USER nu are acces
+     */
     @Test
     @DisplayName("POST /api/ai/diagnose - rol USER nu are acces")
     @WithMockUser(roles = "USER")
@@ -85,6 +94,9 @@ class SecurityRulesControllerTest {
                 .andExpect(status().isForbidden());
     }
 
+    /**
+     * verifică scenariul HTTP: GET /api/medical-records - utilizator autentificat poate consulta
+     */
     @Test
     @DisplayName("GET /api/medical-records - utilizator autentificat poate citi")
     @WithMockUser(roles = "USER")
@@ -101,6 +113,9 @@ class SecurityRulesControllerTest {
                 .andExpect(jsonPath("$.length()").value(1));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/medical-records - rol USER nu poate crea fișă medicala
+     */
     @Test
     @DisplayName("POST /api/medical-records - rol USER nu poate crea fisa medicala")
     @WithMockUser(roles = "USER")
@@ -112,6 +127,9 @@ class SecurityRulesControllerTest {
                 .andExpect(status().isForbidden());
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/medical-records - rol VET poate crea fișă medicala
+     */
     @Test
     @DisplayName("POST /api/medical-records - rol VET poate crea fisa medicala")
     @WithMockUser(roles = "VET")

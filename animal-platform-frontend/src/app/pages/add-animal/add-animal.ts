@@ -1,3 +1,5 @@
+/** logica frontend din add-animal.ts */
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
@@ -7,6 +9,7 @@ import { Animal } from '../../models/animal.model';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { resolveBackendUrl } from '../../config/api.config';
 
+/** gestionează formularul prin care administratorul adaugă animale noi */
 @Component({
   selector: 'app-add-animal',
   standalone: true,
@@ -46,11 +49,11 @@ export class AddAnimalComponent implements OnInit {
     private animalService: AnimalService,
     private router: Router
   ) {}
-
+  /** inițializează datele și abonările necesare componentei */
   ngOnInit(): void {
     this.loadSpeciesOptions();
   }
-
+  /** încarcă datele pentru load species options */
   private loadSpeciesOptions(): void {
     this.animalService.getDistinctSpecies().subscribe({
       next: (species) => {
@@ -63,7 +66,7 @@ export class AddAnimalComponent implements OnInit {
       }
     });
   }
-
+  /** gestionează pasul sync species selection din fluxul componentei */
   private syncSpeciesSelection(): void {
     const normalizedCurrent = this.normalizeSpeciesValue(this.animal.species);
 
@@ -91,7 +94,7 @@ export class AddAnimalComponent implements OnInit {
     this.animal.species = '';
     this.customSpecies = '';
   }
-
+  /** tratează evenimentul on species selection change */
   onSpeciesSelectionChange(selected: string): void {
     this.selectedSpecies = selected;
 
@@ -103,16 +106,16 @@ export class AddAnimalComponent implements OnInit {
     this.customSpecies = '';
     this.animal.species = selected;
   }
-
+  /** tratează evenimentul on custom species change */
   onCustomSpeciesChange(value: string): void {
     this.customSpecies = value;
     this.animal.species = this.normalizeSpeciesValue(value);
   }
-
+  /** gestionează pasul normalize species value din fluxul componentei */
   private normalizeSpeciesValue(value: string): string {
     return (value || '').trim().replace(/\s+/g, ' ');
   }
-
+  /** gestionează pasul resolve species for save din fluxul componentei */
   private resolveSpeciesForSave(): string {
     if (this.selectedSpecies === this.customSpeciesValue) {
       return this.normalizeSpeciesValue(this.customSpecies);
@@ -120,7 +123,7 @@ export class AddAnimalComponent implements OnInit {
 
     return this.normalizeSpeciesValue(this.selectedSpecies);
   }
-
+  /** tratează evenimentul on file selected */
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (file) {
@@ -147,7 +150,7 @@ export class AddAnimalComponent implements OnInit {
       reader.readAsDataURL(file);
     }
   }
-
+  /** gestionează pasul remove image din fluxul componentei */
   removeImage(): void {
     this.selectedFile = null;
     this.imagePreview = null;
@@ -209,7 +212,7 @@ export class AddAnimalComponent implements OnInit {
       this.loading = false;
     }
   }
-
+  /** verifică permisiunea pentru cancel */
   cancel(): void {
     this.router.navigate(['/animals']);
   }

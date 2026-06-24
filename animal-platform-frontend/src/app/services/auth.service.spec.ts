@@ -1,3 +1,5 @@
+/** verifică autentificarea, înregistrarea și păstrarea sesiunii în serviciul frontend */
+
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import {
   HttpClientTestingModule,

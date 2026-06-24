@@ -1,3 +1,5 @@
+/** logica frontend din profile.ts */
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
@@ -9,6 +11,7 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { UiDialogService } from '../../services/ui-dialog.service';
 import { resolveBackendUrl } from '../../config/api.config';
 
+/** gestionează profilul utilizatorului, parola și fotografia de profil */
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -42,12 +45,12 @@ export class ProfileComponent implements OnInit {
     private router: Router,
     private uiDialog: UiDialogService
   ) {}
-
+  /** inițializează datele și abonările necesare componentei */
   ngOnInit(): void {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     this.loadUserProfile();
   }
-
+  /** încarcă datele pentru load user profile */
   loadUserProfile(): void {
     this.loading = true;
 
@@ -81,14 +84,14 @@ export class ProfileComponent implements OnInit {
     };
     this.loading = false;
   }
-
+  /** comută starea pentru toggle edit mode */
   toggleEditMode(): void {
     this.editMode = !this.editMode;
     if (!this.editMode) {
       this.loadUserProfile();
     }
   }
-
+  /** gestionează pasul save profile din fluxul componentei */
   saveProfile(): void {
     this.error = '';
     this.successMessage = '';
@@ -124,14 +127,14 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-
+  /** comută starea pentru toggle password change */
   togglePasswordChange(): void {
     this.showPasswordChange = !this.showPasswordChange;
     this.oldPassword = '';
     this.newPassword = '';
     this.confirmPassword = '';
   }
-
+  /** gestionează pasul change password din fluxul componentei */
   changePassword(): void {
     if (this.newPassword !== this.confirmPassword) {
       this.error = 'Passwords do not match';
@@ -169,7 +172,7 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-
+  /** tratează evenimentul on file selected */
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (file) {
@@ -210,11 +213,11 @@ export class ProfileComponent implements OnInit {
       });
     }
   }
-
+  /** construiește adresa sigură pentru fotografia de profil */
   getAvatarUrl(): string {
     return this.user.avatar || this.defaultAvatarUrl;
   }
-
+  /** verifică starea pentru is default avatar */
   isDefaultAvatar(): boolean {
 
     return !this.user.avatar ||
@@ -258,7 +261,7 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-
+  /** întoarce valoarea calculată pentru get role badge class */
   getRoleBadgeClass(): string {
     switch (this.user.role) {
       case 'ADMIN': return 'badge-admin';
@@ -267,12 +270,12 @@ export class ProfileComponent implements OnInit {
       default: return 'badge-user';
     }
   }
-
+  /** închide sesiunea curentă și readuce utilizatorul la starea neautentificată */
   logout(): void {
     this.authService.logout();
     this.router.navigate(['/']);
   }
-
+  /** gestionează pasul sync current user avatar din fluxul componentei */
   private syncCurrentUserAvatar(avatar: string): void {
     const currentUser = this.authService.getCurrentUser();
     if (!currentUser) {

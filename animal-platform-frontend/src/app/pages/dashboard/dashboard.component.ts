@@ -1,3 +1,5 @@
+/** logica frontend din dashboard.component.ts */
+
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -851,6 +853,7 @@ import { UiDialogService } from '../../services/ui-dialog.service';
       }
     }
 
+/** coordonează conversațiile și acțiunile din panoul utilizatorilor autentificați */
     @media (max-width: 768px) {
       .dashboard-header {
         flex-direction: column;
@@ -904,7 +907,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private chatService: ChatService,
     private uiDialog: UiDialogService
   ) {}
-
+  /** inițializează datele și abonările necesare componentei */
   ngOnInit() {
     this.user = this.authService.getCurrentUser();
 
@@ -949,7 +952,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       });
     }
   }
-
+  /** eliberează abonările și resursele folosite de componentă */
   ngOnDestroy(): void {
     if (this.pollingSubscription) {
       this.pollingSubscription.unsubscribe();
@@ -962,7 +965,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     this.chatService.disconnect();
   }
-
+  /** încarcă datele pentru load conversation partners */
   loadConversationPartners(): void {
     if (!this.user?.id) return;
 
@@ -973,7 +976,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       error: (err) => console.error('Error loading conversations:', err)
     });
   }
-
+  /** deschide secțiunea asociată cu open chat with user */
   openChatWithUser(partner: ConversationPartner): void {
     this.currentPartnerId = partner.userId;
     this.currentPartnerName = partner.userName;
@@ -982,7 +985,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.showChatModal = true;
     this.loadChatMessages();
   }
-
+  /** închide fereastra conversației curente */
   closeChat(): void {
     this.showChatModal = false;
     this.newMessage = '';
@@ -993,7 +996,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     this.loadConversationPartners();
   }
-
+  /** încarcă istoricul conversației selectate */
   loadChatMessages(): void {
     if (!this.currentPartnerId || !this.user?.id) return;
 
@@ -1014,7 +1017,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     });
   }
-
+  /** trimite mesajul curent în conversație */
   sendChatMessage(): void {
     if (!this.newMessage.trim() || !this.currentPartnerId || !this.currentChatType || !this.user?.id) {
       return;
@@ -1051,7 +1054,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       });
     }
   }
-
+  /** duce conversația la ultimul mesaj afișat */
   scrollToBottom(): void {
     setTimeout(() => {
       const chatContainer = document.querySelector('.chat-messages');
@@ -1060,11 +1063,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     }, 100);
   }
-
+  /** verifică starea pentru is sent by current user */
   isSentByCurrentUser(message: ChatMessage): boolean {
     return message.senderId === this.user?.id;
   }
-
+  /** gestionează pasul handle chat message event din fluxul componentei */
   private handleChatMessageEvent(event: ChatMessageEvent): void {
     if (this.showChatModal && this.isChatEventForActiveConversation(event)) {
       if (event.type === 'UPDATED' && event.message) {
@@ -1086,7 +1089,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     this.loadConversationPartners();
   }
-
+  /** verifică starea pentru is chat event for active conversation */
   private isChatEventForActiveConversation(event: ChatMessageEvent): boolean {
     if (!this.currentPartnerId || !this.user?.id) {
       return false;
@@ -1097,19 +1100,19 @@ export class DashboardComponent implements OnInit, OnDestroy {
       (event.senderId === this.user.id && event.receiverId === this.currentPartnerId)
     );
   }
-
+  /** verifică dacă mesajul poate fi editat sau șters de utilizator */
   canModifyMessage(message: ChatMessage | null): boolean {
     return !!message?.id && message.senderId === this.user?.id;
   }
-
+  /** verifică starea pentru is editing message */
   isEditingMessage(message: ChatMessage): boolean {
     return !!message.id && this.editingMessageId === message.id;
   }
-
+  /** gestionează pasul track message by id din fluxul componentei */
   trackMessageById(index: number, message: ChatMessage): number | string {
     return message.id ?? `${message.senderId}-${message.receiverId}-${message.sentAt || index}`;
   }
-
+  /** deschide secțiunea asociată cu open message context menu */
   openMessageContextMenu(event: MouseEvent, message: ChatMessage): void {
     event.preventDefault();
     event.stopPropagation();
@@ -1120,7 +1123,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       message
     };
   }
-
+  /** închide secțiunea asociată cu close message context menu */
   closeMessageContextMenu(): void {
     this.messageContextMenu = {
       visible: false,
@@ -1129,7 +1132,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       message: null
     };
   }
-
+  /** copiază textul mesajului selectat */
   copyMessageFromMenu(): void {
     const text = this.messageContextMenu.message?.message || '';
     if (!text) {
@@ -1145,7 +1148,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     this.closeMessageContextMenu();
   }
-
+  /** gestionează pasul start edit message from menu din fluxul componentei */
   startEditMessageFromMenu(): void {
     const message = this.messageContextMenu.message;
     if (!this.canModifyMessage(message)) {
@@ -1157,7 +1160,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.editingMessageText = message!.message;
     this.closeMessageContextMenu();
   }
-
+  /** salvează textul modificat al mesajului */
   saveEditedMessage(message: ChatMessage): void {
     const text = this.editingMessageText.trim();
     if (!message.id || !text || !this.user?.id || !this.canModifyMessage(message)) {
@@ -1182,19 +1185,19 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     });
   }
-
+  /** tratează evenimentul on edit keydown */
   onEditKeydown(event: KeyboardEvent, message: ChatMessage): void {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       this.saveEditedMessage(message);
     }
   }
-
+  /** verifică permisiunea pentru cancel edit message */
   cancelEditMessage(): void {
     this.editingMessageId = null;
     this.editingMessageText = '';
   }
-
+  /** șterge mesajul selectat din meniul contextual */
   deleteMessageFromMenu(): void {
     const message = this.messageContextMenu.message;
     if (!this.canModifyMessage(message) || !this.user?.id) {
@@ -1228,7 +1231,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }
     });
   }
-
+  /** gestionează pasul fallback copy text din fluxul componentei */
   private fallbackCopyText(text: string): void {
     const textarea = document.createElement('textarea');
     textarea.value = text;
@@ -1239,14 +1242,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     document.execCommand('copy');
     document.body.removeChild(textarea);
   }
-
+  /** tratează evenimentul on key press */
   onKeyPress(event: KeyboardEvent): void {
     if (event.key === 'Enter' && event.ctrlKey) {
       event.preventDefault();
       this.sendChatMessage();
     }
   }
-
+  /** închide sesiunea curentă și readuce utilizatorul la starea neautentificată */
   logout() {
     this.authService.logout();
     window.location.href = '/login';

@@ -18,6 +18,9 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
+/**
+ * verifică înregistrarea și autentificarea fără a porni întregul context Spring
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AuthService Unit Tests")
 class AuthServiceTest {
@@ -30,6 +33,9 @@ class AuthServiceTest {
 
     private User testUser;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         testUser = new User();
@@ -39,6 +45,9 @@ class AuthServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code register} atunci când utilizatorul este nou și înregistrarea reușește
+     */
     @Test
     @DisplayName("Register - succes utilizator nou")
     void register_NewUser_ReturnsSuccessMessage() {
@@ -52,6 +61,9 @@ class AuthServiceTest {
         verify(userRepository, times(1)).save(any(User.class));
     }
 
+    /**
+     * verifică metoda {@code register} atunci când adresa este deja folosită și este întors mesajul potrivit
+     */
     @Test
     @DisplayName("Register - email deja folosit")
     void register_DuplicateEmail_ReturnsEmailInUseMessage() {
@@ -63,6 +75,9 @@ class AuthServiceTest {
         verify(userRepository, never()).save(any(User.class));
     }
 
+    /**
+     * verifică metoda {@code register} atunci când numele este deja folosit și este întors mesajul potrivit
+     */
     @Test
     @DisplayName("Register - username deja luat")
     void register_DuplicateUsername_ReturnsUsernameTakenMessage() {
@@ -75,6 +90,9 @@ class AuthServiceTest {
         verify(userRepository, never()).save(any(User.class));
     }
 
+    /**
+     * verifică metoda {@code register} atunci când contul este salvat numai după criptarea parolei
+     */
     @Test
     @DisplayName("Register - parola este encriptata inainte de salvare")
     void register_SavedUser_PasswordIsHashed() {
@@ -92,6 +110,9 @@ class AuthServiceTest {
         assertThat(encoder.matches(plainPassword, testUser.getPassword())).isTrue();
     }
 
+    /**
+     * verifică metoda {@code register} atunci când adresa de e-mail este verificată înaintea numelui de utilizator
+     */
     @Test
     @DisplayName("Register - email verificat inaintea username-ului")
     void register_EmailCheckedBeforeUsername() {
@@ -104,6 +125,9 @@ class AuthServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code login} atunci când datele de autentificare sunt corecte și utilizatorul este întors
+     */
     @Test
     @DisplayName("Login - credentiale corecte returneaza utilizatorul")
     void login_ValidCredentials_ReturnsUser() {
@@ -119,6 +143,9 @@ class AuthServiceTest {
         assertThat(result.get().getEmail()).isEqualTo(testUser.getEmail());
     }
 
+    /**
+     * verifică metoda {@code login} atunci când parola este greșită
+     */
     @Test
     @DisplayName("Login - parola gresita returneaza empty")
     void login_WrongPassword_ReturnsEmpty() {
@@ -132,6 +159,9 @@ class AuthServiceTest {
         assertThat(result).isEmpty();
     }
 
+    /**
+     * verifică metoda {@code login} atunci când adresa de e-mail nu este găsită
+     */
     @Test
     @DisplayName("Login - email inexistent returneaza empty")
     void login_EmailNotFound_ReturnsEmpty() {
@@ -142,6 +172,9 @@ class AuthServiceTest {
         assertThat(result).isEmpty();
     }
 
+    /**
+     * verifică metoda {@code login} atunci când autentificarea nu modifică baza de date
+     */
     @Test
     @DisplayName("Login - nu se salveaza nimic in baza de date")
     void login_NoDatabaseSave() {
@@ -152,6 +185,9 @@ class AuthServiceTest {
         verify(userRepository, never()).save(any(User.class));
     }
 
+    /**
+     * verifică metoda {@code login} atunci când compararea parolei BCrypt funcționează
+     */
     @Test
     @DisplayName("Login - BCrypt matching functioneaza corect")
     void login_BCryptMatchingWorks() {

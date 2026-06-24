@@ -1,3 +1,5 @@
+"""pregătește modelele veterinare finale și informațiile de care au nevoie la rulare"""
+
 import json
 from pathlib import Path
 
@@ -16,6 +18,7 @@ DATASET_LABEL = "AI_MODEL/dataset/final_dataset.csv"
 
 
 def main() -> None:
+    """pornește construirea modelului când fișierul este rulat direct"""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     __main__.SpeciesConstrainedDiagnosisModel = final_training.SpeciesConstrainedDiagnosisModel

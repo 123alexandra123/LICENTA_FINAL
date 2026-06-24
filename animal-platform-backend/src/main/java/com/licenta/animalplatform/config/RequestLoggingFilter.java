@@ -11,11 +11,16 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/**
+ * înregistrează informațiile esențiale despre cererile HTTP, fără a păstra date sensibile în loguri
+ */
 @Component
 public class RequestLoggingFilter extends OncePerRequestFilter {
-
     private static final Logger log = LoggerFactory.getLogger(RequestLoggingFilter.class);
 
+    /**
+     * urmărește o cerere HTTP de la intrare până la răspuns și notează în log cât a durat și ce status a primit
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
@@ -39,12 +44,18 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
         }
     }
 
+    /**
+     * decide dacă cererea merită păstrată în log, evitând zgomotul produs de citirile obișnuite
+     */
     private boolean shouldLog(HttpServletRequest request) {
         String method = request.getMethod();
         return (!"GET".equalsIgnoreCase(method) && !"OPTIONS".equalsIgnoreCase(method))
                 || request.getRequestURI().startsWith("/api/guides/");
     }
 
+    /**
+     * ascunde id-urile numerice din adresă înainte să fie afișate în log
+     */
     private String sanitizePath(String path) {
         return path.replaceAll("/\\d+(?=/|$)", "/{id}");
     }

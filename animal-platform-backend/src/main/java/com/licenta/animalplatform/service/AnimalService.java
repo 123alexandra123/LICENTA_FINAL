@@ -10,6 +10,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+/**
+ * conține regulile de administrare a animalelor și sincronizează schimbările de status cu adopțiile existente
+ */
 @Service
 public class AnimalService {
 
@@ -27,6 +30,9 @@ public class AnimalService {
     @Autowired
     private AnimalRepository animalRepository;
 
+    /**
+     * transformă variantele de status într-o valoare unică, folosită consecvent în aplicație
+     */
     private String normalizeStatus(String status) {
         if (status == null) {
             return STATUS_AVAILABLE;
@@ -48,6 +54,9 @@ public class AnimalService {
         return STATUS_AVAILABLE;
     }
 
+    /**
+     * curăță denumirea speciei înainte de salvare sau filtrare
+     */
     private String normalizeSpecies(String species) {
         if (species == null) {
             return "";
@@ -81,12 +90,16 @@ public class AnimalService {
         return builder.toString();
     }
 
-
+    /**
+     * întoarce animalele din catalog, aplicând filtrele primite atunci când acestea sunt prezente
+     */
     public List<Animal> getAllAnimals() {
         return animalRepository.findAll();
     }
 
-
+    /**
+     * aplică filtrele de căutare peste catalogul de animale
+     */
     public List<Animal> getFilteredAnimals(String species, String status, Integer ageMin, Integer ageMax, String gender, String query) {
         List<Animal> animals = animalRepository.findAll();
         String normalizedSpecies = species == null || species.isBlank() ? null : normalizeSpecies(species);
@@ -105,12 +118,16 @@ public class AnimalService {
                 .toList();
     }
 
-
+    /**
+     * caută animalul după identificator și întoarce datele sale complete
+     */
     public Optional<Animal> getAnimalById(Long id) {
         return animalRepository.findById(id);
     }
 
-
+    /**
+     * întoarce animalele care sunt încă disponibile pentru adopție
+     */
     public List<Animal> getAvailableAnimals() {
         return animalRepository.findAll().stream()
                 .filter(animal -> STATUS_AVAILABLE.equals(normalizeStatus(animal.getStatus())))
@@ -118,6 +135,9 @@ public class AnimalService {
                 .toList();
     }
 
+    /**
+     * întoarce lista speciilor existente, fără valori duplicate
+     */
     public List<String> getDistinctSpecies() {
         return animalRepository.findDistinctSpecies().stream()
                 .map(this::normalizeSpecies)
@@ -127,7 +147,9 @@ public class AnimalService {
                 .toList();
     }
 
-
+    /**
+     * filtrează animalele după specia indicată
+     */
     public List<Animal> getAnimalsBySpecies(String species) {
         String normalizedSpecies = normalizeSpecies(species);
         return animalRepository.findAll().stream()
@@ -136,7 +158,9 @@ public class AnimalService {
                 .toList();
     }
 
-
+    /**
+     * filtrează animalele după starea curentă a adopției
+     */
     public List<Animal> getAnimalsByStatus(String status) {
         String normalizedStatus = normalizeStatus(status);
         return animalRepository.findAll().stream()
@@ -144,14 +168,18 @@ public class AnimalService {
                 .toList();
     }
 
-
+    /**
+     * validează și salvează un animal nou în catalog
+     */
     public Animal createAnimal(Animal animal) {
         animal.setSpecies(normalizeSpecies(animal.getSpecies()));
         animal.setStatus(normalizeStatus(animal.getStatus()));
         return animalRepository.save(animal);
     }
 
-
+    /**
+     * actualizează datele animalului identificat prin URL
+     */
     public Animal updateAnimal(Long id, Animal animalDetails) {
         Animal animal = animalRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Animal not found with id: " + id));
@@ -172,14 +200,18 @@ public class AnimalService {
         return animalRepository.save(animal);
     }
 
-
+    /**
+     * șterge animalul și curăță informațiile dependente care nu mai sunt necesare
+     */
     public void deleteAnimal(Long id) {
         Animal animal = animalRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Animal not found with id: " + id));
         animalRepository.delete(animal);
     }
 
-
+    /**
+     * schimbă starea adopției pentru animalul indicat
+     */
     public Animal updateAnimalStatus(Long id, String status) {
         Animal animal = animalRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Animal not found with id: " + id));
@@ -187,6 +219,9 @@ public class AnimalService {
         return animalRepository.save(animal);
     }
 
+    /**
+     * parcurge animalele salvate și aduce toate statusurile la forma folosită în prezent de aplicație
+     */
     @Transactional
     public int normalizeAllStatusesInDatabase() {
         List<Animal> animals = animalRepository.findAll();

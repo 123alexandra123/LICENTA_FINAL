@@ -8,14 +8,19 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+/**
+ * se ocupă de autentificarea utilizatorilor și emiterea tokenurilor de acces
+ */
 @Service
 public class AuthService {
 
     @Autowired
     private UserRepository userRepository;
-
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
+    /**
+     * validează datele primite și creează un cont nou
+     */
     public String register(User user) {
         if (userRepository.existsByEmail(user.getEmail())) {
             return "Email already in use.";
@@ -29,6 +34,9 @@ public class AuthService {
         return "User registered successfully!";
     }
 
+    /**
+     * verifică datele de autentificare și întoarce tokenul necesar cererilor ulterioare
+     */
     public Optional<User> login(String email, String password) {
         Optional<User> existingUser = userRepository.findByEmail(email);
         if (existingUser.isPresent()) {

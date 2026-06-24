@@ -12,12 +12,18 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * configurează CORS pentru ca frontend-ul Angular să poată trimite cereri către backend-ul Spring Boot, chiar dacă rulează pe alt port sau alt domeniu
+ */
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
 
     @Value("${app.cors.allowed-origin-patterns:*}")
     private List<String> allowedOriginPatterns;
 
+    /**
+     * aplică regulile CORS pe toate rutele backend-ului și stabilește ce origini, metode HTTP și headere sunt acceptate din frontend
+     */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
@@ -28,6 +34,9 @@ public class CorsConfig implements WebMvcConfigurer {
                 .maxAge(3600);
     }
 
+    /**
+     * creează configurația CORS folosită de Spring Security, ca cererile din frontend să nu fie blocate înainte să ajungă la controllere
+     */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();

@@ -11,12 +11,18 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * transformă un cont din baza de date în identitatea folosită de Spring Security
+ */
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
     @Autowired
     private UserRepository userRepository;
 
+    /**
+     * caută utilizatorul după e-mail și construiește identitatea cerută de Spring Security
+     */
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         User user = userRepository.findByEmail(email)

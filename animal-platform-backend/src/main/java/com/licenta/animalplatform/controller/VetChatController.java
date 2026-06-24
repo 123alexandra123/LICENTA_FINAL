@@ -12,19 +12,23 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.Map;
 
+/**
+ * face legătura dintre interfața aplicației și serviciul separat care răspunde la întrebări veterinare
+ */
 @RestController
 @RequestMapping("/api/ai")
 public class VetChatController {
-
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(30))
             .build();
-
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Value("${vet.chat.api.url:http://localhost:5001/api/vet-chat}")
     private String vetChatApiUrl;
 
+    /**
+     * trimite întrebarea către asistentul veterinar și întoarce răspunsul acestuia
+     */
     @PostMapping("/vet-chat")
     public ResponseEntity<String> vetChat(@RequestBody Map<String, Object> requestBody) {
         try {
@@ -52,6 +56,9 @@ public class VetChatController {
         }
     }
 
+    /**
+     * verifică disponibilitatea serviciului extern de chat veterinar
+     */
     @GetMapping("/vet-chat/health")
     public ResponseEntity<String> health() {
         try {

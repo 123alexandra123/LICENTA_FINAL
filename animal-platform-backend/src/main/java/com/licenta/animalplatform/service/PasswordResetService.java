@@ -12,6 +12,9 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * generează cererile de resetare, trimite linkul prin e-mail și schimbă parola după validarea tokenului
+ */
 @Service
 public class PasswordResetService {
 
@@ -21,6 +24,9 @@ public class PasswordResetService {
     private final String fromEmail;
     private final String frontendResetUrl;
 
+    /**
+     * construiește o instanță de PasswordResetService și inițializează datele de care aceasta are nevoie
+     */
     public PasswordResetService(
             UserRepository userRepository,
             JavaMailSender mailSender,
@@ -35,6 +41,9 @@ public class PasswordResetService {
         this.frontendResetUrl = frontendResetUrl;
     }
 
+    /**
+     * creează tokenul temporar și pregătește trimiterea instrucțiunilor de resetare
+     */
     public void createResetRequest(String email) {
         Optional<User> userOpt = userRepository.findByEmail(email);
         if (userOpt.isEmpty()) {
@@ -50,6 +59,9 @@ public class PasswordResetService {
         sendResetEmail(user.getEmail(), token, user.getFirstName());
     }
 
+    /**
+     * validează tokenul de recuperare și salvează parola nouă
+     */
     public boolean resetPassword(String token, String newPassword) {
         Optional<User> userOpt = userRepository.findByResetPasswordToken(token);
         if (userOpt.isEmpty()) {
@@ -69,6 +81,9 @@ public class PasswordResetService {
         return true;
     }
 
+    /**
+     * trimite utilizatorului linkul personalizat pentru alegerea unei parole noi
+     */
     private void sendResetEmail(String email, String token, String firstName) {
         String resetLink = frontendResetUrl + "?token=" + token;
         String displayName = (firstName == null || firstName.isBlank()) ? "there" : firstName;

@@ -1,3 +1,5 @@
+/** logica frontend din our-vets.ts */
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +11,7 @@ import { AuthService } from '../../services/auth.service';
 import { UiDialogService } from '../../services/ui-dialog.service';
 import { resolveBackendUrl } from '../../config/api.config';
 
+/** afișează medicii veterinari și acțiunile administrative asupra conturilor lor */
 @Component({
   selector: 'app-our-vets',
   standalone: true,
@@ -51,7 +54,7 @@ export class OurVetsComponent implements OnInit {
     private router: Router,
     private uiDialog: UiDialogService
   ) {}
-
+  /** inițializează datele și abonările necesare componentei */
   ngOnInit(): void {
     const currentUser = this.authService.getCurrentUser();
     const role = currentUser?.role?.toUpperCase();
@@ -62,7 +65,7 @@ export class OurVetsComponent implements OnInit {
 
     this.loadVets();
   }
-
+  /** încarcă datele pentru load vets */
   loadVets(): void {
     this.loading = true;
     this.error = '';
@@ -112,24 +115,24 @@ export class OurVetsComponent implements OnInit {
     const end = start + this.pageSize;
     return this.filteredVets.slice(start, end);
   }
-
+  /** tratează evenimentul on search query change */
   onSearchQueryChange(): void {
     this.currentPage = 1;
   }
-
+  /** comută starea pentru toggle filter popup */
   toggleFilterPopup(): void {
     this.filterPopupOpen = !this.filterPopupOpen;
   }
-
+  /** închide secțiunea asociată cu close filter popup */
   closeFilterPopup(): void {
     this.filterPopupOpen = false;
   }
-
+  /** resetează filtrele la valorile inițiale */
   clearFilters(): void {
     this.filters = { city: '', country: '', year: '' };
     this.currentPage = 1;
   }
-
+  /** tratează evenimentul on filter change */
   onFilterChange(): void {
     this.currentPage = 1;
   }
@@ -152,19 +155,19 @@ export class OurVetsComponent implements OnInit {
       .filter(Boolean);
     return [...new Set(years)].sort().reverse();
   }
-
+  /** revine la pagina anterioară dacă aceasta există */
   previousPage(): void {
     if (this.currentPage > 1) {
       this.currentPage -= 1;
     }
   }
-
+  /** trece la pagina următoare dacă aceasta există */
   nextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage += 1;
     }
   }
-
+  /** gestionează pasul ensure current page in range din fluxul componentei */
   private ensureCurrentPageInRange(): void {
     if (this.currentPage > this.totalPages) {
       this.currentPage = this.totalPages;
@@ -185,11 +188,11 @@ export class OurVetsComponent implements OnInit {
   get withCityCount(): number {
     return this.filteredVets.filter((vet) => !!vet.city && vet.city.trim() !== '').length;
   }
-
+  /** întoarce valoarea calculată pentru get vet display name */
   private getVetDisplayName(vet: User): string {
     return `${vet.firstName || ''} ${vet.lastName || ''}`.trim() || vet.username || vet.email || '';
   }
-
+  /** construiește adresa sigură pentru fotografia de profil */
   getAvatarUrl(user: User): string {
     const avatar = user.avatar?.trim();
     if (!avatar) {
@@ -210,7 +213,7 @@ export class OurVetsComponent implements OnInit {
 
     return avatar.startsWith('/') ? avatar : resolveBackendUrl(avatar);
   }
-
+  /** gestionează pasul copy email din fluxul componentei */
   copyEmail(vet: User): void {
     const email = vet.email;
     if (!email) return;
@@ -227,11 +230,11 @@ export class OurVetsComponent implements OnInit {
 
       });
   }
-
+  /** gestionează pasul select vet din fluxul componentei */
   selectVet(vet: User): void {
     this.selectedVet = this.selectedVet?.id === vet.id ? null : vet;
   }
-
+  /** verifică permisiunea pentru can create vet account */
   canCreateVetAccount(): boolean {
     const role = this.authService.getCurrentUser()?.role?.toUpperCase();
     return role === 'ADMIN';
@@ -276,7 +279,7 @@ export class OurVetsComponent implements OnInit {
       }
     });
   }
-
+  /** comută starea pentru toggle add vet form */
   toggleAddVetForm(): void {
     this.showAddVetForm = !this.showAddVetForm;
     this.addVetError = '';
@@ -285,7 +288,7 @@ export class OurVetsComponent implements OnInit {
       this.resetVetForm();
     }
   }
-
+  /** creează înregistrarea pentru create vet account */
   createVetAccount(): void {
     this.addVetError = '';
     this.addVetSuccess = '';
@@ -324,7 +327,7 @@ export class OurVetsComponent implements OnInit {
       }
     });
   }
-
+  /** gestionează pasul reset vet form din fluxul componentei */
   private resetVetForm(): void {
     this.newVet = {
       username: '',

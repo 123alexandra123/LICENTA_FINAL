@@ -16,9 +16,11 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * pregătește cererea pentru modelul medical și adaptează răspunsul acestuia la formatul folosit de aplicație
+ */
 @Service
 public class AiDiagnosisService {
-
     private static final Logger logger = LoggerFactory.getLogger(AiDiagnosisService.class);
 
     private final HttpClient httpClient;
@@ -34,6 +36,9 @@ public class AiDiagnosisService {
     @Value("${ml.api.fallback:true}")
     private boolean useFallbackOnError;
 
+    /**
+     * construiește o instanță de AiDiagnosisService și inițializează datele de care aceasta are nevoie
+     */
     public AiDiagnosisService() {
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(10))
@@ -41,10 +46,9 @@ public class AiDiagnosisService {
         this.objectMapper = new ObjectMapper();
     }
 
-
-
-
-
+    /**
+     * trimite simptomele către serviciul de analiză și întoarce rezultatul într-un format ușor de afișat
+     */
     public AiDiagnosisResponse diagnose(AiDiagnosisRequest request) {
         try {
 
@@ -61,9 +65,9 @@ public class AiDiagnosisService {
         }
     }
 
-
-
-
+    /**
+     * trimite datele către serviciul modelului AI și transformă răspunsul primit
+     */
     private AiDiagnosisResponse callMlApi(AiDiagnosisRequest request) throws Exception {
 
         String requestBody = objectMapper.writeValueAsString(request);
@@ -97,10 +101,9 @@ public class AiDiagnosisService {
         return response;
     }
 
-
-
-
-
+    /**
+     * construiește un răspuns prudent atunci când serviciul modelului nu poate fi contactat
+     */
     private AiDiagnosisResponse fallbackDiagnosis(AiDiagnosisRequest request) {
         String symptoms = request.getSymptoms().toLowerCase();
         String species = request.getSpecies();

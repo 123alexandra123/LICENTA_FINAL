@@ -1,10 +1,12 @@
+/** logica frontend din chat.service.ts */
+
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { Client, IMessage } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import { API_BASE_URL, WS_BASE_URL } from '../config/api.config';
-
+/** descrie un mesaj de chat folosit în conversații */
 export interface ChatMessage {
   id?: number;
   senderId: number;
@@ -18,7 +20,7 @@ export interface ChatMessage {
   isRead?: boolean;
   chatType: 'ADOPTION_INFO' | 'MEDICAL_INFO';
 }
-
+/** descrie un utilizator afișat în lista conversațiilor */
 export interface ConversationPartner {
   userId: number;
   userName: string;
@@ -28,7 +30,7 @@ export interface ConversationPartner {
   lastMessageTime: Date;
   unreadCount: number;
 }
-
+/** descrie evenimentele realtime primite pentru mesaje */
 export interface ChatMessageEvent {
   type: 'UPDATED' | 'DELETED';
   message?: ChatMessage;
@@ -37,6 +39,7 @@ export interface ChatMessageEvent {
   receiverId?: number;
 }
 
+/** gestionează comunicarea rest și websocket pentru chat */
 @Injectable({
   providedIn: 'root'
 })
@@ -55,10 +58,7 @@ export class ChatService {
   public connected$ = this.connectedSubject.asObservable();
 
   constructor(private http: HttpClient) {}
-
-
-
-
+  /** gestionează pasul connect din fluxul componentei */
   connect(userId: number): void {
     if (this.stompClient?.connected && this.currentUserId === userId) {
       console.info('[WebSocket] Already connected for current user.');
@@ -140,10 +140,7 @@ export class ChatService {
 
     client.activate();
   }
-
-
-
-
+  /** gestionează pasul disconnect din fluxul componentei */
   disconnect(): void {
     const client = this.stompClient;
     this.stompClient = null;
@@ -155,10 +152,7 @@ export class ChatService {
       client.deactivate();
     }
   }
-
-
-
-
+  /** gestionează pasul send message via web socket din fluxul componentei */
   sendMessageViaWebSocket(message: ChatMessage): void {
     if (this.stompClient && this.stompClient.connected) {
       console.info('[WebSocket] Sending chat message.');
@@ -170,7 +164,7 @@ export class ChatService {
       console.error('[WebSocket] Cannot send message because the connection is not active.');
     }
   }
-
+  /** actualizează datele pentru update message via web socket */
   updateMessageViaWebSocket(messageId: number, requesterId: number, message: string): void {
     if (this.stompClient && this.stompClient.connected) {
       console.info('[WebSocket] Sending edit event.');
@@ -182,7 +176,7 @@ export class ChatService {
       console.error('[WebSocket] Cannot edit message because the connection is not active.');
     }
   }
-
+  /** șterge înregistrarea pentru delete message via web socket */
   deleteMessageViaWebSocket(messageId: number, requesterId: number): void {
     if (this.stompClient && this.stompClient.connected) {
       console.info('[WebSocket] Sending delete event.');
@@ -194,64 +188,62 @@ export class ChatService {
       console.error('[WebSocket] Cannot delete message because the connection is not active.');
     }
   }
-
-
-
+  /** trimite mesajul către conversația activă */
   sendMessage(message: ChatMessage): Observable<ChatMessage> {
     return this.http.post<ChatMessage>(`${this.apiUrl}/send`, message);
   }
-
+  /** întoarce valoarea calculată pentru get conversation */
   getConversation(user1: number, user2: number): Observable<ChatMessage[]> {
     const params = new HttpParams()
       .set('user1', user1.toString())
       .set('user2', user2.toString());
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/conversation`, { params });
   }
-
+  /** întoarce valoarea calculată pentru get all messages for user */
   getAllMessagesForUser(userId: number): Observable<ChatMessage[]> {
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/user/${userId}`);
   }
-
+  /** întoarce valoarea calculată pentru get unread messages */
   getUnreadMessages(userId: number): Observable<ChatMessage[]> {
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/unread/${userId}`);
   }
-
+  /** întoarce valoarea calculată pentru get messages by type */
   getMessagesByType(userId: number, chatType: 'ADOPTION_INFO' | 'MEDICAL_INFO'): Observable<ChatMessage[]> {
     const params = new HttpParams()
       .set('userId', userId.toString())
       .set('chatType', chatType);
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/type`, { params });
   }
-
+  /** marchează starea pentru mark as read */
   markAsRead(messageId: number): Observable<void> {
     return this.http.patch<void>(`${this.apiUrl}/${messageId}/read`, {});
   }
-
+  /** actualizează datele pentru update message */
   updateMessage(messageId: number, requesterId: number, message: string): Observable<ChatMessage> {
     const params = new HttpParams().set('requesterId', requesterId.toString());
     return this.http.patch<ChatMessage>(`${this.apiUrl}/${messageId}`, { message }, { params });
   }
-
+  /** șterge înregistrarea pentru delete message */
   deleteMessage(messageId: number, requesterId: number): Observable<void> {
     const params = new HttpParams().set('requesterId', requesterId.toString());
     return this.http.delete<void>(`${this.apiUrl}/${messageId}`, { params });
   }
-
+  /** marchează starea pentru mark all as read */
   markAllAsRead(senderId: number, receiverId: number): Observable<void> {
     const params = new HttpParams()
       .set('senderId', senderId.toString())
       .set('receiverId', receiverId.toString());
     return this.http.patch<void>(`${this.apiUrl}/read-all`, {}, { params });
   }
-
+  /** întoarce valoarea calculată pentru get conversation partners */
   getConversationPartners(userId: number): Observable<ConversationPartner[]> {
     return this.http.get<ConversationPartner[]>(`${this.apiUrl}/partners/${userId}`);
   }
-
+  /** verifică starea pentru is connected */
   isConnected(): boolean {
     return this.stompClient ? this.stompClient.connected : false;
   }
-
+  /** întoarce valoarea calculată pentru get connect headers */
   private getConnectHeaders(): Record<string, string> {
     const token = sessionStorage.getItem('jwtToken');
     return token ? { Authorization: `Bearer ${token}` } : {};

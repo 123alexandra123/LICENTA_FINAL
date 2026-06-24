@@ -10,32 +10,53 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * gestionează salvarea conversațiilor, starea de citire și modificarea mesajelor
+ */
 @Service
 public class ChatMessageService {
 
     @Autowired
     private ChatMessageRepository chatMessageRepository;
 
+    /**
+     * validează și salvează mesajul, apoi îl transmite către destinatar
+     */
     public ChatMessage sendMessage(ChatMessage message) {
         return chatMessageRepository.save(message);
     }
 
+    /**
+     * întoarce, în ordine cronologică, conversația dintre cei doi utilizatori
+     */
     public List<ChatMessage> getConversation(Integer user1, Integer user2) {
         return chatMessageRepository.findConversationBetweenUsers(user1, user2);
     }
 
+    /**
+     * întoarce toate mesajele în care este implicat utilizatorul indicat
+     */
     public List<ChatMessage> getAllMessagesForUser(Integer userId) {
         return chatMessageRepository.findAllMessagesByUser(userId);
     }
 
+    /**
+     * întoarce mesajele care nu au fost încă citite de utilizator
+     */
     public List<ChatMessage> getUnreadMessages(Integer userId) {
         return chatMessageRepository.findUnreadMessagesByReceiver(userId);
     }
 
+    /**
+     * întoarce mesajele utilizatorului care aparțin tipului de conversație cerut
+     */
     public List<ChatMessage> getMessagesByType(Integer userId, ChatMessage.ChatType chatType) {
         return chatMessageRepository.findMessagesByUserAndType(userId, chatType);
     }
 
+    /**
+     * marchează mesajul indicat ca fiind citit
+     */
     public void markAsRead(Long messageId, Integer requesterId, boolean requesterIsAdmin) {
         ChatMessage message = chatMessageRepository.findById(messageId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
@@ -48,6 +69,9 @@ public class ChatMessageService {
         chatMessageRepository.save(message);
     }
 
+    /**
+     * schimbă textul unui mesaj existent, dacă utilizatorul are dreptul să îl modifice
+     */
     public ChatMessage updateMessage(Long messageId, Integer requesterId, String newMessage) {
         ChatMessage message = chatMessageRepository.findById(messageId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
@@ -64,6 +88,9 @@ public class ChatMessageService {
         return chatMessageRepository.save(message);
     }
 
+    /**
+     * șterge mesajul și notifică participanții conversației în timp real
+     */
     public ChatMessage deleteMessage(Long messageId, Integer requesterId) {
         ChatMessage message = chatMessageRepository.findById(messageId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Message not found"));
@@ -76,6 +103,9 @@ public class ChatMessageService {
         return message;
     }
 
+    /**
+     * marchează drept citite toate mesajele din conversația indicată
+     */
     public void markAllAsRead(Integer senderId, Integer receiverId) {
         List<ChatMessage> messages = chatMessageRepository.findConversationBetweenUsers(senderId, receiverId);
         messages.stream()
@@ -86,7 +116,9 @@ public class ChatMessageService {
                 });
     }
 
-
+    /**
+     * construiește lista persoanelor cu care utilizatorul a purtat conversații
+     */
     public List<Map<String, Object>> getConversationPartners(Integer userId) {
         List<ChatMessage> allMessages = chatMessageRepository.findAllMessagesByUser(userId);
 

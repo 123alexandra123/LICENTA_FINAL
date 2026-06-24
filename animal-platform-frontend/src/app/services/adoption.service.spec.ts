@@ -1,3 +1,5 @@
+/** verifică cererile HTTP și tratarea erorilor din serviciul pentru adopții */
+
 import { TestBed } from '@angular/core/testing';
 import {
   HttpClientTestingModule,

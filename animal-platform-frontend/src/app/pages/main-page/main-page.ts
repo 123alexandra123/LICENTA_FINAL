@@ -1,3 +1,5 @@
+/** logica frontend din main-page.ts */
+
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,6 +19,7 @@ import { AnimalService } from '../../services/animal.service';
 import { Animal } from '../../models/animal.model';
 import { API_BASE_URL, resolveBackendUrl } from '../../config/api.config';
 
+/** coordonează pagina principală, contactul și conversațiile rapide */
 @Component({
   selector: 'app-main-page',
   imports: [NavbarComponent, CommonModule, FormsModule, RouterModule],
@@ -121,7 +124,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     private animalService: AnimalService,
     private http: HttpClient
   ) {}
-
+  /** inițializează datele și abonările necesare componentei */
   ngOnInit(): void {
     window.scrollTo(0, 0);
 
@@ -171,7 +174,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       });
     }
   }
-
+  /** încarcă datele pentru load user lists */
   loadUserLists(): void {
     this.loadingUsers = true;
 
@@ -246,7 +249,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       });
     }
   }
-
+  /** gestionează pasul sort users by name din fluxul componentei */
   private sortUsersByName(users: User[]): User[] {
     return [...users].sort((first, second) =>
       this.getUserDisplayName(first).localeCompare(
@@ -256,12 +259,12 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       )
     );
   }
-
+  /** întoarce valoarea calculată pentru get user display name */
   private getUserDisplayName(user: User): string {
     const fullName = `${user.firstName || ''} ${user.lastName || ''}`.trim();
     return fullName || user.username || '';
   }
-
+  /** eliberează abonările și resursele folosite de componentă */
   ngOnDestroy(): void {
 
     if (this.pollingSubscription) {
@@ -281,7 +284,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
 
     this.chatService.disconnect();
   }
-
+  /** gestionează pasul scroll to chat din fluxul componentei */
   scrollToChat(): void {
     if (!this.isLoggedIn) {
       void this.uiDialog.alert('You must be logged in to send us a message.', 'Login Required').then(() => {
@@ -295,7 +298,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       chatSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
-
+  /** descarcă ghidul cerut de utilizator */
   downloadGuide(guidePath: string): void {
     if (!this.isLoggedIn) {
       void this.uiDialog.alert('You must be logged in to download our free guides.', 'Login Required').then(() => {
@@ -320,7 +323,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       }
     });
   }
-
+  /** gestionează pasul start adoption chat din fluxul componentei */
   startAdoptionChat(): void {
     if (!this.isLoggedIn) {
       void this.uiDialog.alert('You must be logged in to chat with our team about adoptions.', 'Login Required').then(() => {
@@ -365,7 +368,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     this.currentReceiverAvatar = this.getAvatarUrl(admin);
     this.openChat();
   }
-
+  /** comută starea pentru toggle users list */
   toggleUsersList(): void {
     this.showUsersList = !this.showUsersList;
     if (this.showUsersList) {
@@ -374,7 +377,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       this.showAdoptersList = false;
     }
   }
-
+  /** comută starea pentru toggle vets list */
   toggleVetsList(): void {
     this.showVetsList = !this.showVetsList;
     if (this.showVetsList) {
@@ -383,7 +386,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       this.showAdoptersList = false;
     }
   }
-
+  /** comută starea pentru toggle admins list */
   toggleAdminsList(): void {
     this.showAdminsList = !this.showAdminsList;
     if (this.showAdminsList) {
@@ -392,7 +395,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       this.showAdoptersList = false;
     }
   }
-
+  /** comută starea pentru toggle adopters list */
   toggleAdoptersList(): void {
     this.showAdoptersList = !this.showAdoptersList;
     if (this.showAdoptersList) {
@@ -401,7 +404,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       this.showAdminsList = false;
     }
   }
-
+  /** gestionează pasul start chat with user din fluxul componentei */
   startChatWithUser(user: User, chatType: 'ADOPTION_INFO' | 'MEDICAL_INFO'): void {
     if (!this.isLoggedIn) {
       void this.uiDialog.alert('You must be logged in to start a chat.', 'Login Required').then(() => {
@@ -423,7 +426,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     this.currentReceiverAvatar = this.getAvatarUrl(user);
     this.openChat();
   }
-
+  /** gestionează pasul start medical chat din fluxul componentei */
   startMedicalChat(): void {
     if (!this.isLoggedIn) {
       void this.uiDialog.alert('You must be logged in to chat with a veterinarian.', 'Login Required').then(() => {
@@ -445,7 +448,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     this.currentReceiverAvatar = this.getAvatarUrl(vet);
     this.openChat();
   }
-
+  /** tratează evenimentul on contact submit */
   onContactSubmit(): void {
     if (!this.isLoggedIn) {
       void this.uiDialog.alert('You must be logged in to send us a message.', 'Login Required').then(() => {
@@ -504,7 +507,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       }
     });
   }
-
+  /** gestionează pasul schedule contact status clear din fluxul componentei */
   private scheduleContactStatusClear(): void {
     this.clearContactStatusTimer();
     this.contactStatusTimer = setTimeout(() => {
@@ -513,14 +516,14 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       this.contactStatusTimer = undefined;
     }, 3000);
   }
-
+  /** gestionează pasul clear contact status timer din fluxul componentei */
   private clearContactStatusTimer(): void {
     if (this.contactStatusTimer) {
       clearTimeout(this.contactStatusTimer);
       this.contactStatusTimer = undefined;
     }
   }
-
+  /** deschide fereastra conversației curente */
   openChat(): void {
     if (!this.currentReceiverId || !this.currentChatType) {
       return;
@@ -529,7 +532,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     this.showChatModal = true;
     this.loadChatMessages();
   }
-
+  /** închide fereastra conversației curente */
   closeChat(): void {
     this.showChatModal = false;
     this.newMessage = '';
@@ -538,7 +541,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     this.cancelEditMessage();
     this.closeMessageContextMenu();
   }
-
+  /** încarcă istoricul conversației selectate */
   loadChatMessages(): void {
     if (!this.currentReceiverId) return;
 
@@ -560,7 +563,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       }
     });
   }
-
+  /** trimite mesajul curent în conversație */
   sendChatMessage(): void {
     if (!this.newMessage.trim() || !this.currentReceiverId || !this.currentChatType) {
       return;
@@ -597,7 +600,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       });
     }
   }
-
+  /** duce conversația la ultimul mesaj afișat */
   scrollToBottom(): void {
     setTimeout(() => {
       const chatContainer = document.querySelector('.chat-messages');
@@ -606,11 +609,11 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       }
     }, 100);
   }
-
+  /** verifică starea pentru is sent by current user */
   isSentByCurrentUser(message: ChatMessage): boolean {
     return message.senderId === this.currentUser?.id;
   }
-
+  /** gestionează pasul handle chat message event din fluxul componentei */
   private handleChatMessageEvent(event: ChatMessageEvent): void {
     if (!this.showChatModal || !this.isChatEventForActiveConversation(event)) {
       this.chatNotificationService.refreshNow();
@@ -635,7 +638,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
 
     this.chatNotificationService.refreshNow();
   }
-
+  /** verifică starea pentru is chat event for active conversation */
   private isChatEventForActiveConversation(event: ChatMessageEvent): boolean {
     if (!this.currentReceiverId || !this.currentUser?.id) {
       return false;
@@ -646,19 +649,19 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       (event.senderId === this.currentUser.id && event.receiverId === this.currentReceiverId)
     );
   }
-
+  /** verifică dacă mesajul poate fi editat sau șters de utilizator */
   canModifyMessage(message: ChatMessage | null): boolean {
     return !!message?.id && message.senderId === this.currentUser?.id;
   }
-
+  /** verifică starea pentru is editing message */
   isEditingMessage(message: ChatMessage): boolean {
     return !!message.id && this.editingMessageId === message.id;
   }
-
+  /** gestionează pasul track message by id din fluxul componentei */
   trackMessageById(index: number, message: ChatMessage): number | string {
     return message.id ?? `${message.senderId}-${message.receiverId}-${message.sentAt || index}`;
   }
-
+  /** deschide secțiunea asociată cu open message context menu */
   openMessageContextMenu(event: MouseEvent, message: ChatMessage): void {
     event.preventDefault();
     event.stopPropagation();
@@ -669,7 +672,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       message
     };
   }
-
+  /** închide secțiunea asociată cu close message context menu */
   closeMessageContextMenu(): void {
     this.messageContextMenu = {
       visible: false,
@@ -678,7 +681,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       message: null
     };
   }
-
+  /** copiază textul mesajului selectat */
   copyMessageFromMenu(): void {
     const text = this.messageContextMenu.message?.message || '';
     if (!text) {
@@ -694,7 +697,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
 
     this.closeMessageContextMenu();
   }
-
+  /** gestionează pasul start edit message from menu din fluxul componentei */
   startEditMessageFromMenu(): void {
     const message = this.messageContextMenu.message;
     if (!this.canModifyMessage(message)) {
@@ -706,7 +709,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     this.editingMessageText = message!.message;
     this.closeMessageContextMenu();
   }
-
+  /** salvează textul modificat al mesajului */
   saveEditedMessage(message: ChatMessage): void {
     const text = this.editingMessageText.trim();
     if (!message.id || !text || !this.canModifyMessage(message)) {
@@ -731,19 +734,19 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       }
     });
   }
-
+  /** tratează evenimentul on edit keydown */
   onEditKeydown(event: KeyboardEvent, message: ChatMessage): void {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       this.saveEditedMessage(message);
     }
   }
-
+  /** verifică permisiunea pentru cancel edit message */
   cancelEditMessage(): void {
     this.editingMessageId = null;
     this.editingMessageText = '';
   }
-
+  /** șterge mesajul selectat din meniul contextual */
   deleteMessageFromMenu(): void {
     const message = this.messageContextMenu.message;
     if (!this.canModifyMessage(message)) {
@@ -777,7 +780,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       }
     });
   }
-
+  /** gestionează pasul fallback copy text din fluxul componentei */
   private fallbackCopyText(text: string): void {
     const textarea = document.createElement('textarea');
     textarea.value = text;
@@ -788,7 +791,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     document.execCommand('copy');
     document.body.removeChild(textarea);
   }
-
+  /** construiește adresa sigură pentru fotografia de profil */
   getAvatarUrl(user: User): string | null {
     const avatar = user.avatar?.trim();
 
@@ -808,18 +811,18 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
 
     return resolveBackendUrl(avatar);
   }
-
+  /** întoarce valoarea calculată pentru get admin user */
   getAdminUser(): User | null {
     return this.adminUsers.length > 0 ? this.adminUsers[0] : null;
   }
-
+  /** tratează evenimentul on key press */
   onKeyPress(event: KeyboardEvent): void {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       this.sendChatMessage();
     }
   }
-
+  /** gestionează pasul has unread for role din fluxul componentei */
   hasUnreadForRole(role: string): boolean {
     const normalizedRole = role.toUpperCase();
     const roleUnread = this.unreadByRole[normalizedRole] || 0;
@@ -835,7 +838,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
 
     return roleUnread - activePartnerUnread.count > 0;
   }
-
+  /** gestionează pasul has unread from user din fluxul componentei */
   hasUnreadFromUser(userId?: number): boolean {
     if (!userId) {
       return false;
@@ -845,14 +848,14 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     }
     return (this.unreadBySender[userId]?.count || 0) > 0;
   }
-
+  /** întoarce valoarea calculată pentru get visible total unread */
   getVisibleTotalUnread(): number {
     if (!this.showChatModal || !this.currentReceiverId) {
       return this.totalUnreadCount;
     }
     return Math.max(0, this.totalUnreadCount - (this.unreadBySender[this.currentReceiverId]?.count || 0));
   }
-
+  /** aplică ajustările care trebuie făcute după actualizarea interfeței */
   ngAfterViewChecked(): void {
     if (this.wizardShouldScroll) {
       this.wizardShouldScroll = false;
@@ -860,12 +863,11 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       if (el) el.scrollTop = el.scrollHeight;
     }
   }
-
+  /** gestionează pasul scroll chat to bottom din fluxul componentei */
   private scrollChatToBottom(): void {
     this.wizardShouldScroll = true;
   }
-
-
+  /** pornește ghidajul pas cu pas pentru găsirea animalelor potrivite */
   startWizard(): void {
     this.wizardAnswers = { species: '', breed: '', gender: '', ageMin: undefined, ageMax: undefined };
     this.wizardMessages = [];
@@ -875,7 +877,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
     this.wizardStarted = true;
     this.showWizardStep(1);
   }
-
+  /** resetează ghidajul la primul pas */
   resetWizard(): void {
     if (this.wizardTypingTimer) clearTimeout(this.wizardTypingTimer);
     this.wizardStarted = false;
@@ -901,7 +903,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
         break;
     }
   }
-
+  /** gestionează pasul show wizard step din fluxul componentei */
   showWizardStep(step: number): void {
     this.wizardStep = step;
     this.wizardTyping = true;
@@ -1028,7 +1030,7 @@ export class MainPage implements OnInit, OnDestroy, AfterViewChecked {
       this.scrollChatToBottom();
     }, 800);
   }
-
+  /** navighează către lista de animale cu filtrele potrivite */
   goToAnimals(): void {
     const params: Record<string, string | number> = {};
     if (this.wizardAnswers.species)             params['species'] = this.wizardAnswers.species;

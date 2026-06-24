@@ -12,10 +12,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Set;
 
+/**
+ * permite descărcarea în siguranță a ghidurilor disponibile în aplicație
+ */
 @RestController
 @RequestMapping("/api/guides")
 public class GuideController {
-
     private static final Set<String> ALLOWED_GUIDES = Set.of(
             "guide_veterinary_lab_tests.pdf",
             "guide_exercise_and_raising.pdf",
@@ -23,6 +25,9 @@ public class GuideController {
             "guide_training.pdf"
     );
 
+    /**
+     * încarcă ghidul cerut și îl livrează ca fișier descărcabil
+     */
     @GetMapping("/{filename:.+}")
     public ResponseEntity<Resource> downloadGuide(@PathVariable String filename) {
         if (!ALLOWED_GUIDES.contains(filename)) {

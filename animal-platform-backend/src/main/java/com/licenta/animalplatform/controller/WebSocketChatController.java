@@ -19,9 +19,11 @@ import java.security.Principal;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * coordonează în timp real trimiterea, editarea și ștergerea mesajelor din chat
+ */
 @Controller
 public class WebSocketChatController {
-
     private static final Logger log = LoggerFactory.getLogger(WebSocketChatController.class);
 
     @Autowired
@@ -33,10 +35,9 @@ public class WebSocketChatController {
     @Autowired
     private UserRepository userRepository;
 
-
-
-
-
+    /**
+     * validează și salvează mesajul, apoi îl transmite către destinatar
+     */
     @MessageMapping("/chat.send")
     public void sendMessage(@Payload ChatMessage message, Principal principal) {
         User currentUser = getCurrentUser(principal);
@@ -59,6 +60,9 @@ public class WebSocketChatController {
         log.info("WebSocket chat message sent");
     }
 
+    /**
+     * actualizează conținutul unui mesaj și anunță participanții conversației
+     */
     @MessageMapping("/chat.edit")
     public void editMessage(@Payload Map<String, Object> payload, Principal principal) {
         Long messageId = ((Number) payload.get("messageId")).longValue();
@@ -70,6 +74,9 @@ public class WebSocketChatController {
         log.info("WebSocket chat message edited");
     }
 
+    /**
+     * șterge mesajul și notifică participanții conversației în timp real
+     */
     @MessageMapping("/chat.delete")
     public void deleteMessage(@Payload Map<String, Object> payload, Principal principal) {
         Long messageId = ((Number) payload.get("messageId")).longValue();
@@ -80,6 +87,9 @@ public class WebSocketChatController {
         log.info("WebSocket chat message deleted");
     }
 
+    /**
+     * publică evenimentul de modificare a mesajului către participanții conversației
+     */
     private void sendMessageEvent(String type, ChatMessage message) {
         Map<String, Object> event = new HashMap<>();
         event.put("type", type);
@@ -95,19 +105,18 @@ public class WebSocketChatController {
         messagingTemplate.convertAndSend("/queue/messages/" + message.getSenderId(), event);
     }
 
-
-
-
-
+    /**
+     * anunță intrarea unui utilizator în conversație
+     */
     @MessageMapping("/chat.join")
     @SendTo("/topic/public")
     public ChatMessage joinChat(@Payload ChatMessage message) {
         return message;
     }
 
-
-
-
+    /**
+     * trimite unui utilizator conectat o actualizare punctuală prin WebSocket
+     */
     public void notifyUser(Integer userId, ChatMessage message) {
         messagingTemplate.convertAndSendToUser(
             String.valueOf(userId),
@@ -116,6 +125,9 @@ public class WebSocketChatController {
         );
     }
 
+    /**
+     * identifică și întoarce utilizatorul autentificat în cererea curentă
+     */
     private User getCurrentUser(Principal principal) {
         if (principal == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
@@ -125,6 +137,9 @@ public class WebSocketChatController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authenticated user not found"));
     }
 
+    /**
+     * completează datele expeditorului din contul autentificat, fără a avea încredere în valorile trimise de client
+     */
     private void applySenderFromAuthenticatedUser(ChatMessage message, User currentUser) {
         message.setSenderId(currentUser.getId());
         message.setSenderName(getDisplayName(currentUser));
@@ -136,6 +151,9 @@ public class WebSocketChatController {
         });
     }
 
+    /**
+     * alege numele afișat în conversație din datele disponibile în profil
+     */
     private String getDisplayName(User user) {
         String fullName = ((user.getFirstName() != null ? user.getFirstName() : "") + " "
                 + (user.getLastName() != null ? user.getLastName() : "")).trim();

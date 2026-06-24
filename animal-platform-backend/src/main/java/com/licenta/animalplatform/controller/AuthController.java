@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.Map;
 
+/**
+ * gestionează înregistrarea, autentificarea și recuperarea accesului la cont
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -29,9 +32,11 @@ public class AuthController {
 
     @Autowired
     private PasswordResetService passwordResetService;
-
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
+    /**
+     * validează datele primite și creează un cont nou
+     */
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
         if (request.getUsername() == null || request.getUsername().isBlank()
@@ -74,6 +79,9 @@ public class AuthController {
         return ResponseEntity.ok(new LoginResponse(token, user));
     }
 
+    /**
+     * verifică datele de autentificare și întoarce tokenul necesar cererilor ulterioare
+     */
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         User user = userRepository.findByEmail(request.getEmail()).orElse(null);
@@ -92,11 +100,17 @@ public class AuthController {
         return ResponseEntity.ok(new LoginResponse(token, user));
     }
 
+    /**
+     * confirmă că serviciul de autentificare este disponibil
+     */
     @GetMapping("/health")
     public ResponseEntity<String> healthCheck() {
         return ResponseEntity.ok("Backend is running!");
     }
 
+    /**
+     * inițiază recuperarea parolei pentru adresa de e-mail primită
+     */
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
         if (request.getEmail() == null || request.getEmail().isBlank()) {
@@ -111,6 +125,9 @@ public class AuthController {
         ));
     }
 
+    /**
+     * validează tokenul de recuperare și salvează parola nouă
+     */
     @PostMapping("/reset-password")
     public ResponseEntity<?> resetPassword(@RequestBody ResetPasswordRequest request) {
         if (request.getToken() == null || request.getToken().isBlank()) {

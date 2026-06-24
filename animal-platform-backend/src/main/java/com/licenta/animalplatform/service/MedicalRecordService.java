@@ -8,38 +8,53 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * conține operațiile de lucru cu istoricul medical al animalelor
+ */
 @Service
 public class MedicalRecordService {
 
     @Autowired
     private MedicalRecordRepository medicalRecordRepository;
 
-
+    /**
+     * întoarce toate fișele medicale disponibile
+     */
     public List<MedicalRecord> getAllMedicalRecords() {
         return medicalRecordRepository.findAll();
     }
 
-
+    /**
+     * întoarce istoricul medical al animalului indicat
+     */
     public List<MedicalRecord> getMedicalRecordsByAnimal(Long animalId) {
         return medicalRecordRepository.findByAnimalIdOrderByRecordDateDesc(animalId);
     }
 
-
+    /**
+     * întoarce fișele completate de medicul veterinar indicat
+     */
     public List<MedicalRecord> getMedicalRecordsByVet(Integer vetId) {
         return medicalRecordRepository.findByVetId(vetId);
     }
 
-
+    /**
+     * caută o fișă medicală după identificator
+     */
     public Optional<MedicalRecord> getMedicalRecordById(Long id) {
         return medicalRecordRepository.findById(id);
     }
 
-
+    /**
+     * salvează o consultație nouă în istoricul animalului
+     */
     public MedicalRecord createMedicalRecord(MedicalRecord medicalRecord) {
         return medicalRecordRepository.save(medicalRecord);
     }
 
-
+    /**
+     * actualizează informațiile unei fișe medicale existente
+     */
     public MedicalRecord updateMedicalRecord(Long id, MedicalRecord recordDetails) {
         MedicalRecord record = medicalRecordRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Medical record not found with id: " + id));
@@ -57,7 +72,9 @@ public class MedicalRecordService {
         return medicalRecordRepository.save(record);
     }
 
-
+    /**
+     * șterge fișa medicală indicată
+     */
     public void deleteMedicalRecord(Long id) {
         MedicalRecord record = medicalRecordRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Medical record not found with id: " + id));

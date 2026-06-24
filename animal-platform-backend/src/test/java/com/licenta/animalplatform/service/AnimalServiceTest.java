@@ -20,6 +20,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * verifică filtrarea și administrarea animalelor la nivelul serviciului
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AnimalService Unit Tests")
 class AnimalServiceTest {
@@ -34,6 +37,9 @@ class AnimalServiceTest {
     private Animal catAdopted;
     private Animal dogReserved;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         dogAvailable = new Animal();
@@ -60,6 +66,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAllAnimals} atunci când sunt întoarse toate animalele
+     */
     @Test
     @DisplayName("getAllAnimals - returneaza toate animalele")
     void getAllAnimals_ReturnsAllAnimals() {
@@ -71,6 +80,9 @@ class AnimalServiceTest {
         verify(animalRepository, times(1)).findAll();
     }
 
+    /**
+     * verifică metoda {@code getAllAnimals} atunci când nu există animale și lista rămâne goală
+     */
     @Test
     @DisplayName("getAllAnimals - lista goala daca nu exista animale")
     void getAllAnimals_EmptyList_WhenNoAnimals() {
@@ -82,6 +94,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAnimalById} atunci când animalul există și este întors
+     */
     @Test
     @DisplayName("getAnimalById - animal gasit")
     void getAnimalById_ExistingId_ReturnsAnimal() {
@@ -93,6 +108,9 @@ class AnimalServiceTest {
         assertThat(result.get().getName()).isEqualTo("Rex");
     }
 
+    /**
+     * verifică metoda {@code getAnimalById} atunci când animalul nu există și rezultatul este gol
+     */
     @Test
     @DisplayName("getAnimalById - id inexistent returneaza empty")
     void getAnimalById_NonExistingId_ReturnsEmpty() {
@@ -104,6 +122,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAvailableAnimals} atunci când sunt întoarse numai animalele disponibile
+     */
     @Test
     @DisplayName("getAvailableAnimals - returneaza doar animalele disponibile")
     void getAvailableAnimals_ReturnsOnlyAvailableAnimals() {
@@ -115,6 +136,9 @@ class AnimalServiceTest {
         assertThat(result.get(0).getName()).isEqualTo("Rex");
     }
 
+    /**
+     * verifică metoda {@code getAvailableAnimals} atunci când nu există animale disponibile
+     */
     @Test
     @DisplayName("getAvailableAnimals - lista goala daca toate adoptate")
     void getAvailableAnimals_NoAvailableAnimals_ReturnsEmpty() {
@@ -126,6 +150,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getDistinctSpecies} atunci când speciile sunt normalizate și nu conțin duplicate
+     */
     @Test
     @DisplayName("getDistinctSpecies - returneaza speciile distincte normalizate")
     void getDistinctSpecies_ReturnsNormalizedDistinctValues() {
@@ -136,6 +163,9 @@ class AnimalServiceTest {
         assertThat(result).containsExactly("Cat", "Dog", "Guinea Pig");
     }
 
+    /**
+     * verifică metoda {@code getAnimalsBySpecies} atunci când sunt întoarse animalele care respectă filtrul
+     */
     @Test
     @DisplayName("getAnimalsBySpecies - filtreaza dupa specie")
     void getAnimalsBySpecies_ReturnsMatchingAnimals() {
@@ -149,6 +179,9 @@ class AnimalServiceTest {
         assertThat(result).allMatch(a -> "Dog".equals(a.getSpecies()));
     }
 
+    /**
+     * verifică metoda {@code getAnimalsBySpecies} atunci când specia nu există în catalog
+     */
     @Test
     @DisplayName("getAnimalsBySpecies - specie inexistenta returneaza lista goala")
     void getAnimalsBySpecies_UnknownSpecies_ReturnsEmpty() {
@@ -160,6 +193,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code createAnimal} atunci când animalul este salvat și întors
+     */
     @Test
     @DisplayName("createAnimal - salveaza si returneaza animalul")
     void createAnimal_SavesAndReturnsAnimal() {
@@ -180,6 +216,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code updateAnimal} atunci când animalul există, este actualizat și întors
+     */
     @Test
     @DisplayName("updateAnimal - actualizeaza detaliile animalului")
     void updateAnimal_ExistingId_UpdatesAndReturns() {
@@ -199,6 +238,9 @@ class AnimalServiceTest {
         verify(animalRepository, times(1)).save(any(Animal.class));
     }
 
+    /**
+     * verifică metoda {@code updateAnimal} atunci când identificatorul nu există și este aruncată excepția așteptată
+     */
     @Test
     @DisplayName("updateAnimal - ID inexistent arunca exceptie")
     void updateAnimal_NonExistingId_ThrowsException() {
@@ -209,6 +251,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code deleteAnimal} atunci când animalul există și este șters
+     */
     @Test
     @DisplayName("deleteAnimal - sterge animalul")
     void deleteAnimal_ExistingId_DeletesAnimal() {
@@ -220,6 +265,9 @@ class AnimalServiceTest {
         verify(animalRepository, times(1)).delete(dogAvailable);
     }
 
+    /**
+     * verifică metoda {@code deleteAnimal} atunci când identificatorul nu există și este aruncată excepția așteptată
+     */
     @Test
     @DisplayName("deleteAnimal - ID inexistent arunca exceptie")
     void deleteAnimal_NonExistingId_ThrowsException() {
@@ -230,6 +278,9 @@ class AnimalServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code updateAnimalStatus} atunci când starea se schimbă în AVAILABLE
+     */
     @Test
     @DisplayName("updateAnimalStatus - schimba statusul in Available")
     void updateAnimalStatus_ToAvailable_UpdatesStatus() {
@@ -241,6 +292,9 @@ class AnimalServiceTest {
         assertThat(result.getStatus()).isEqualTo("Available");
     }
 
+    /**
+     * verifică metoda {@code updateAnimalStatus} atunci când starea se schimbă în ADOPTED
+     */
     @Test
     @DisplayName("updateAnimalStatus - schimba statusul in Adopted")
     void updateAnimalStatus_ToAdopted_UpdatesStatus() {
@@ -252,6 +306,9 @@ class AnimalServiceTest {
         assertThat(result.getStatus()).isEqualTo("Adopted");
     }
 
+    /**
+     * verifică metoda {@code updateAnimalStatus} atunci când starea nu este acceptată
+     */
     @Test
     @DisplayName("updateAnimalStatus - status invalid e normalizat la Available")
     void updateAnimalStatus_InvalidStatus_ThrowsException() {

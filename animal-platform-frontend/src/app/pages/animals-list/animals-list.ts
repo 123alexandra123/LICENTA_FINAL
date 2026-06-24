@@ -1,3 +1,5 @@
+/** logica frontend din animals-list.ts */
+
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -9,6 +11,7 @@ import { Animal } from '../../models/animal.model';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { debounceTime, Subject, Subscription, interval } from 'rxjs';
 
+/** afișează dashboardul de animale și aplică filtrele de căutare */
 @Component({
   selector: 'app-animals-list',
   standalone: true,
@@ -67,7 +70,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     private adoptionService: AdoptionService,
     private route: ActivatedRoute
   ) {}
-
+  /** inițializează datele și abonările necesare componentei */
   ngOnInit(): void {
     window.scrollTo(0, 0);
 
@@ -111,7 +114,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       this.applyFilters();
     });
   }
-
+  /** încarcă datele pentru load pending adoption requests */
   loadPendingAdoptionRequests(): void {
     this.adoptionService.getAllAdoptions().subscribe({
       next: (adoptions) => {
@@ -126,11 +129,11 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       error: (err) => console.error('Error loading adoption requests:', err)
     });
   }
-
+  /** gestionează pasul has adoption request din fluxul componentei */
   hasAdoptionRequest(animalId: number): boolean {
     return this.animalsWithPendingRequests.has(animalId);
   }
-
+  /** încarcă animalele folosind filtrele curente */
   loadAnimals(): void {
     this.loading = true;
 
@@ -147,11 +150,11 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       }
     });
   }
-
+  /** tratează evenimentul on filter change */
   onFilterChange(): void {
     this.searchSubject.next();
   }
-
+  /** resetează filtrele la valorile inițiale */
   clearFilters(): void {
     this.filters = {
       species: '',
@@ -165,7 +168,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     sessionStorage.removeItem(this.FILTERS_KEY);
     this.applyFilters();
   }
-
+  /** aplică filtrele selectate și actualizează lista afișată */
   applyFilters(resetPage: boolean = true): void {
     const query = this.filters.query.trim().toLowerCase();
     const species = this.filters.species.trim().toLowerCase();
@@ -233,7 +236,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
         .filter((species) => species.length > 0)
     )].sort((a, b) => a.localeCompare(b));
   }
-
+  /** trece la pagina următoare dacă aceasta există */
   nextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage += 1;
@@ -241,7 +244,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
-
+  /** revine la pagina anterioară dacă aceasta există */
   previousPage(): void {
     if (this.currentPage > 1) {
       this.currentPage -= 1;
@@ -249,7 +252,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
-
+  /** formatează vârsta animalului pentru afișare */
   getAgeDisplay(ageInMonths: number | undefined): string {
     if (!ageInMonths) return 'Unknown';
     if (ageInMonths < 12) {
@@ -259,11 +262,11 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     const months = ageInMonths % 12;
     return months > 0 ? `${years}y ${months}m` : `${years} years`;
   }
-
+  /** alege clasa css potrivită stării animalului */
   getStatusClass(status: string): string {
     return status.toLowerCase().replace(/\s+/g, '-');
   }
-
+  /** tratează evenimentul on animal image error */
   onAnimalImageError(event: Event): void {
     const img = event.target as HTMLImageElement;
     if (!img || img.src.includes(this.defaultAnimalImageUrl)) {
@@ -271,11 +274,11 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     }
     img.src = this.defaultAnimalImageUrl;
   }
-
+  /** verifică dacă utilizatorul poate modifica înregistrarea */
   canEdit(): boolean {
     return this.userRole === 'ADMIN';
   }
-
+  /** eliberează abonările și resursele folosite de componentă */
   ngOnDestroy(): void {
     this.adoptionPollSubscription?.unsubscribe();
   }

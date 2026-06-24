@@ -1,9 +1,12 @@
+/** logica frontend din forgot-password.ts */
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
+/** gestionează cererea de trimitere a linkului pentru resetarea parolei */
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
@@ -18,7 +21,7 @@ export class ForgotPasswordComponent {
   successMessage = '';
 
   constructor(private authService: AuthService) {}
-
+  /** validează formularul și trimite datele către serviciul potrivit */
   onSubmit(): void {
     if (!this.email.trim()) {
       this.errorMessage = 'Please enter your email.';

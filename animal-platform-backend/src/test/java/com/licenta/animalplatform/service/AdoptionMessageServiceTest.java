@@ -19,6 +19,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * verifică operațiile serviciului care gestionează mesajele unei adopții
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AdoptionMessageService Unit Tests")
 class AdoptionMessageServiceTest {
@@ -32,6 +35,9 @@ class AdoptionMessageServiceTest {
     private AdoptionMessage msg1;
     private AdoptionMessage msg2;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         msg1 = new AdoptionMessage();
@@ -52,6 +58,9 @@ class AdoptionMessageServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code sendMessage} atunci când mesajul este salvat
+     */
     @Test
     @DisplayName("sendMessage - salveaza mesajul")
     void sendMessage_SavesMessage() {
@@ -65,6 +74,9 @@ class AdoptionMessageServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getMessagesByAdoption} atunci când mesajele sunt întoarse în ordinea corectă
+     */
     @Test
     @DisplayName("getMessagesByAdoption - returneaza mesajele in ordine cronologica")
     void getMessagesByAdoption_ReturnsOrderedMessages() {
@@ -77,6 +89,9 @@ class AdoptionMessageServiceTest {
         assertThat(result.get(0).getSentAt()).isBefore(result.get(1).getSentAt());
     }
 
+    /**
+     * verifică metoda {@code getMessagesByAdoption} atunci când nu există mesaje și rezultatul rămâne gol
+     */
     @Test
     @DisplayName("getMessagesByAdoption - adoptie fara mesaje returneaza lista goala")
     void getMessagesByAdoption_NoMessages_ReturnsEmpty() {
@@ -88,6 +103,9 @@ class AdoptionMessageServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getMessagesBySender} atunci când mesajele potrivite sunt întoarse
+     */
     @Test
     @DisplayName("getMessagesBySender - filtreaza dupa senderId")
     void getMessagesBySender_ReturnsMessages() {
@@ -101,6 +119,9 @@ class AdoptionMessageServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getMessageById} atunci când mesajul există
+     */
     @Test
     @DisplayName("getMessageById - gaseste mesajul")
     void getMessageById_Found() {
@@ -112,6 +133,9 @@ class AdoptionMessageServiceTest {
         assertThat(result.get().getId()).isEqualTo(1L);
     }
 
+    /**
+     * verifică metoda {@code getMessageById} atunci când mesajul nu există
+     */
     @Test
     @DisplayName("getMessageById - ID inexistent returneaza empty")
     void getMessageById_NotFound() {
@@ -123,6 +147,9 @@ class AdoptionMessageServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code markAsRead} atunci când mesajul există și este marcat drept citit
+     */
     @Test
     @DisplayName("markAsRead - marcheaza mesajul ca citit")
     void markAsRead_ExistingMessage_MarksRead() {
@@ -135,6 +162,9 @@ class AdoptionMessageServiceTest {
         verify(messageRepository).save(msg1);
     }
 
+    /**
+     * verifică metoda {@code markAsRead} atunci când mesajul nu există, fără a produce o excepție inutilă
+     */
     @Test
     @DisplayName("markAsRead - ID inexistent nu arunca exceptie")
     void markAsRead_NonExistingMessage_DoesNotThrow() {
@@ -146,6 +176,9 @@ class AdoptionMessageServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code markAllAsRead} atunci când toate mesajele sunt marcate drept citite
+     */
     @Test
     @DisplayName("markAllAsRead - marcheaza toate mesajele adoptiei ca citite")
     void markAllAsRead_MarksAllMessagesRead() {
@@ -159,6 +192,9 @@ class AdoptionMessageServiceTest {
         verify(messageRepository, times(2)).save(any(AdoptionMessage.class));
     }
 
+    /**
+     * verifică metoda {@code markAllAsRead} atunci când toate mesajele au deja starea de citire
+     */
     @Test
     @DisplayName("markAllAsRead - dupa apel toate mesajele sunt citite")
     void markAllAsRead_AllMessagesAreRead() {

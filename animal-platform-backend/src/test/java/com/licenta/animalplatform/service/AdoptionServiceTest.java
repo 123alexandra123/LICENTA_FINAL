@@ -20,6 +20,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * verifică regulile de creare, citire, actualizare și ștergere a cererilor de adopție
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AdoptionService Unit Tests")
 class AdoptionServiceTest {
@@ -34,6 +37,9 @@ class AdoptionServiceTest {
     private Adoption approvedAdoption;
     private Adoption rejectedAdoption;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         pendingAdoption = new Adoption();
@@ -61,6 +67,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code createAdoptionRequest} atunci când cererea de adopție este salvată
+     */
     @Test
     @DisplayName("createAdoptionRequest - salveaza cererea de adoptie")
     void createAdoptionRequest_SavesAdoption() {
@@ -75,6 +84,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAllAdoptions} atunci când sunt întoarse toate cererile de adopție
+     */
     @Test
     @DisplayName("getAllAdoptions - returneaza toate cererile")
     void getAllAdoptions_ReturnsAllAdoptions() {
@@ -85,6 +97,9 @@ class AdoptionServiceTest {
         assertThat(result).hasSize(3);
     }
 
+    /**
+     * verifică metoda {@code getAllAdoptions} atunci când repository-ul nu conține înregistrări
+     */
     @Test
     @DisplayName("getAllAdoptions - lista goala")
     void getAllAdoptions_EmptyList() {
@@ -96,6 +111,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAdoptionsByAnimal} atunci când sunt întoarse numai cererile potrivite
+     */
     @Test
     @DisplayName("getAdoptionsByAnimal - filtreaza dupa animalId")
     void getAdoptionsByAnimal_ReturnsCorrectAdoptions() {
@@ -108,6 +126,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAdoptionsByUser} atunci când sunt întoarse numai cererile potrivite
+     */
     @Test
     @DisplayName("getAdoptionsByUser - filtreaza dupa userId")
     void getAdoptionsByUser_ReturnsCorrectAdoptions() {
@@ -120,6 +141,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAdoptionsByStatus} atunci când filtrul solicitat este PENDING
+     */
     @Test
     @DisplayName("getAdoptionsByStatus - returneaza cereri PENDING")
     void getAdoptionsByStatus_PendingStatus() {
@@ -131,6 +155,9 @@ class AdoptionServiceTest {
         assertThat(result.get(0).getStatus()).isEqualTo("PENDING");
     }
 
+    /**
+     * verifică metoda {@code getAdoptionsByStatus} atunci când filtrul solicitat este APPROVED
+     */
     @Test
     @DisplayName("getAdoptionsByStatus - returneaza cereri APPROVED")
     void getAdoptionsByStatus_ApprovedStatus() {
@@ -142,6 +169,9 @@ class AdoptionServiceTest {
         assertThat(result).allMatch(a -> "APPROVED".equals(a.getStatus()));
     }
 
+    /**
+     * verifică metoda {@code getAdoptionsByStatus} atunci când filtrul solicitat este REJECTED
+     */
     @Test
     @DisplayName("getAdoptionsByStatus - returneaza cereri REJECTED")
     void getAdoptionsByStatus_RejectedStatus() {
@@ -154,6 +184,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAdoptionById} atunci când cererea există și este întoarsă
+     */
     @Test
     @DisplayName("getAdoptionById - gaseste cererea")
     void getAdoptionById_Found_ReturnsAdoption() {
@@ -165,6 +198,9 @@ class AdoptionServiceTest {
         assertThat(result.get().getId()).isEqualTo(1L);
     }
 
+    /**
+     * verifică metoda {@code getAdoptionById} atunci când înregistrarea nu există și rezultatul este gol
+     */
     @Test
     @DisplayName("getAdoptionById - ID inexistent returneaza empty")
     void getAdoptionById_NotFound_ReturnsEmpty() {
@@ -176,6 +212,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code updateAdoptionStatus} atunci când cererea este aprobată și starea ei se actualizează
+     */
     @Test
     @DisplayName("updateAdoptionStatus - aproba cererea de adoptie")
     void updateAdoptionStatus_Approve_UpdatesStatus() {
@@ -189,6 +228,9 @@ class AdoptionServiceTest {
         assertThat(result.getResponseDate()).isNotNull();
     }
 
+    /**
+     * verifică metoda {@code updateAdoptionStatus} atunci când cererea este respinsă și starea ei se actualizează
+     */
     @Test
     @DisplayName("updateAdoptionStatus - respinge cererea de adoptie")
     void updateAdoptionStatus_Reject_UpdatesStatus() {
@@ -201,6 +243,9 @@ class AdoptionServiceTest {
         assertThat(result.getResponseMessage()).isEqualTo("Nu indepliniti criteriile.");
     }
 
+    /**
+     * verifică metoda {@code updateAdoptionStatus} atunci când data răspunsului este completată automat
+     */
     @Test
     @DisplayName("updateAdoptionStatus - data raspunsului setata automat")
     void updateAdoptionStatus_ResponseDateIsAutoSet() {
@@ -213,6 +258,9 @@ class AdoptionServiceTest {
         assertThat(result.getResponseDate()).isAfterOrEqualTo(before);
     }
 
+    /**
+     * verifică metoda {@code updateAdoptionStatus} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     */
     @Test
     @DisplayName("updateAdoptionStatus - ID inexistent arunca exceptie")
     void updateAdoptionStatus_NotFound_ThrowsException() {
@@ -223,6 +271,9 @@ class AdoptionServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code deleteAdoption} atunci când identificatorul există și înregistrarea este ștearsă
+     */
     @Test
     @DisplayName("deleteAdoption - sterge cererea")
     void deleteAdoption_ExistingId_Deletes() {
@@ -234,6 +285,9 @@ class AdoptionServiceTest {
         verify(adoptionRepository, times(1)).delete(pendingAdoption);
     }
 
+    /**
+     * verifică metoda {@code deleteAdoption} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     */
     @Test
     @DisplayName("deleteAdoption - ID inexistent arunca exceptie")
     void deleteAdoption_NotFound_ThrowsException() {

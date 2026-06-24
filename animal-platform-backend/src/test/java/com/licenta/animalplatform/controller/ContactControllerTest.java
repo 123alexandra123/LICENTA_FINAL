@@ -23,6 +23,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * testează răspunsurile endpoint-ului de contact la livrarea reușită sau eșuată a mesajului
+ */
 @WebMvcTest(ContactController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
 @DisplayName("ContactController Integration Tests (MockMvc)")
@@ -43,6 +46,9 @@ class ContactControllerTest {
     @MockBean
     private CustomUserDetailsService customUserDetailsService;
 
+    /**
+     * verifică scenariul HTTP: POST /api/contact - succes întoarce 200
+     */
     @Test
     @DisplayName("POST /api/contact - succes returneaza 200")
     @WithMockUser
@@ -56,6 +62,9 @@ class ContactControllerTest {
                 .andExpect(jsonPath("$.message").value("Contact message sent successfully"));
     }
 
+    /**
+     * verifică scenariul HTTP: POST /api/contact - dacă mailul principal eșuează întoarce 503 cu mesaj clar
+     */
     @Test
     @DisplayName("POST /api/contact - daca mailul principal pica returneaza 503 cu mesaj clar")
     @WithMockUser
@@ -72,6 +81,9 @@ class ContactControllerTest {
                         .value("We couldn't send your message by email right now. Please try again later."));
     }
 
+    /**
+     * construiește corpul valid folosit de scenariile endpoint-ului de contact
+     */
     private String validRequestBody() throws Exception {
         return objectMapper.writeValueAsString(new ContactPayload(
                 "Simona",
@@ -81,6 +93,9 @@ class ContactControllerTest {
         ));
     }
 
+    /**
+     * păstrează datele trimise formularului de contact în scenariile de test
+     */
     private record ContactPayload(String name, String email, String subject, String message) {
     }
 }

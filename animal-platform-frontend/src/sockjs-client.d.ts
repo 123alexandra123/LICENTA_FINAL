@@ -1,3 +1,5 @@
+/** declară modulul sockjs-client ca să poată fi importat în TypeScript */
+
 declare module 'sockjs-client' {
   export default class SockJS {
     constructor(url: string, _reserved?: any, options?: any);

@@ -20,6 +20,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * verifică operațiile serviciului pentru istoricul medical al animalelor
+ */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("MedicalRecordService Unit Tests")
 class MedicalRecordServiceTest {
@@ -33,6 +36,9 @@ class MedicalRecordServiceTest {
     private MedicalRecord recordDog;
     private MedicalRecord recordCat;
 
+    /**
+     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     */
     @BeforeEach
     void setUp() {
         recordDog = new MedicalRecord();
@@ -54,6 +60,9 @@ class MedicalRecordServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getAllMedicalRecords} atunci când sunt întoarse toate înregistrările
+     */
     @Test
     @DisplayName("getAllMedicalRecords - returneaza toate fisele medicale")
     void getAllMedicalRecords_ReturnsAll() {
@@ -65,6 +74,9 @@ class MedicalRecordServiceTest {
         verify(medicalRecordRepository).findAll();
     }
 
+    /**
+     * verifică metoda {@code getAllMedicalRecords} atunci când repository-ul nu conține înregistrări
+     */
     @Test
     @DisplayName("getAllMedicalRecords - returneaza lista goala")
     void getAllMedicalRecords_EmptyList() {
@@ -76,6 +88,9 @@ class MedicalRecordServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getMedicalRecordsByAnimal} atunci când sunt întoarse fișele medicale potrivite
+     */
     @Test
     @DisplayName("getMedicalRecordsByAnimal - filtreaza dupa animalId")
     void getMedicalRecordsByAnimal_ReturnsCorrectRecords() {
@@ -88,6 +103,9 @@ class MedicalRecordServiceTest {
         assertThat(result.get(0).getAnimalId()).isEqualTo(10L);
     }
 
+    /**
+     * verifică metoda {@code getMedicalRecordsByAnimal} atunci când nu există fișe medicale
+     */
     @Test
     @DisplayName("getMedicalRecordsByAnimal - animal fara fise returneaza lista goala")
     void getMedicalRecordsByAnimal_NoRecords_ReturnsEmpty() {
@@ -100,6 +118,9 @@ class MedicalRecordServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getMedicalRecordsByVet} atunci când sunt întoarse fișele medicale potrivite
+     */
     @Test
     @DisplayName("getMedicalRecordsByVet - filtreaza dupa vetId")
     void getMedicalRecordsByVet_ReturnsCorrectRecords() {
@@ -112,6 +133,9 @@ class MedicalRecordServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code getMedicalRecordById} atunci când fișa există
+     */
     @Test
     @DisplayName("getMedicalRecordById - gaseste fisa")
     void getMedicalRecordById_Found() {
@@ -123,6 +147,9 @@ class MedicalRecordServiceTest {
         assertThat(result.get().getDiagnosis()).isEqualTo("Raceala");
     }
 
+    /**
+     * verifică metoda {@code getMedicalRecordById} atunci când fișa nu există
+     */
     @Test
     @DisplayName("getMedicalRecordById - ID inexistent")
     void getMedicalRecordById_NotFound() {
@@ -134,6 +161,9 @@ class MedicalRecordServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code createMedicalRecord} atunci când fișa medicală este salvată
+     */
     @Test
     @DisplayName("createMedicalRecord - salveaza fisa medicala noua")
     void createMedicalRecord_SavesRecord() {
@@ -147,6 +177,9 @@ class MedicalRecordServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code updateMedicalRecord} atunci când fișa există și este actualizată
+     */
     @Test
     @DisplayName("updateMedicalRecord - actualizeaza fisa medicala")
     void updateMedicalRecord_ExistingId_UpdatesRecord() {
@@ -165,6 +198,9 @@ class MedicalRecordServiceTest {
         assertThat(result.getTreatment()).isEqualTo("Tratament intensiv");
     }
 
+    /**
+     * verifică metoda {@code updateMedicalRecord} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     */
     @Test
     @DisplayName("updateMedicalRecord - ID inexistent arunca exceptie")
     void updateMedicalRecord_NotFound_ThrowsException() {
@@ -175,6 +211,9 @@ class MedicalRecordServiceTest {
     }
 
 
+    /**
+     * verifică metoda {@code deleteMedicalRecord} atunci când identificatorul există și înregistrarea este ștearsă
+     */
     @Test
     @DisplayName("deleteMedicalRecord - sterge fisa medicala")
     void deleteMedicalRecord_ExistingId_Deletes() {
@@ -186,6 +225,9 @@ class MedicalRecordServiceTest {
         verify(medicalRecordRepository, times(1)).delete(recordDog);
     }
 
+    /**
+     * verifică metoda {@code deleteMedicalRecord} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     */
     @Test
     @DisplayName("deleteMedicalRecord - ID inexistent arunca exceptie")
     void deleteMedicalRecord_NotFound_ThrowsException() {

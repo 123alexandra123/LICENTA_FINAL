@@ -1,3 +1,5 @@
+"""antrenează și evaluează modelele folosite pentru diagnostic, severitate și categorie clinică"""
+
 import argparse
 import json
 import os
@@ -62,6 +64,7 @@ SPECIES_ALLOWED_PREFIXES = {
 
 
 def diagnosis_prefix(label):
+    """extrage categoria de specie aflată la începutul etichetei de diagnostic"""
     txt = str(label).strip().lower()
     for p in DIAGNOSIS_PREFIXES:
         if txt.startswith(p + " ") or txt == p:
@@ -70,14 +73,17 @@ def diagnosis_prefix(label):
 
 
 class SpeciesConstrainedDiagnosisModel:
+    """împachetează modelul de diagnostic și exclude clasele incompatibile cu specia"""
 
     def __init__(self, base_model, class_prefixes, species_allowed_prefixes):
+        """salvează modelul de bază și regulile care împiedică alegerea unui diagnostic nepotrivit pentru specia animalului"""
         self.base_model = base_model
         self.class_prefixes = class_prefixes
         self.species_allowed_prefixes = species_allowed_prefixes
         self.classes_ = base_model.named_steps["clf"].classes_
 
     def _raw_scores(self, X):
+        """obține probabilitățile brute produse de modelul de bază"""
         if hasattr(self.base_model, "predict_proba"):
             return self.base_model.predict_proba(X)
         if hasattr(self.base_model, "decision_function"):
@@ -85,6 +91,7 @@ class SpeciesConstrainedDiagnosisModel:
         raise ValueError("Base model has neither predict_proba nor decision_function")
 
     def _apply_species_constraints(self, X, scores):
+        """aplică regulile de specie peste scorurile calculate de model"""
         scores = np.array(scores, copy=True)
         for i in range(len(X)):
             sp = str(X.iloc[i]["animal_species"]).strip().lower()
@@ -96,11 +103,13 @@ class SpeciesConstrainedDiagnosisModel:
         return scores
 
     def predict(self, X):
+        """rulează predicția și întoarce rezultatul clinic într-o formă structurată"""
         constrained = self._apply_species_constraints(X, self._raw_scores(X))
         idx = np.argmax(constrained, axis=1)
         return self.classes_[idx]
 
     def predict_proba(self, X):
+        """întoarce probabilitățile după aplicarea restricțiilor de specie"""
         constrained = self._apply_species_constraints(X, self._raw_scores(X))
         shifted = constrained - constrained.max(axis=1, keepdims=True)
         exp_scores = np.exp(shifted)
@@ -110,6 +119,7 @@ class SpeciesConstrainedDiagnosisModel:
 
 
 def parse_duration_to_days(value):
+    """transformă durata descrisă în date într-un număr comparabil de zile"""
     if pd.isna(value):
         return 0.0
     txt = str(value).strip().lower()
@@ -131,6 +141,7 @@ def parse_duration_to_days(value):
 
 
 def infer_disease_category(diagnosis):
+    """deduce categoria clinică generală din denumirea diagnosticului"""
     d = str(diagnosis).lower()
     if any(k in d for k in ["pneumonia", "respir", "cough", "bronch"]):
         return "respiratory"
@@ -148,6 +159,7 @@ def infer_disease_category(diagnosis):
 
 
 def prepare_dataframe(df):
+    """curăță datele și le reorganizează într-o formă mai ușor de folosit de model la antrenare"""
     df = df.copy()
     for col in ["animal_species", "animal_breed", "gender", "symptom1", "symptom2", "symptom3", "symptom4", "symptom5"]:
         df[col] = df[col].fillna("").astype(str).str.strip().str.lower()
@@ -165,6 +177,7 @@ def prepare_dataframe(df):
 
 
 def build_preprocessor(max_features=5000, ngram_max=2):
+    """pregătește datele text și numerice într-un format pe care modelul îl poate folosi"""
     return ColumnTransformer(
         transformers=[
             (
@@ -188,6 +201,7 @@ def build_preprocessor(max_features=5000, ngram_max=2):
 
 
 def build_diagnosis_ensemble(preprocessor):
+    """construiește ansamblul de clasificatori pentru diagnostic (LogisticRegression, LinearSVC, RidgeClassifier și XGBClassifier)"""
     base_estimators = [
         ("lr", LogisticRegression(solver='saga', max_iter=5000, class_weight='balanced', C=1.0, n_jobs=-1)),
         ("lsvc", CalibratedClassifierCV(LinearSVC(dual='auto', C=2.0, class_weight='balanced', max_iter=5000), cv=3)),
@@ -209,6 +223,7 @@ def build_diagnosis_ensemble(preprocessor):
 
 
 def build_severity_ensemble(preprocessor):
+    """construiește ansamblul de clasificatori pentru severitate (LogisticRegression, LinearSVC, GradientBoostingClassifier și XGBClassifier)"""
     base_estimators = [
         ("lr", LogisticRegression(solver='saga', max_iter=5000, class_weight='balanced', C=0.8, n_jobs=-1)),
         ("lsvc", CalibratedClassifierCV(LinearSVC(dual='auto', C=1.5, class_weight='balanced', max_iter=5000), cv=3)),
@@ -230,6 +245,7 @@ def build_severity_ensemble(preprocessor):
 
 
 def build_category_ensemble(preprocessor):
+    """construiește ansamblul de clasificatori pentru categoria bolii (LogisticRegression, RandomForestClassifier și XGBClassifier)"""
     base_estimators = [
         ("lr", LogisticRegression(solver='saga', max_iter=3000, C=0.5, n_jobs=-1)),
         ("rf", RandomForestClassifier(n_estimators=100, max_depth=12, n_jobs=-1)),
@@ -250,6 +266,7 @@ def build_category_ensemble(preprocessor):
 
 
 def score_top3(y_true, y_pred_proba, labels):
+    """calculează proporția cazurilor în care răspunsul corect apare în primele trei predicții"""
     k = min(3, len(labels) - 1)
     if k <= 0:
         return accuracy_score(y_true, np.argmax(y_pred_proba, axis=1))
@@ -260,6 +277,7 @@ def score_top3(y_true, y_pred_proba, labels):
 
 
 def train_model(X_train, y_train, X_val, y_val, pipeline_builder, task_name, seed=42):
+    """antrenează variantele modelului și o păstrează pe cea cu rezultatele cele mai bune"""
     print(f"\n  Preparing pipeline for {task_name}...", end="", flush=True)
     pipeline = pipeline_builder()
     print(" DONE")
@@ -290,6 +308,7 @@ def train_model(X_train, y_train, X_val, y_val, pipeline_builder, task_name, see
 
 
 def evaluate_trained_model(model, X_eval, y_eval):
+    """calculează indicatorii de calitate pentru modelul deja antrenat"""
     y_pred = model.predict(X_eval)
     y_proba = None
     if hasattr(model, "predict_proba"):
@@ -316,6 +335,7 @@ def evaluate_trained_model(model, X_eval, y_eval):
 
 
 def main():
+    """pornește antrenarea modelelor când fișierul este rulat direct"""
     parser = argparse.ArgumentParser(description='Train Final AI Model')
     parser.add_argument('--dataset', type=str, default=str(DEFAULT_DATASET_PATH),
                         help='Dataset path')

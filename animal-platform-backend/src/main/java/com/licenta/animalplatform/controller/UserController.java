@@ -28,10 +28,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * gestionează profilurile utilizatorilor, conturile de veterinar și operațiile administrative asupra conturilor
+ */
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
-
     private static final Logger log = LoggerFactory.getLogger(UserController.class);
 
     @Autowired
@@ -45,10 +47,11 @@ public class UserController {
 
     @Value("${app.upload-dir:${user.dir}/uploads}")
     private String uploadBaseDir;
-
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-
+    /**
+     * întoarce conturile vizibile utilizatorului autentificat
+     */
     @GetMapping
     public ResponseEntity<List<User>> getAllUsers() {
         List<User> users = userService.getAllUsers();
@@ -57,7 +60,9 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-
+    /**
+     * caută un utilizator după identificator, respectând regulile de acces
+     */
     @GetMapping("/{id}")
     public ResponseEntity<?> getUserById(@PathVariable Integer id) {
         Optional<User> user = userService.getUserById(id);
@@ -85,7 +90,9 @@ public class UserController {
                 .body(Map.of("error", "User not found with id: " + id));
     }
 
-
+    /**
+     * identifică și întoarce utilizatorul autentificat în cererea curentă
+     */
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -108,7 +115,9 @@ public class UserController {
                 .body(Map.of("error", "User not found"));
     }
 
-
+    /**
+     * salvează modificările făcute de utilizator asupra propriului profil
+     */
     @PutMapping("/profile")
     public ResponseEntity<?> updateProfile(@RequestBody User updatedUser) {
         try {
@@ -131,7 +140,9 @@ public class UserController {
         }
     }
 
-
+    /**
+     * verifică parola curentă și o înlocuiește cu cea nouă
+     */
     @PutMapping("/password")
     public ResponseEntity<?> updatePassword(@RequestBody Map<String, String> passwordData) {
         try {
@@ -160,7 +171,9 @@ public class UserController {
         }
     }
 
-
+    /**
+     * validează și salvează fotografia de profil a utilizatorului curent
+     */
     @PostMapping("/avatar")
     public ResponseEntity<?> uploadAvatar(@RequestParam("file") MultipartFile file) {
         try {
@@ -239,7 +252,9 @@ public class UserController {
         }
     }
 
-
+    /**
+     * șterge fotografia de profil și elimină referința ei din cont
+     */
     @DeleteMapping("/avatar")
     public ResponseEntity<?> deleteAvatar() {
         try {
@@ -265,7 +280,9 @@ public class UserController {
         }
     }
 
-
+    /**
+     * șterge contul indicat și datele care depind de acesta
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Integer id) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -307,7 +324,9 @@ public class UserController {
         }
     }
 
-
+    /**
+     * întoarce profilurile publice ale utilizatorilor care au rolul cerut
+     */
     @GetMapping("/role/{role}")
     public ResponseEntity<List<UserPublicDto>> getUsersByRole(@PathVariable String role) {
         List<UserPublicDto> users = userService.findByRole(role).stream()
@@ -316,6 +335,9 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
+    /**
+     * întoarce administratorului detaliile necesare pentru gestionarea medicilor veterinari
+     */
     @GetMapping("/vets/details")
     public ResponseEntity<List<UserAdminDto>> getVetDetailsForAdmin() {
         List<UserAdminDto> vets = userService.findByRole("VET").stream()
@@ -324,6 +346,9 @@ public class UserController {
         return ResponseEntity.ok(vets);
     }
 
+    /**
+     * creează un cont de medic veterinar din secțiunea de administrare
+     */
     @PostMapping("/vets")
     public ResponseEntity<?> createVetAccount(@RequestBody RegisterRequest request) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
