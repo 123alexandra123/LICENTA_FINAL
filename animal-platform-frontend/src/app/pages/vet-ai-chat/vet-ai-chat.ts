@@ -38,7 +38,7 @@ interface PdfLogoImage {
   hexData: string;
 }
 
-/** coordonează conversația cu asistentul veterinar și raportul de diagnostic */
+/** coordoneaza conversatia cu asistentul veterinar si raportul de diagnostic */
 @Component({
   selector: 'app-vet-ai-chat',
   standalone: true,
@@ -102,7 +102,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     private authService: AuthService,
     private animalService: AnimalService
   ) {}
-  /** inițializează datele și abonările necesare componentei */
+  /** initializeaza datele si abonarile necesare componentei */
   ngOnInit(): void {
     if (!this.embedded) window.scrollTo(0, 0);
     const user = this.authService.getCurrentUser();
@@ -119,12 +119,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       error: () => (this.apiOnline = false),
     });
   }
-  /** sincronizează componenta atunci când intrările primite se schimbă */
+  /** sincronizeaza componenta atunci cand intrarile primite se schimba */
   ngOnChanges(): void {
     this._applyPrefilled();
     this.loadSpeciesOptions();
   }
-  /** gestionează pasul _apply prefilled din fluxul componentei */
+  /** gestioneaza pasul _apply prefilled din fluxul componentei */
   private _applyPrefilled(): void {
     if (this.prefilledSpecies) {
       this.animalSpecies = this.prefilledSpecies;
@@ -133,7 +133,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       this.animalName = this.prefilledAnimalName;
     }
   }
-  /** încarcă datele pentru load species options */
+  /** incarca datele pentru load species options */
   private loadSpeciesOptions(): void {
     this.animalService.getDistinctSpecies().subscribe({
       next: (species) => {
@@ -149,7 +149,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       }
     });
   }
-  /** gestionează pasul build species options din fluxul componentei */
+  /**
+   * gestioneaza pasul build species options din fluxul componentei
+   *
+   * @param species lista sau valoarea speciilor folosita in formular
+   * @return lista construita pentru afisare sau procesare
+   */
   private buildSpeciesOptions(species: string[]): Array<{ value: string; label: string }> {
     const options = [...species];
     const currentSpecies = (this.prefilledSpecies || this.animalSpecies || '').trim();
@@ -166,7 +171,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
         label: this.formatSpeciesLabel(value),
       }));
   }
-  /** gestionează pasul format species label din fluxul componentei */
+  /**
+   * gestioneaza pasul format species label din fluxul componentei
+   *
+   * @param species lista sau valoarea speciilor folosita in formular
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private formatSpeciesLabel(species: string): string {
     const labels: Record<string, string> = {
       Dog: 'Câine (Dog)',
@@ -182,7 +192,11 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
 
     return labels[species] ?? species;
   }
-  /** întoarce valoarea calculată pentru get storage key */
+  /**
+   * intoarce valoarea calculata pentru get storage key
+   *
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private getStorageKey(): string {
     if (!this.embedded) {
       return 'vet-ai-chat:standalone';
@@ -197,7 +211,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
 
     return `vet-ai-chat:embedded:${species}:${name}`;
   }
-  /** gestionează pasul save chat state din fluxul componentei */
+  /** gestioneaza pasul save chat state din fluxul componentei */
   private saveChatState(): void {
     try {
       const state: PersistedVetChatState = {
@@ -215,7 +229,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       sessionStorage.setItem(this.getStorageKey(), JSON.stringify(state));
     } catch {}
   }
-  /** gestionează pasul restore chat state din fluxul componentei */
+  /** gestioneaza pasul restore chat state din fluxul componentei */
   private restoreChatState(): void {
     try {
       const raw = sessionStorage.getItem(this.getStorageKey());
@@ -251,13 +265,18 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       }
     } catch {}
   }
-  /** gestionează pasul clear chat state din fluxul componentei */
+  /** gestioneaza pasul clear chat state din fluxul componentei */
   private clearChatState(): void {
     try {
       sessionStorage.removeItem(this.getStorageKey());
     } catch {}
   }
-  /** întoarce valoarea calculată pentru get ai communication error message */
+  /**
+   * intoarce valoarea calculata pentru get ai communication error message
+   *
+   * @param error eroarea primita de la apelul catre serviciul AI
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private getAiCommunicationErrorMessage(error: any): string {
     if (error?.name === 'TimeoutError') {
       return 'Raspunsul AI dureaza prea mult. Modelul local inca proceseaza; incercati din nou peste cateva momente.';
@@ -277,7 +296,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
 
     return 'Eroare de comunicare cu serverul AI. Incercati din nou.';
   }
-  /** aplică ajustările care trebuie făcute după actualizarea interfeței */
+  /** aplica ajustarile care trebuie facute dupa actualizarea interfetei */
   ngAfterViewChecked(): void {
     if (this.shouldScroll) {
       this.scrollToBottom();
@@ -288,7 +307,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       this.shouldFocus = false;
     }
   }
-  /** duce conversația la ultimul mesaj afișat */
+  /** duce conversatia la ultimul mesaj afisat */
   private scrollToBottom(): void {
     setTimeout(() => {
       try {
@@ -297,7 +316,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       } catch {}
     }, 50);
   }
-  /** pornește conversația cu asistentul veterinar */
+  /** porneste conversatia cu asistentul veterinar */
   startChat(): void {
     if (!this.animalSpecies.trim()) return;
     this.chatStarted = true;
@@ -354,7 +373,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       },
     });
   }
-  /** curăță conversația și rezultatele asociate */
+  /** curata conversatia si rezultatele asociate */
   resetChat(): void {
     this.chatStarted = false;
     this.conversationHistory = [];
@@ -365,7 +384,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     this.loading = false;
     this.clearChatState();
   }
-  /** trimite mesajul către conversația activă */
+  /** trimite mesajul catre conversatia activa */
   sendMessage(): void {
     const text = this.userInput.trim();
     if (!text || this.loading || this.diagnosisDone) return;
@@ -386,6 +405,7 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       })
       .subscribe({
         next: (resp) => {
+          /** aplica raspunsul primit de la serviciul veterinar in istoricul conversatiei */
           const finalizeResponse = () => {
             const replyText = (resp.reply ?? '').trim();
             if (replyText) {
@@ -425,7 +445,11 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
         },
       });
   }
-  /** tratează evenimentul on enter */
+  /**
+   * trateaza evenimentul on enter
+   *
+   * @param event evenimentul declansat din interfata
+   */
   onEnter(event: Event): void {
     const ke = event as KeyboardEvent;
     if (!ke.shiftKey) {
@@ -433,7 +457,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       this.sendMessage();
     }
   }
-  /** întoarce valoarea calculată pentru get species icon */
+  /**
+   * intoarce valoarea calculata pentru get species icon
+   *
+   * @param species lista sau valoarea speciilor folosita in formular
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   getSpeciesIcon(species: string): string {
     const map: Record<string, string> = {
       Dog: '🐕', Cat: '🐈', Horse: '🐎', Bird: '🐦',
@@ -441,7 +470,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     };
     return map[species] ?? '🐾';
   }
-  /** gestionează pasul urgency class din fluxul componentei */
+  /**
+   * gestioneaza pasul urgency class din fluxul componentei
+   *
+   * @param u nivelul de urgenta pentru care se alege clasa CSS
+   * @return clasa CSS folosita pentru afisare
+   */
   urgencyClass(u: string): string {
     if (!u) return 'badge-neutral';
     const l = u.toLowerCase();
@@ -450,7 +484,11 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     if (l.includes('medium') || l.includes('moderat')) return 'badge-medium';
     return 'badge-low';
   }
-  /** gestionează pasul differential heading din fluxul componentei */
+  /**
+   * gestioneaza pasul differential heading din fluxul componentei
+   *
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   differentialHeading(): string {
     const count = this.mlResult?.differentialDiagnoses?.length ?? 0;
     const base = this.language === 'en'
@@ -460,6 +498,9 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     return count > 0 ? `${base} (top ${count})` : base;
   }
 
+  /**
+   * construieste si descarca raportul PDF pentru diagnosticul AI afisat in conversatie
+   */
   async downloadDiagnosisReportPdf(): Promise<void> {
     if (!this.mlResult) return;
 
@@ -484,7 +525,11 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     URL.revokeObjectURL(url);
     console.info('[AI Report] PDF downloaded.');
   }
-  /** gestionează pasul build diagnosis report lines din fluxul componentei */
+  /**
+   * gestioneaza pasul build diagnosis report lines din fluxul componentei
+   *
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private buildDiagnosisReportLines(): string[] {
     if (!this.mlResult) return [];
 
@@ -527,6 +572,11 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     ];
   }
 
+  /**
+   * incarca logo-ul aplicatiei si il pregateste pentru includerea in PDF
+   *
+   * @return datele imaginii pentru PDF sau null daca logo-ul nu poate fi incarcat
+   */
   private async loadPdfLogo(): Promise<PdfLogoImage | null> {
     try {
       const response = await fetch('/animalcare-logo-dark.svg', { cache: 'force-cache' });
@@ -571,7 +621,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       return null;
     }
   }
-  /** încarcă datele pentru load image */
+  /**
+   * incarca datele pentru load image
+   *
+   * @param src adresa imaginii care trebuie incarcata
+   * @return imaginea incarcata si pregatita pentru folosire
+   */
   private loadImage(src: string): Promise<HTMLImageElement> {
     return new Promise((resolve, reject) => {
       const image = new Image();
@@ -580,7 +635,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       image.src = src;
     });
   }
-  /** gestionează pasul base64to bytes din fluxul componentei */
+  /**
+   * gestioneaza pasul base64to bytes din fluxul componentei
+   *
+   * @param base64 textul base64 care trebuie transformat in bytes
+   * @return datele binare construite de metoda
+   */
   private base64ToBytes(base64: string): Uint8Array {
     const binary = atob(base64);
     const bytes = new Uint8Array(binary.length);
@@ -591,13 +651,24 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
 
     return bytes;
   }
-  /** gestionează pasul bytes to hex din fluxul componentei */
+  /**
+   * gestioneaza pasul bytes to hex din fluxul componentei
+   *
+   * @param bytes datele binare care trebuie convertite
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private bytesToHex(bytes: Uint8Array): string {
     return Array.from(bytes)
       .map((byte) => byte.toString(16).padStart(2, '0'))
       .join('');
   }
-  /** creează înregistrarea pentru create simple pdf */
+  /**
+   * creeaza inregistrarea pentru create simple pdf
+   *
+   * @param lines liniile de text care trebuie puse in PDF
+   * @param logo imaginea logo-ului folosita in PDF, daca exista
+   * @return datele binare construite de metoda
+   */
   private createSimplePdf(lines: string[], logo: PdfLogoImage | null): Uint8Array {
     const encoder = new TextEncoder();
     const pageWidth = 595;
@@ -714,7 +785,13 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
     );
     return content.join('\n');
   }
-  /** gestionează pasul build pdf header din fluxul componentei */
+  /**
+   * gestioneaza pasul build pdf header din fluxul componentei
+   *
+   * @param reportTitle titlul raportului care apare in antetul PDF
+   * @param logo imaginea logo-ului folosita in PDF, daca exista
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private buildPdfHeader(reportTitle: string, logo: PdfLogoImage | null): string {
     if (logo) {
       return [
@@ -792,7 +869,15 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       'Q',
     ].join('\n');
   }
-  /** gestionează pasul pdf ellipse din fluxul componentei */
+  /**
+   * gestioneaza pasul pdf ellipse din fluxul componentei
+   *
+   * @param cx coordonata x a centrului elipsei
+   * @param cy coordonata y a centrului elipsei
+   * @param rx raza orizontala a elipsei
+   * @param ry raza verticala a elipsei
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private pdfEllipse(cx: number, cy: number, rx: number, ry: number): string {
     const c = 0.5522847498;
     const x0 = cx - rx;
@@ -813,7 +898,13 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       'f',
     ].join('\n');
   }
-  /** gestionează pasul wrap pdf line din fluxul componentei */
+  /**
+   * gestioneaza pasul wrap pdf line din fluxul componentei
+   *
+   * @param line linia de text care trebuie impartita
+   * @param maxChars numarul maxim de caractere permis pe o linie
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private wrapPdfLine(line: string, maxChars: number): string[] {
     const normalized = this.normalizePdfText(line);
 
@@ -842,7 +933,12 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
 
     return result;
   }
-  /** gestionează pasul normalize pdf text din fluxul componentei */
+  /**
+   * gestioneaza pasul normalize pdf text din fluxul componentei
+   *
+   * @param value valoarea care trebuie curatata sau formatata
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private normalizePdfText(value: string): string {
     const replacements: Record<string, string> = {
       ă: 'a', â: 'a', î: 'i', ș: 's', ş: 's', ț: 't', ţ: 't',
@@ -854,14 +950,24 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
       .replace(/[ăâîșşțţĂÂÎȘŞȚŢ–—“”’]/g, (char) => replacements[char] ?? char)
       .replace(/[^\x20-\x7E]/g, '');
   }
-  /** gestionează pasul escape pdf text din fluxul componentei */
+  /**
+   * gestioneaza pasul escape pdf text din fluxul componentei
+   *
+   * @param value valoarea care trebuie curatata sau formatata
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private escapePdfText(value: string): string {
     return this.normalizePdfText(value)
       .replace(/\\/g, '\\\\')
       .replace(/\(/g, '\\(')
       .replace(/\)/g, '\\)');
   }
-  /** gestionează pasul safe file part din fluxul componentei */
+  /**
+   * gestioneaza pasul safe file part din fluxul componentei
+   *
+   * @param value valoarea care trebuie curatata sau formatata
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private safeFilePart(value: string): string {
     const normalized = this.normalizePdfText(value)
       .toLowerCase()
@@ -870,15 +976,19 @@ export class VetAiChatComponent implements OnInit, OnChanges, AfterViewChecked {
 
     return normalized || 'animal';
   }
-  /** tratează evenimentul on setup change */
+  /** trateaza evenimentul on setup change */
   onSetupChange(): void {
     this.saveChatState();
   }
-  /** tratează evenimentul on draft change */
+  /** trateaza evenimentul on draft change */
   onDraftChange(): void {
     this.saveChatState();
   }
-  /** schimbă limba răspunsurilor asistentului */
+  /**
+   * schimba limba raspunsurilor asistentului
+   *
+   * @param language limba selectata pentru interfata chatului
+   */
   setLanguage(language: 'ro' | 'en'): void {
     this.language = language;
     this.saveChatState();

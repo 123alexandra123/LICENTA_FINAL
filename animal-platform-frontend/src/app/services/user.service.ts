@@ -6,7 +6,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { User } from '../models/user.model';
 import { API_BASE_URL } from '../config/api.config';
-/** descrie răspunsul primit după actualizarea profilului */
+/** descrie raspunsul primit dupa actualizarea profilului */
 export interface UpdateProfileResponse {
   token: string;
   user: User;
@@ -24,15 +24,27 @@ export interface CreateVetAccountRequest {
   country?: string;
 }
 
-/** apelează endpoint-urile pentru profiluri și administrarea utilizatorilor */
+/** apeleaza endpoint-urile pentru profiluri si administrarea utilizatorilor */
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
   private apiUrl = `${API_BASE_URL}/users`;
 
+  /**
+   * pregateste serviciul care comunica cu endpoint-urile pentru utilizatori
+   *
+   * @param http clientul Angular folosit pentru cererile catre backend
+   */
   constructor(private http: HttpClient) {}
-  /** gestionează pasul map api error din fluxul componentei */
+
+  /**
+   * transforma erorile primite de la backend intr-un mesaj usor de afisat in interfata
+   *
+   * @param error eroarea primita de la cererea HTTP
+   * @param fallbackMessage mesajul folosit daca backend-ul nu trimite o explicatie clara
+   * @return un observable de eroare cu mesajul pregatit pentru utilizator
+   */
   private mapApiError(error: any, fallbackMessage: string) {
     let errorMessage = fallbackMessage;
 
@@ -48,29 +60,54 @@ export class UserService {
 
     return throwError(() => new Error(errorMessage));
   }
-  /** întoarce utilizatorul salvat în sesiunea curentă */
+  /**
+   * cere de la backend utilizatorul autentificat in sesiunea curenta
+   *
+   * @return un observable cu datele utilizatorului curent
+   */
   getCurrentUser(): Observable<User> {
     return this.http.get<User>(`${this.apiUrl}/me`);
   }
-  /** întoarce valoarea calculată pentru get user by id */
+  /**
+   * cere datele unui utilizator dupa identificator
+   *
+   * @param id identificatorul utilizatorului cautat
+   * @return un observable cu datele utilizatorului
+   */
   getUserById(id: number): Observable<User> {
     return this.http.get<User>(`${this.apiUrl}/${id}`);
   }
-  /** actualizează datele pentru update profile */
+  /**
+   * trimite modificarile profilului catre backend
+   *
+   * @param user noile date ale profilului
+   * @return un observable cu utilizatorul actualizat si tokenul nou
+   */
   updateProfile(user: User): Observable<UpdateProfileResponse> {
     return this.http.put<UpdateProfileResponse>(`${this.apiUrl}/profile`, user)
       .pipe(
         catchError(error => this.mapApiError(error, 'Failed to update profile in database'))
       );
   }
-  /** actualizează datele pentru update password */
+  /**
+   * trimite parola veche si parola noua pentru schimbarea parolei contului
+   *
+   * @param oldPassword parola actuala introdusa de utilizator
+   * @param newPassword parola noua care trebuie salvata
+   * @return un observable cu mesajul de confirmare primit de la backend
+   */
   updatePassword(oldPassword: string, newPassword: string): Observable<any> {
     return this.http.put(`${this.apiUrl}/password`, { oldPassword, newPassword })
       .pipe(
         catchError(error => this.mapApiError(error, 'Failed to change password.'))
       );
   }
-  /** trimite fotografia de profil către backend */
+  /**
+   * trimite fotografia de profil catre backend
+   *
+   * @param file imaginea aleasa de utilizator pentru avatar
+   * @return un observable cu avatarul salvat si datele actualizate ale utilizatorului
+   */
   uploadAvatar(file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);
@@ -79,36 +116,63 @@ export class UserService {
         catchError(error => this.mapApiError(error, 'Failed to upload avatar to database'))
       );
   }
-  /** șterge fotografia de profil curentă */
+  /**
+   * sterge fotografia de profil curenta
+   *
+   * @return un observable cu mesajul de confirmare si utilizatorul actualizat
+   */
   deleteAvatar(): Observable<any> {
     return this.http.delete(`${this.apiUrl}/avatar`)
       .pipe(
         catchError(error => this.mapApiError(error, 'Failed to delete profile photo'))
       );
   }
-  /** întoarce valoarea calculată pentru get users by role */
+  /**
+   * cere utilizatorii care au un anumit rol
+   *
+   * @param role rolul dupa care se filtreaza utilizatorii
+   * @return un observable cu lista utilizatorilor care au rolul cerut
+   */
   getUsersByRole(role: string): Observable<User[]> {
     return this.http.get<User[]>(`${this.apiUrl}/role/${role}`);
   }
-  /** întoarce valoarea calculată pentru get vet details for admin */
+  /**
+   * cere detaliile medicilor veterinari pentru zona de administrare
+   *
+   * @return un observable cu lista conturilor de medic veterinar
+   */
   getVetDetailsForAdmin(): Observable<User[]> {
     return this.http.get<User[]>(`${this.apiUrl}/vets/details`);
   }
-  /** creează înregistrarea pentru create vet account */
+  /**
+   * creeaza un cont nou de medic veterinar
+   *
+   * @param payload datele completate de administrator pentru contul de veterinar
+   * @return un observable cu utilizatorul creat
+   */
   createVetAccount(payload: CreateVetAccountRequest): Observable<User> {
     return this.http.post<User>(`${this.apiUrl}/vets`, payload)
       .pipe(
         catchError(error => this.mapApiError(error, 'Failed to create veterinarian account'))
       );
   }
-  /** șterge înregistrarea pentru delete user by id */
+  /**
+   * sterge un cont de utilizator dupa identificator
+   *
+   * @param userId identificatorul utilizatorului care trebuie sters
+   * @return un observable cu mesajul de confirmare primit de la backend
+   */
   deleteUserById(userId: number): Observable<{ message: string }> {
     return this.http.delete<{ message: string }>(`${this.apiUrl}/${userId}`)
       .pipe(
         catchError(error => this.mapApiError(error, 'Failed to delete user account'))
       );
   }
-  /** întoarce valoarea calculată pentru get all users */
+  /**
+   * cere lista tuturor utilizatorilor
+   *
+   * @return un observable cu lista utilizatorilor din platforma
+   */
   getAllUsers(): Observable<User[]> {
     return this.http.get<User[]>(this.apiUrl);
   }

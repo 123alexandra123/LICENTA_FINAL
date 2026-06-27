@@ -1,4 +1,4 @@
-"""configurează marcajele și opțiunile comune folosite de suitele pytest"""
+"""configureaza marcajele si optiunile comune folosite de suitele pytest"""
 
 import pytest
 import sys
@@ -11,7 +11,11 @@ if PROJECT_ROOT not in sys.path:
 
 
 def pytest_configure(config):
-    """înregistrează marcajele pytest folosite pentru separarea tipurilor de teste"""
+    """
+    inregistreaza marcajele pytest folosite pentru separarea tipurilor de teste
+
+    @param config configuratia pytest in care sunt adaugate marcajele proiectului
+    """
     config.addinivalue_line(
         "markers", "integration: teste de integrare care necesita serviciile pornite"
     )

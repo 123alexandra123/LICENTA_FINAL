@@ -17,7 +17,7 @@ interface HelpSection {
   actions: HelpAction[];
 }
 
-/** afișează ghiduri și instrucțiuni adaptate rolului utilizatorului */
+/** afiseaza ghiduri si instructiuni adaptate rolului utilizatorului */
 @Component({
   selector: 'app-help',
   standalone: true,
@@ -28,13 +28,18 @@ interface HelpSection {
 export class HelpComponent implements OnInit {
   user: User | null = null;
   role = 'USER';
-  /** inițializează datele și abonările necesare componentei */
+  /** initializeaza datele si abonarile necesare componentei */
   ngOnInit(): void {
     window.scrollTo(0, 0);
     this.user = this.authService.getCurrentUser();
     this.role = (this.user?.role || 'USER').toUpperCase();
   }
 
+  /**
+   * primeste serviciul din care se citeste utilizatorul autentificat
+   *
+   * @param authService serviciul care pastreaza datele contului curent
+   */
   constructor(private authService: AuthService) {}
 
   get roleTitle(): string {

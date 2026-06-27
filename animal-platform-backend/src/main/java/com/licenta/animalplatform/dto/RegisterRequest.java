@@ -1,7 +1,7 @@
 package com.licenta.animalplatform.dto;
 
 /**
- * grupează informațiile necesare pentru crearea unui cont nou
+ * grupeaza informatiile necesare pentru crearea unui cont nou
  */
 public class RegisterRequest {
     private String username;
@@ -16,102 +16,142 @@ public class RegisterRequest {
     private String country;
 
     /**
-     * oferă acces la numele de utilizator din această înregistrare
+     * ofera acces la numele de utilizator ales la inregistrare
+     *
+     * @return username-ul completat in formular
      */
     public String getUsername() { return username; }
 
     /**
-     * actualizează numele de utilizator pentru această înregistrare
+     * actualizeaza numele de utilizator ales la inregistrare
+     *
+     * @param username username-ul completat in formular
      */
     public void setUsername(String username) { this.username = username; }
 
     /**
-     * oferă acces la adresa de e-mail din această înregistrare
+     * ofera acces la adresa de e-mail folosita pentru cont
+     *
+     * @return adresa de e-mail completata in formular
      */
     public String getEmail() { return email; }
 
     /**
-     * actualizează adresa de e-mail pentru această înregistrare
+     * actualizeaza adresa de e-mail folosita pentru cont
+     *
+     * @param email adresa de e-mail completata in formular
      */
     public void setEmail(String email) { this.email = email; }
 
     /**
-     * oferă acces la parola din această înregistrare
+     * ofera acces la parola aleasa pentru cont
+     *
+     * @return parola completata in formular
      */
     public String getPassword() { return password; }
 
     /**
-     * actualizează parola pentru această înregistrare
+     * actualizeaza parola aleasa pentru cont
+     *
+     * @param password parola completata in formular
      */
     public void setPassword(String password) { this.password = password; }
 
     /**
-     * oferă acces la rolul din această înregistrare
+     * ofera acces la rolul cerut pentru cont
+     *
+     * @return rolul contului
      */
     public String getRole() { return role; }
 
     /**
-     * actualizează rolul pentru această înregistrare
+     * actualizeaza rolul cerut pentru cont
+     *
+     * @param role rolul contului
      */
     public void setRole(String role) { this.role = role; }
 
     /**
-     * oferă acces la prenumele din această înregistrare
+     * ofera acces la prenumele utilizatorului
+     *
+     * @return prenumele completat in formular
      */
     public String getFirstName() { return firstName; }
 
     /**
-     * actualizează prenumele pentru această înregistrare
+     * actualizeaza prenumele utilizatorului
+     *
+     * @param firstName prenumele completat in formular
      */
     public void setFirstName(String firstName) { this.firstName = firstName; }
 
     /**
-     * oferă acces la numele de familie din această înregistrare
+     * ofera acces la numele de familie al utilizatorului
+     *
+     * @return numele de familie completat in formular
      */
     public String getLastName() { return lastName; }
 
     /**
-     * actualizează numele de familie pentru această înregistrare
+     * actualizeaza numele de familie al utilizatorului
+     *
+     * @param lastName numele de familie completat in formular
      */
     public void setLastName(String lastName) { this.lastName = lastName; }
 
     /**
-     * oferă acces la numărul de telefon din această înregistrare
+     * ofera acces la numarul de telefon al utilizatorului
+     *
+     * @return numarul de telefon completat in formular
      */
     public String getPhone() { return phone; }
 
     /**
-     * actualizează numărul de telefon pentru această înregistrare
+     * actualizeaza numarul de telefon al utilizatorului
+     *
+     * @param phone numarul de telefon completat in formular
      */
     public void setPhone(String phone) { this.phone = phone; }
 
     /**
-     * oferă acces la adresa din această înregistrare
+     * ofera acces la adresa utilizatorului
+     *
+     * @return adresa completata in formular
      */
     public String getAddress() { return address; }
 
     /**
-     * actualizează adresa pentru această înregistrare
+     * actualizeaza adresa utilizatorului
+     *
+     * @param address adresa completata in formular
      */
     public void setAddress(String address) { this.address = address; }
 
     /**
-     * oferă acces la orașul din această înregistrare
+     * ofera acces la orasul utilizatorului
+     *
+     * @return orasul completat in formular
      */
     public String getCity() { return city; }
 
     /**
-     * actualizează orașul pentru această înregistrare
+     * actualizeaza orasul utilizatorului
+     *
+     * @param city orasul completat in formular
      */
     public void setCity(String city) { this.city = city; }
 
     /**
-     * oferă acces la țara din această înregistrare
+     * ofera acces la tara utilizatorului
+     *
+     * @return tara completata in formular
      */
     public String getCountry() { return country; }
 
     /**
-     * actualizează țara pentru această înregistrare
+     * actualizeaza tara utilizatorului
+     *
+     * @param country tara completata in formular
      */
     public void setCountry(String country) { this.country = country; }
 }

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * expune endpoint-urile REST pentru gestionarea fișelor medicale
+ * expune endpoint-urile REST pentru gestionarea fiselor medicale
  */
 @RestController
 @RequestMapping("/api/medical-records")
@@ -20,7 +20,9 @@ public class MedicalRecordController {
     private MedicalRecordService medicalRecordService;
 
     /**
-     * întoarce toate fișele medicale disponibile
+     * intoarce toate fisele medicale disponibile in sistem
+     *
+     * @return lista completa a fiselor medicale
      */
     @GetMapping
     public ResponseEntity<List<MedicalRecord>> getAllMedicalRecords() {
@@ -29,7 +31,10 @@ public class MedicalRecordController {
     }
 
     /**
-     * întoarce istoricul medical al animalului indicat
+     * intoarce istoricul medical al animalului indicat
+     *
+     * @param animalId identificatorul animalului pentru care se cauta fisele medicale
+     * @return lista consultatiilor si observatiilor medicale ale animalului
      */
     @GetMapping("/animal/{animalId}")
     public ResponseEntity<List<MedicalRecord>> getMedicalRecordsByAnimal(@PathVariable Long animalId) {
@@ -38,7 +43,10 @@ public class MedicalRecordController {
     }
 
     /**
-     * întoarce fișele completate de medicul veterinar indicat
+     * intoarce fisele completate de medicul veterinar indicat
+     *
+     * @param vetId identificatorul medicului veterinar
+     * @return lista fiselor medicale completate de medicul respectiv
      */
     @GetMapping("/vet/{vetId}")
     public ResponseEntity<List<MedicalRecord>> getMedicalRecordsByVet(@PathVariable Integer vetId) {
@@ -47,7 +55,10 @@ public class MedicalRecordController {
     }
 
     /**
-     * caută o fișă medicală după identificator
+     * cauta o fisa medicala dupa identificator
+     *
+     * @param id identificatorul fisei medicale
+     * @return fisa medicala gasita, sau not found daca nu exista
      */
     @GetMapping("/{id}")
     public ResponseEntity<MedicalRecord> getMedicalRecordById(@PathVariable Long id) {
@@ -57,7 +68,10 @@ public class MedicalRecordController {
     }
 
     /**
-     * salvează o consultație nouă în istoricul animalului
+     * salveaza o consultatie noua in istoricul animalului
+     *
+     * @param medicalRecord datele consultatiei completate de medicul veterinar
+     * @return fisa medicala salvata, impreuna cu identificatorul generat
      */
     @PostMapping
     public ResponseEntity<MedicalRecord> createMedicalRecord(@RequestBody MedicalRecord medicalRecord) {
@@ -66,7 +80,11 @@ public class MedicalRecordController {
     }
 
     /**
-     * actualizează informațiile unei fișe medicale existente
+     * actualizeaza informatiile unei fise medicale existente
+     *
+     * @param id identificatorul fisei medicale care trebuie actualizata
+     * @param medicalRecord noile date ale fisei medicale
+     * @return fisa medicala actualizata, sau not found daca identificatorul nu exista
      */
     @PutMapping("/{id}")
     public ResponseEntity<MedicalRecord> updateMedicalRecord(
@@ -82,7 +100,10 @@ public class MedicalRecordController {
     }
 
     /**
-     * șterge fișa medicală indicată
+     * sterge fisa medicala indicata
+     *
+     * @param id identificatorul fisei medicale care trebuie stearsa
+     * @return raspuns fara continut daca stergerea reuseste, sau not found daca fisa nu exista
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMedicalRecord(@PathVariable Long id) {

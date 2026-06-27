@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Set;
 
 /**
- * permite descărcarea în siguranță a ghidurilor disponibile în aplicație
+ * permite descarcarea in siguranta a ghidurilor disponibile in aplicatie
  */
 @RestController
 @RequestMapping("/api/guides")
@@ -26,7 +26,10 @@ public class GuideController {
     );
 
     /**
-     * încarcă ghidul cerut și îl livrează ca fișier descărcabil
+     * incarca ghidul cerut si il livreaza ca fisier descarcabil doar daca se afla in lista permisa
+     *
+     * @param filename numele fisierului PDF cerut din frontend
+     * @return resursa PDF pentru descarcare, sau not found daca fisierul nu este permis ori nu exista
      */
     @GetMapping("/{filename:.+}")
     public ResponseEntity<Resource> downloadGuide(@PathVariable String filename) {

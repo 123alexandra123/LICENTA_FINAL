@@ -34,7 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * testează prin MockMvc operațiile REST și autorizarea pentru catalogul de animale
+ * testeaza prin MockMvc operatiile REST si autorizarea pentru catalogul de animale
  */
 @WebMvcTest(AnimalController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
@@ -60,7 +60,7 @@ class AnimalControllerTest {
     private Animal whiskers;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -83,7 +83,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/animals - întoarce lista tuturor animalelor
+     * verifica scenariul HTTP: GET /api/animals - intoarce lista tuturor animalelor
      */
     @Test
     @DisplayName("GET /api/animals - returneaza lista tuturor animalelor")
@@ -99,7 +99,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: GET /api/animals - listă goală întoarce 200 cu array gol
+     * verifica scenariul HTTP: GET /api/animals - lista goala intoarce 200 cu array gol
      */
     @Test
     @DisplayName("GET /api/animals - lista goala returneaza 200 cu array gol")
@@ -113,7 +113,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: GET /api/animals - acces public permis fără autentificare
+     * verifica scenariul HTTP: GET /api/animals - acces public permis fara autentificare
      */
     @Test
     @DisplayName("GET /api/animals - acces public permis fara autentificare")
@@ -127,7 +127,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/animals/{id} - animal existent întoarce 200
+     * verifica scenariul HTTP: GET /api/animals/{id} - animal existent intoarce 200
      */
     @Test
     @DisplayName("GET /api/animals/{id} - animal existent returneaza 200")
@@ -142,7 +142,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: GET /api/animals/{id} - animal inexistent întoarce 404
+     * verifica scenariul HTTP: GET /api/animals/{id} - animal inexistent intoarce 404
      */
     @Test
     @DisplayName("GET /api/animals/{id} - animal inexistent returneaza 404")
@@ -156,7 +156,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/animals/available - întoarce animalele disponibile
+     * verifica scenariul HTTP: GET /api/animals/available - intoarce animalele disponibile
      */
     @Test
     @DisplayName("GET /api/animals/available - returneaza animalele disponibile")
@@ -171,7 +171,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: GET /api/animals/species - întoarce speciile distincte
+     * verifica scenariul HTTP: GET /api/animals/species - intoarce speciile distincte
      */
     @Test
     @DisplayName("GET /api/animals/species - returneaza speciile distincte")
@@ -188,7 +188,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/animals/species/{species} - filtrează după specie
+     * verifica scenariul HTTP: GET /api/animals/species/{species} - filtreaza dupa specie
      */
     @Test
     @DisplayName("GET /api/animals/species/{species} - filtreaza dupa specie")
@@ -204,7 +204,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: POST /api/animals - creează animal nou întoarce 201
+     * verifica scenariul HTTP: POST /api/animals - creeaza animal nou intoarce 201
      */
     @Test
     @DisplayName("POST /api/animals - creaza animal nou returneaza 201")
@@ -221,7 +221,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/animals - utilizator neautentificat nu poate crea animal
+     * verifica scenariul HTTP: POST /api/animals - utilizator neautentificat nu poate crea animal
      */
     @Test
     @DisplayName("POST /api/animals - utilizator neautentificat nu poate crea animal")
@@ -234,7 +234,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/animals - rol USER nu poate crea animal
+     * verifica scenariul HTTP: POST /api/animals - rol USER nu poate crea animal
      */
     @Test
     @DisplayName("POST /api/animals - rol USER nu poate crea animal")
@@ -249,7 +249,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: PUT /api/animals/{id} - actualizează animal întoarce 200
+     * verifica scenariul HTTP: PUT /api/animals/{id} - actualizeaza animal intoarce 200
      */
     @Test
     @DisplayName("PUT /api/animals/{id} - actualizeaza animal returneaza 200")
@@ -267,7 +267,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: PUT /api/animals/{id} - rol USER nu poate actualiza animal
+     * verifica scenariul HTTP: PUT /api/animals/{id} - rol USER nu poate actualiza animal
      */
     @Test
     @DisplayName("PUT /api/animals/{id} - rol USER nu poate actualiza animal")
@@ -282,7 +282,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: DELETE /api/animals/{id} - șterge animal întoarce 204
+     * verifica scenariul HTTP: DELETE /api/animals/{id} - sterge animal intoarce 204
      */
     @Test
     @DisplayName("DELETE /api/animals/{id} - sterge animal returneaza 204")
@@ -296,7 +296,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: DELETE /api/animals/{id} - rol USER nu poate șterge animal
+     * verifica scenariul HTTP: DELETE /api/animals/{id} - rol USER nu poate sterge animal
      */
     @Test
     @DisplayName("DELETE /api/animals/{id} - rol USER nu poate sterge animal")
@@ -309,7 +309,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: PATCH /api/animals/{id}/status - schimbă statusul
+     * verifica scenariul HTTP: PATCH /api/animals/{id}/status - schimba statusul
      */
     @Test
     @DisplayName("PATCH /api/animals/{id}/status - schimba statusul")
@@ -327,7 +327,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: PATCH /api/animals/{id}/status - rol USER nu poate schimbă statusul
+     * verifica scenariul HTTP: PATCH /api/animals/{id}/status - rol USER nu poate schimba statusul
      */
     @Test
     @DisplayName("PATCH /api/animals/{id}/status - rol USER nu poate schimba statusul")
@@ -342,7 +342,7 @@ class AnimalControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: POST /api/animals/upload-image - imagine validă întoarce URL
+     * verifica scenariul HTTP: POST /api/animals/upload-image - imagine valida intoarce URL
      */
     @Test
     @DisplayName("POST /api/animals/upload-image - imagine valida returneaza URL")
@@ -374,7 +374,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/animals/upload-image - fișier gol întoarce 400
+     * verifica scenariul HTTP: POST /api/animals/upload-image - fisier gol intoarce 400
      */
     @Test
     @DisplayName("POST /api/animals/upload-image - fisier gol returneaza 400")
@@ -390,7 +390,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/animals/upload-image - tip invalid întoarce 400
+     * verifica scenariul HTTP: POST /api/animals/upload-image - tip invalid intoarce 400
      */
     @Test
     @DisplayName("POST /api/animals/upload-image - tip invalid returneaza 400")
@@ -406,7 +406,7 @@ class AnimalControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/animals/upload-image - fișier prea mare întoarce 400
+     * verifica scenariul HTTP: POST /api/animals/upload-image - fisier prea mare intoarce 400
      */
     @Test
     @DisplayName("POST /api/animals/upload-image - fisier prea mare returneaza 400")

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * conține operațiile de administrare a conturilor și conversia lor în forme sigure pentru răspunsurile API
+ * contine operatiile de administrare a conturilor si conversia lor in forme sigure pentru raspunsurile API
  */
 @Service
 public class UserService {
@@ -23,56 +23,79 @@ public class UserService {
     private PasswordEncoder passwordEncoder;
 
     /**
-     * întoarce conturile vizibile utilizatorului autentificat
+     * intoarce toate conturile salvate in aplicatie
+     *
+     * @return lista completa a utilizatorilor
      */
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
     /**
-     * caută un utilizator după identificator, respectând regulile de acces
+     * cauta un utilizator dupa identificator
+     *
+     * @param id identificatorul utilizatorului cautat
+     * @return utilizatorul gasit, impachetat in Optional, sau Optional gol daca nu exista
      */
     public Optional<User> getUserById(Integer id) {
         return userRepository.findById(id);
     }
 
     /**
-     * caută și întoarce contul cu numele de utilizator indicat
+     * cauta si intoarce contul cu numele de utilizator indicat
+     *
+     * @param username numele de utilizator cautat
+     * @return contul gasit, impachetat in Optional, sau Optional gol daca nu exista
      */
     public Optional<User> getUserByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 
     /**
-     * caută și întoarce contul asociat adresei de e-mail indicate
+     * cauta si intoarce contul asociat adresei de e-mail indicate
+     *
+     * @param email adresa de e-mail cautata
+     * @return contul gasit, impachetat in Optional, sau Optional gol daca nu exista
      */
     public Optional<User> getUserByEmail(String email) {
         return userRepository.findByEmail(email);
     }
 
     /**
-     * întoarce utilizatorii care au rolul indicat
+     * intoarce utilizatorii care au rolul indicat
+     *
+     * @param role rolul dupa care se filtreaza conturile
+     * @return lista utilizatorilor care au rolul primit
      */
     public List<User> findByRole(String role) {
         return userRepository.findByRole(role);
     }
 
     /**
-     * întoarce toate înregistrările disponibile
+     * intoarce toate inregistrarile disponibile
+     *
+     * @return lista completa a utilizatorilor
      */
     public List<User> findAll() {
         return userRepository.findAll();
     }
 
     /**
-     * caută înregistrarea după identificator
+     * cauta inregistrarea dupa identificator
+     *
+     * @param id identificatorul utilizatorului cautat
+     * @return utilizatorul gasit, impachetat in Optional, sau Optional gol daca nu exista
      */
     public Optional<User> findById(Integer id) {
         return userRepository.findById(id);
     }
 
     /**
-     * salvează modificările făcute de utilizator asupra propriului profil
+     * salveaza modificarile facute de utilizator asupra propriului profil
+     *
+     * @param userId identificatorul utilizatorului care isi actualizeaza profilul
+     * @param updatedUser noile date trimise din formularul de profil
+     * @return utilizatorul actualizat si salvat
      */
     @Transactional
     public User updateProfile(Integer userId, User updatedUser) {
@@ -122,7 +145,11 @@ public class UserService {
     }
 
     /**
-     * verifică parola curentă și o înlocuiește cu cea nouă
+     * verifica parola curenta si o inlocuieste cu cea noua
+     *
+     * @param userId identificatorul utilizatorului care isi schimba parola
+     * @param oldPassword parola curenta introdusa pentru verificare
+     * @param newPassword parola noua care va fi salvata criptat
      */
     @Transactional
     public void updatePassword(Integer userId, String oldPassword, String newPassword) {
@@ -140,7 +167,11 @@ public class UserService {
     }
 
     /**
-     * salvează în profil noua adresă a fotografiei utilizatorului
+     * salveaza in profil noua adresa a fotografiei utilizatorului
+     *
+     * @param userId identificatorul utilizatorului pentru care se schimba avatarul
+     * @param avatarUrl adresa publica a imaginii salvate
+     * @return utilizatorul actualizat cu noul avatar
      */
     @Transactional
     public User updateAvatar(Integer userId, String avatarUrl) {
@@ -152,7 +183,9 @@ public class UserService {
     }
 
     /**
-     * șterge contul indicat și datele care depind de acesta
+     * sterge contul indicat din baza de date
+     *
+     * @param id identificatorul utilizatorului care trebuie sters
      */
     @Transactional
     public void deleteUser(Integer id) {

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * gestionează prin REST mesajele asociate unei cereri de adopție
+ * gestioneaza prin REST mesajele asociate unei cereri de adoptie
  */
 @RestController
 @RequestMapping("/api/adoption-messages")
@@ -20,7 +20,10 @@ public class AdoptionMessageController {
     private AdoptionMessageService messageService;
 
     /**
-     * validează și salvează mesajul, apoi îl transmite către destinatar
+     * valideaza si salveaza mesajul trimis intr-o conversatie de adoptie
+     *
+     * @param message datele mesajului trimis intre solicitant si administrator
+     * @return mesajul salvat, cu identificatorul generat si data trimiterii
      */
     @PostMapping
     public ResponseEntity<AdoptionMessage> sendMessage(@RequestBody AdoptionMessage message) {
@@ -29,7 +32,10 @@ public class AdoptionMessageController {
     }
 
     /**
-     * întoarce mesajele schimbate pentru cererea de adopție indicată
+     * intoarce mesajele schimbate pentru cererea de adoptie indicata
+     *
+     * @param adoptionId identificatorul cererii de adoptie pentru care se cauta conversatia
+     * @return lista mesajelor asociate cererii de adoptie
      */
     @GetMapping("/adoption/{adoptionId}")
     public ResponseEntity<List<AdoptionMessage>> getMessagesByAdoption(@PathVariable Long adoptionId) {
@@ -38,7 +44,10 @@ public class AdoptionMessageController {
     }
 
     /**
-     * întoarce mesajele trimise de utilizatorul indicat
+     * intoarce mesajele trimise de utilizatorul indicat
+     *
+     * @param senderId identificatorul utilizatorului care a trimis mesajele
+     * @return lista mesajelor trimise de acel utilizator
      */
     @GetMapping("/sender/{senderId}")
     public ResponseEntity<List<AdoptionMessage>> getMessagesBySender(@PathVariable Integer senderId) {
@@ -47,7 +56,10 @@ public class AdoptionMessageController {
     }
 
     /**
-     * marchează mesajul indicat ca fiind citit
+     * marcheaza mesajul indicat ca fiind citit
+     *
+     * @param messageId identificatorul mesajului care trebuie marcat ca citit
+     * @return raspuns simplu de confirmare daca actualizarea a reusit
      */
     @PatchMapping("/{messageId}/read")
     public ResponseEntity<Void> markAsRead(@PathVariable Long messageId) {
@@ -56,7 +68,10 @@ public class AdoptionMessageController {
     }
 
     /**
-     * marchează drept citite toate mesajele din conversația indicată
+     * marcheaza drept citite toate mesajele din conversatia indicata
+     *
+     * @param adoptionId identificatorul cererii de adoptie pentru care se marcheaza conversatia ca citita
+     * @return raspuns simplu de confirmare dupa actualizarea mesajelor
      */
     @PatchMapping("/adoption/{adoptionId}/read-all")
     public ResponseEntity<Void> markAllAsRead(@PathVariable Long adoptionId) {

@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
-/** gestionează cererea de trimitere a linkului pentru resetarea parolei */
+/** gestioneaza cererea de trimitere a linkului pentru resetarea parolei */
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
@@ -20,8 +20,14 @@ export class ForgotPasswordComponent {
   errorMessage = '';
   successMessage = '';
 
+  /**
+   * primeste serviciul folosit pentru trimiterea cererii de resetare a parolei
+   *
+   * @param authService serviciul care trimite cererea de resetare catre backend
+   */
   constructor(private authService: AuthService) {}
-  /** validează formularul și trimite datele către serviciul potrivit */
+
+  /** valideaza formularul si trimite datele catre serviciul potrivit */
   onSubmit(): void {
     if (!this.email.trim()) {
       this.errorMessage = 'Please enter your email.';

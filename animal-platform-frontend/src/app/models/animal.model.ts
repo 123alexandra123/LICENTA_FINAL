@@ -1,4 +1,4 @@
-/** definește structura datelor folosite pentru un animal în frontend */
+/** defineste structura datelor folosite pentru un animal in frontend */
 
 export interface Animal {
   id?: number;

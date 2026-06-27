@@ -3,7 +3,7 @@ package com.licenta.animalplatform.dto;
 import com.licenta.animalplatform.model.User;
 
 /**
- * prezintă informațiile publice ale unui utilizator în liste și conversații
+ * prezinta informatiile publice ale unui utilizator in liste si conversatii
  */
 public class UserPublicDto {
     private Integer id;
@@ -14,13 +14,15 @@ public class UserPublicDto {
     private String avatar;
 
     /**
-     * construiește o instanță de UserPublicDto și inițializează datele de care aceasta are nevoie
+     * construieste un obiect gol folosit de framework la serializare si deserializare
      */
     public UserPublicDto() {
     }
 
     /**
-     * construiește o instanță de UserPublicDto și inițializează datele de care aceasta are nevoie
+     * construieste profilul public pornind de la entitatea utilizatorului
+     *
+     * @param user utilizatorul din care se preiau doar datele publice
      */
     public UserPublicDto(User user) {
         this.id = user.getId();
@@ -32,84 +34,108 @@ public class UserPublicDto {
     }
 
     /**
-     * oferă acces la identificatorul din această înregistrare
+     * ofera acces la identificatorul public al utilizatorului
+     *
+     * @return identificatorul utilizatorului
      */
     public Integer getId() {
         return id;
     }
 
     /**
-     * actualizează identificatorul pentru această înregistrare
+     * actualizeaza identificatorul public al utilizatorului
+     *
+     * @param id identificatorul utilizatorului
      */
     public void setId(Integer id) {
         this.id = id;
     }
 
     /**
-     * oferă acces la numele de utilizator din această înregistrare
+     * ofera acces la numele de utilizator afisat public
+     *
+     * @return username-ul utilizatorului
      */
     public String getUsername() {
         return username;
     }
 
     /**
-     * actualizează numele de utilizator pentru această înregistrare
+     * actualizeaza numele de utilizator afisat public
+     *
+     * @param username username-ul utilizatorului
      */
     public void setUsername(String username) {
         this.username = username;
     }
 
     /**
-     * oferă acces la rolul din această înregistrare
+     * ofera acces la rolul public al utilizatorului
+     *
+     * @return rolul utilizatorului
      */
     public String getRole() {
         return role;
     }
 
     /**
-     * actualizează rolul pentru această înregistrare
+     * actualizeaza rolul public al utilizatorului
+     *
+     * @param role rolul utilizatorului
      */
     public void setRole(String role) {
         this.role = role;
     }
 
     /**
-     * oferă acces la prenumele din această înregistrare
+     * ofera acces la prenumele utilizatorului
+     *
+     * @return prenumele utilizatorului
      */
     public String getFirstName() {
         return firstName;
     }
 
     /**
-     * actualizează prenumele pentru această înregistrare
+     * actualizeaza prenumele utilizatorului
+     *
+     * @param firstName prenumele utilizatorului
      */
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
 
     /**
-     * oferă acces la numele de familie din această înregistrare
+     * ofera acces la numele de familie al utilizatorului
+     *
+     * @return numele de familie al utilizatorului
      */
     public String getLastName() {
         return lastName;
     }
 
     /**
-     * actualizează numele de familie pentru această înregistrare
+     * actualizeaza numele de familie al utilizatorului
+     *
+     * @param lastName numele de familie al utilizatorului
      */
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
     /**
-     * oferă acces la adresa fotografiei de profil din această înregistrare
+     * ofera acces la adresa fotografiei de profil
+     *
+     * @return adresa avatarului utilizatorului
      */
     public String getAvatar() {
         return avatar;
     }
 
     /**
-     * actualizează adresa fotografiei de profil pentru această înregistrare
+     * actualizeaza adresa fotografiei de profil
+     *
+     * @param avatar adresa avatarului utilizatorului
      */
     public void setAvatar(String avatar) {
         this.avatar = avatar;

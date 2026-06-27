@@ -5,13 +5,13 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 
 /**
- * furnizează componentele de securitate necesare testelor izolate de controller
+ * furnizeaza componentele de securitate necesare testelor izolate de controller
  */
 @TestConfiguration
 class TestSecurityBeans {
 
     /**
-     * creează filtrul JWT simplificat folosit numai în contextul testelor web
+     * creeaza filtrul JWT simplificat folosit numai in contextul testelor web
      */
     @Bean
     JwtAuthenticationFilter jwtAuthenticationFilter() {

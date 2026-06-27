@@ -1,4 +1,4 @@
-"""păstrează textele și regulile folosite pentru răspunsurile asistentului veterinar în limba română"""
+"""pastreaza textele si regulile folosite pentru raspunsurile asistentului veterinar in limba romana"""
 
 SYSTEM_PROMPT = (
     "Ești Dr. AI, un asistent veterinar virtual. Rolul tău este să porți o conversație naturală, caldă și profesională\n"
@@ -171,7 +171,13 @@ TRIGGER_PHRASES = [
 
 
 def build_final_vet_summary(ml_result, animal_label):
-    """formulează în română rezumatul clinic destinat utilizatorului"""
+    """
+    formuleaza in romana rezumatul clinic destinat utilizatorului
+
+    @param ml_result rezultatul final primit de la modelul antrenat
+    @param animal_label denumirea animalului folosita in textul afisat
+    @return rezumatul clinic in limba romana, pregatit pentru conversatie
+    """
     urgency_map = {
         "EMERGENCY": "urgenta majora",
         "URGENT": "urgent",

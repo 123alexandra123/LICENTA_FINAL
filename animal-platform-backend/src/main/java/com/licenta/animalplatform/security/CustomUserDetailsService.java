@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
- * transformă un cont din baza de date în identitatea folosită de Spring Security
+ * transforma un cont din baza de date in identitatea folosita de Spring Security
  */
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -21,7 +21,10 @@ public class CustomUserDetailsService implements UserDetailsService {
     private UserRepository userRepository;
 
     /**
-     * caută utilizatorul după e-mail și construiește identitatea cerută de Spring Security
+     * cauta utilizatorul dupa e-mail si construieste identitatea ceruta de Spring Security
+     *
+     * @param email adresa de e-mail folosita ca nume de utilizator la autentificare
+     * @return detaliile utilizatorului, impreuna cu parola si rolul necesare pentru Spring Security
      */
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {

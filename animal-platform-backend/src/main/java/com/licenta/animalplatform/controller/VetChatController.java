@@ -13,7 +13,7 @@ import java.time.Duration;
 import java.util.Map;
 
 /**
- * face legătura dintre interfața aplicației și serviciul separat care răspunde la întrebări veterinare
+ * face legatura dintre interfata aplicatiei si serviciul separat care raspunde la intrebari veterinare
  */
 @RestController
 @RequestMapping("/api/ai")
@@ -27,7 +27,10 @@ public class VetChatController {
     private String vetChatApiUrl;
 
     /**
-     * trimite întrebarea către asistentul veterinar și întoarce răspunsul acestuia
+     * trimite conversatia catre serviciul Python al asistentului veterinar si intoarce raspunsul primit
+     *
+     * @param requestBody datele conversatiei trimise din frontend, inclusiv mesajele si informatiile animalului
+     * @return raspunsul JSON intors de serviciul veterinar sau eroare daca serviciul nu este disponibil
      */
     @PostMapping("/vet-chat")
     public ResponseEntity<String> vetChat(@RequestBody Map<String, Object> requestBody) {
@@ -57,7 +60,9 @@ public class VetChatController {
     }
 
     /**
-     * verifică disponibilitatea serviciului extern de chat veterinar
+     * verifica disponibilitatea serviciului Python de chat veterinar
+     *
+     * @return raspunsul de health al serviciului veterinar sau eroare daca acesta nu raspunde
      */
     @GetMapping("/vet-chat/health")
     public ResponseEntity<String> health() {

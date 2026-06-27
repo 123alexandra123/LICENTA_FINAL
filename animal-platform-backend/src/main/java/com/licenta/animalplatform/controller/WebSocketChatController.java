@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * coordonează în timp real trimiterea, editarea și ștergerea mesajelor din chat
+ * coordoneaza in timp real trimiterea, editarea si stergerea mesajelor din chat
  */
 @Controller
 public class WebSocketChatController {
@@ -36,7 +36,10 @@ public class WebSocketChatController {
     private UserRepository userRepository;
 
     /**
-     * validează și salvează mesajul, apoi îl transmite către destinatar
+     * valideaza expeditorul, salveaza mesajul si il transmite prin WebSocket catre participanti
+     *
+     * @param message mesajul trimis de frontend prin canalul WebSocket
+     * @param principal utilizatorul autentificat asociat conexiunii WebSocket
      */
     @MessageMapping("/chat.send")
     public void sendMessage(@Payload ChatMessage message, Principal principal) {
@@ -61,7 +64,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * actualizează conținutul unui mesaj și anunță participanții conversației
+     * actualizeaza continutul unui mesaj si anunta participantii conversatiei
+     *
+     * @param payload datele primite prin WebSocket, cu id-ul mesajului si textul nou
+     * @param principal utilizatorul autentificat care cere modificarea
      */
     @MessageMapping("/chat.edit")
     public void editMessage(@Payload Map<String, Object> payload, Principal principal) {
@@ -75,7 +81,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * șterge mesajul și notifică participanții conversației în timp real
+     * sterge mesajul si notifica participantii conversatiei in timp real
+     *
+     * @param payload datele primite prin WebSocket, cu id-ul mesajului care trebuie sters
+     * @param principal utilizatorul autentificat care cere stergerea
      */
     @MessageMapping("/chat.delete")
     public void deleteMessage(@Payload Map<String, Object> payload, Principal principal) {
@@ -88,7 +97,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * publică evenimentul de modificare a mesajului către participanții conversației
+     * publica evenimentul de modificare a mesajului catre participantii conversatiei
+     *
+     * @param type tipul evenimentului trimis, de exemplu updated sau deleted
+     * @param message mesajul pe baza caruia se construieste evenimentul
      */
     private void sendMessageEvent(String type, ChatMessage message) {
         Map<String, Object> event = new HashMap<>();
@@ -106,7 +118,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * anunță intrarea unui utilizator în conversație
+     * anunta intrarea unui utilizator in conversatie
+     *
+     * @param message mesajul primit la intrarea in conversatie
+     * @return acelasi mesaj, retransmis pe topicul public
      */
     @MessageMapping("/chat.join")
     @SendTo("/topic/public")
@@ -115,7 +130,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * trimite unui utilizator conectat o actualizare punctuală prin WebSocket
+     * trimite unui utilizator conectat o actualizare punctuala prin WebSocket
+     *
+     * @param userId identificatorul utilizatorului care trebuie notificat
+     * @param message mesajul folosit ca notificare
      */
     public void notifyUser(Integer userId, ChatMessage message) {
         messagingTemplate.convertAndSendToUser(
@@ -126,7 +144,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * identifică și întoarce utilizatorul autentificat în cererea curentă
+     * identifica si intoarce utilizatorul autentificat in conexiunea WebSocket curenta
+     *
+     * @param principal identitatea utilizatorului atasata conexiunii WebSocket
+     * @return utilizatorul autentificat gasit in baza de date
      */
     private User getCurrentUser(Principal principal) {
         if (principal == null) {
@@ -138,7 +159,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * completează datele expeditorului din contul autentificat, fără a avea încredere în valorile trimise de client
+     * completeaza datele expeditorului din contul autentificat, fara a avea incredere in valorile trimise de client
+     *
+     * @param message mesajul care trebuie completat cu datele reale ale expeditorului
+     * @param currentUser utilizatorul autentificat care trimite mesajul
      */
     private void applySenderFromAuthenticatedUser(ChatMessage message, User currentUser) {
         message.setSenderId(currentUser.getId());
@@ -152,7 +176,10 @@ public class WebSocketChatController {
     }
 
     /**
-     * alege numele afișat în conversație din datele disponibile în profil
+     * alege numele afisat in conversatie din datele disponibile in profil
+     *
+     * @param user utilizatorul pentru care se construieste numele afisat
+     * @return prenumele si numele daca exista, altfel username-ul contului
      */
     private String getDisplayName(User user) {
         String fullName = ((user.getFirstName() != null ? user.getFirstName() : "") + " "

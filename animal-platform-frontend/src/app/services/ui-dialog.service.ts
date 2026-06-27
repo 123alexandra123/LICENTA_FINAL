@@ -1,7 +1,7 @@
 /** logica frontend din ui-dialog.service.ts */
 
 import { Injectable, signal } from '@angular/core';
-/** limitează tipurile de dialoguri acceptate de serviciul comun */
+/** limiteaza tipurile de dialoguri acceptate de serviciul comun */
 export type UiDialogType = 'alert' | 'confirm' | 'prompt';
 
 interface UiDialogState {
@@ -15,14 +15,21 @@ interface UiDialogState {
   resolve: (value: boolean | string | null) => void;
 }
 
-/** oferă o interfață comună pentru dialoguri în toată aplicația */
+/** ofera o interfata comuna pentru dialoguri in toata aplicatia */
 @Injectable({
   providedIn: 'root'
 })
 export class UiDialogService {
   private readonly dialogState = signal<UiDialogState | null>(null);
   readonly dialog = this.dialogState.asReadonly();
-  /** gestionează pasul alert din fluxul componentei */
+  /**
+   * afiseaza un dialog simplu de informare
+   *
+   * @param message mesajul afisat in dialog
+   * @param title titlul dialogului
+   * @param confirmText textul butonului de confirmare
+   * @return promisiunea care se finalizeaza dupa inchiderea dialogului
+   */
   alert(message: string, title = 'Notification', confirmText = 'OK'): Promise<void> {
     return new Promise<void>((resolve) => {
       this.dialogState.set({
@@ -35,6 +42,15 @@ export class UiDialogService {
     });
   }
 
+  /**
+   * afiseaza un dialog de confirmare cu doua optiuni
+   *
+   * @param message mesajul afisat in dialog
+   * @param title titlul dialogului
+   * @param confirmText textul butonului de confirmare
+   * @param cancelText textul butonului de anulare
+   * @return promisiunea care intoarce true pentru confirmare si false pentru anulare
+   */
   confirm(
     message: string,
     title = 'Please confirm',
@@ -53,6 +69,17 @@ export class UiDialogService {
     });
   }
 
+  /**
+   * afiseaza un dialog in care utilizatorul poate introduce un text
+   *
+   * @param message mesajul afisat in dialog
+   * @param title titlul dialogului
+   * @param inputValue valoarea initiala din campul de text
+   * @param inputPlaceholder textul afisat ca sugestie in campul de text
+   * @param confirmText textul butonului de confirmare
+   * @param cancelText textul butonului de anulare
+   * @return promisiunea care intoarce textul introdus sau null daca dialogul este anulat
+   */
   prompt(
     message: string,
     title = 'Input required',
@@ -80,7 +107,11 @@ export class UiDialogService {
       });
     });
   }
-  /** închide secțiunea asociată cu close */
+  /**
+   * inchide dialogul curent si trimite rezultatul catre promisiunea care l-a deschis
+   *
+   * @param result valoarea intoarsa de dialog catre apelant
+   */
   close(result: boolean | string | null): void {
     const currentDialog = this.dialogState();
     if (!currentDialog) {

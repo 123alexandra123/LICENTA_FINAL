@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * verifică generarea, citirea și validarea tokenurilor JWT
+ * verifica generarea, citirea si validarea tokenurilor JWT
  */
 @DisplayName("JwtUtil Unit Tests")
 class JwtUtilTest {
@@ -17,7 +17,7 @@ class JwtUtilTest {
     private JwtUtil jwtUtil;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -28,7 +28,7 @@ class JwtUtilTest {
 
 
     /**
-     * verifică metoda {@code generateToken} atunci când tokenul generat nu este nul
+     * verifica metoda {@code generateToken} atunci cand tokenul generat nu este nul
      */
     @Test
     @DisplayName("generateToken - genereaza token non-null si non-gol")
@@ -40,7 +40,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code generateToken} atunci când tokenul respectă forma JWT
+     * verifica metoda {@code generateToken} atunci cand tokenul respecta forma JWT
      */
     @Test
     @DisplayName("generateToken - tokenul are format JWT (3 parti separate de punct)")
@@ -52,7 +52,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code generateToken} atunci când utilizatori diferiți primesc tokenuri diferite
+     * verifica metoda {@code generateToken} atunci cand utilizatori diferiti primesc tokenuri diferite
      */
     @Test
     @DisplayName("generateToken - utilizatori diferiti genereaza tokene diferite")
@@ -64,7 +64,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code generateToken} atunci când tokenul conține cele trei segmente JWT
+     * verifica metoda {@code generateToken} atunci cand tokenul contine cele trei segmente JWT
      */
     @Test
     @DisplayName("generateToken - tokenul contine header, payload si semnatura")
@@ -79,7 +79,7 @@ class JwtUtilTest {
 
 
     /**
-     * verifică metoda {@code extractUsername} atunci când este extras utilizatorul corect
+     * verifica metoda {@code extractUsername} atunci cand este extras utilizatorul corect
      */
     @Test
     @DisplayName("extractUsername - extrage username-ul corect din token")
@@ -93,7 +93,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code extractUsername} atunci când identitatea din token este o adresă de e-mail
+     * verifica metoda {@code extractUsername} atunci cand identitatea din token este o adresa de e-mail
      */
     @Test
     @DisplayName("extractUsername - functioneaza cu adresa email ca username")
@@ -107,7 +107,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code extractUsername} atunci când tokenul este invalid
+     * verifica metoda {@code extractUsername} atunci cand tokenul este invalid
      */
     @Test
     @DisplayName("extractUsername - token invalid arunca exceptie")
@@ -117,7 +117,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code extractUsername} atunci când tokenul este nul
+     * verifica metoda {@code extractUsername} atunci cand tokenul este nul
      */
     @Test
     @DisplayName("extractUsername - token null arunca exceptie")
@@ -128,7 +128,7 @@ class JwtUtilTest {
 
 
     /**
-     * verifică metoda {@code validateToken} atunci când tokenul valid aparține utilizatorului
+     * verifica metoda {@code validateToken} atunci cand tokenul valid apartine utilizatorului
      */
     @Test
     @DisplayName("validateToken - token valid pentru utilizatorul corect returneaza true")
@@ -142,7 +142,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code validateToken} atunci când tokenul aparține altui utilizator
+     * verifica metoda {@code validateToken} atunci cand tokenul apartine altui utilizator
      */
     @Test
     @DisplayName("validateToken - token valid pentru alt utilizator returneaza false")
@@ -155,7 +155,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code validateToken} atunci când tokenul a fost modificat după emitere
+     * verifica metoda {@code validateToken} atunci cand tokenul a fost modificat dupa emitere
      */
     @Test
     @DisplayName("validateToken - token tampered returneaza false sau arunca exceptie")
@@ -173,7 +173,7 @@ class JwtUtilTest {
 
 
     /**
-     * verifică metoda {@code roundTrip} atunci când identitatea rămâne aceeași după generare și citire
+     * verifica metoda {@code roundTrip} atunci cand identitatea ramane aceeasi dupa generare si citire
      */
     @Test
     @DisplayName("round-trip - genereaza token si extrage acelasi username")
@@ -186,7 +186,7 @@ class JwtUtilTest {
     }
 
     /**
-     * verifică metoda {@code roundTrip} atunci când tokenul nou generat trece validarea
+     * verifica metoda {@code roundTrip} atunci cand tokenul nou generat trece validarea
      */
     @Test
     @DisplayName("round-trip - token valid confirmat de validateToken")

@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * testează răspunsurile endpoint-ului de contact la livrarea reușită sau eșuată a mesajului
+ * testeaza raspunsurile endpoint-ului de contact la livrarea reusita sau esuata a mesajului
  */
 @WebMvcTest(ContactController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
@@ -47,7 +47,7 @@ class ContactControllerTest {
     private CustomUserDetailsService customUserDetailsService;
 
     /**
-     * verifică scenariul HTTP: POST /api/contact - succes întoarce 200
+     * verifica scenariul HTTP: POST /api/contact - succes intoarce 200
      */
     @Test
     @DisplayName("POST /api/contact - succes returneaza 200")
@@ -63,7 +63,7 @@ class ContactControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/contact - dacă mailul principal eșuează întoarce 503 cu mesaj clar
+     * verifica scenariul HTTP: POST /api/contact - daca mailul principal esueaza intoarce 503 cu mesaj clar
      */
     @Test
     @DisplayName("POST /api/contact - daca mailul principal pica returneaza 503 cu mesaj clar")
@@ -82,7 +82,9 @@ class ContactControllerTest {
     }
 
     /**
-     * construiește corpul valid folosit de scenariile endpoint-ului de contact
+     * construieste corpul valid folosit de scenariile endpoint-ului de contact
+     *
+     * @return corpul JSON trimis catre endpoint-ul de contact in testele de succes si eroare
      */
     private String validRequestBody() throws Exception {
         return objectMapper.writeValueAsString(new ContactPayload(
@@ -94,7 +96,12 @@ class ContactControllerTest {
     }
 
     /**
-     * păstrează datele trimise formularului de contact în scenariile de test
+     * pastreaza datele trimise formularului de contact in scenariile de test
+     *
+     * @param name numele completat in formularul de contact
+     * @param email adresa de e-mail completata in formular
+     * @param subject subiectul mesajului trimis prin formular
+     * @param message continutul mesajului trimis prin formular
      */
     private record ContactPayload(String name, String email, String subject, String message) {
     }

@@ -1,7 +1,7 @@
 package com.licenta.animalplatform.dto;
 
 /**
- * grupează informațiile despre animal și simptomele folosite la solicitarea unui diagnostic orientativ
+ * grupeaza informatiile despre animal si simptomele folosite la solicitarea unui diagnostic orientativ
  */
 public class AiDiagnosisRequest {
     private String species;
@@ -11,70 +11,90 @@ public class AiDiagnosisRequest {
     private String additionalInfo;
 
     /**
-     * oferă acces la specia din această înregistrare
+     * ofera acces la specia animalului pentru care se cere diagnosticul
+     *
+     * @return specia animalului trimisa catre model
      */
     public String getSpecies() {
         return species;
     }
 
     /**
-     * actualizează specia pentru această înregistrare
+     * actualizeaza specia animalului pentru care se cere diagnosticul
+     *
+     * @param species specia animalului trimisa din formular
      */
     public void setSpecies(String species) {
         this.species = species;
     }
 
     /**
-     * oferă acces la simptomele din această înregistrare
+     * ofera acces la simptomele descrise pentru animal
+     *
+     * @return textul cu simptomele introduse de utilizator
      */
     public String getSymptoms() {
         return symptoms;
     }
 
     /**
-     * actualizează simptomele pentru această înregistrare
+     * actualizeaza simptomele descrise pentru animal
+     *
+     * @param symptoms textul cu simptomele care vor fi analizate
      */
     public void setSymptoms(String symptoms) {
         this.symptoms = symptoms;
     }
 
     /**
-     * oferă acces la vârsta din această înregistrare
+     * ofera acces la varsta animalului
+     *
+     * @return varsta animalului, daca a fost completata
      */
     public Integer getAge() {
         return age;
     }
 
     /**
-     * actualizează vârsta pentru această înregistrare
+     * actualizeaza varsta animalului
+     *
+     * @param age varsta animalului trimisa din formular
      */
     public void setAge(Integer age) {
         this.age = age;
     }
 
     /**
-     * oferă acces la temperatura din această înregistrare
+     * ofera acces la temperatura animalului
+     *
+     * @return temperatura animalului, daca a fost completata
      */
     public Double getTemperature() {
         return temperature;
     }
 
     /**
-     * actualizează temperatura pentru această înregistrare
+     * actualizeaza temperatura animalului
+     *
+     * @param temperature temperatura animalului trimisa din formular
      */
     public void setTemperature(Double temperature) {
         this.temperature = temperature;
     }
 
     /**
-     * oferă acces la informațiile suplimentare din această înregistrare
+     * ofera acces la informatiile suplimentare despre caz
+     *
+     * @return observatiile suplimentare introduse de utilizator
      */
     public String getAdditionalInfo() {
         return additionalInfo;
     }
 
     /**
-     * actualizează informațiile suplimentare pentru această înregistrare
+     * actualizeaza informatiile suplimentare despre caz
+     *
+     * @param additionalInfo observatiile suplimentare trimise din formular
      */
     public void setAdditionalInfo(String additionalInfo) {
         this.additionalInfo = additionalInfo;

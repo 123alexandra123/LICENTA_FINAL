@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 /**
- * modelează o cerere de adopție și starea ei pe parcursul procesului de aprobare
+ * modeleaza o cerere de adoptie si starea ei pe parcursul procesului de aprobare
  */
 @Entity
 @Table(name = "adoptions")
@@ -35,7 +35,7 @@ public class Adoption {
     private LocalDateTime responseDate;
 
     /**
-     * construiește o instanță de Adoption și inițializează datele de care aceasta are nevoie
+     * construieste o cerere de adoptie noua cu statusul initial pending
      */
     public Adoption() {
         this.requestDate = LocalDateTime.now();
@@ -43,7 +43,11 @@ public class Adoption {
     }
 
     /**
-     * construiește o instanță de Adoption și inițializează datele de care aceasta are nevoie
+     * construieste o cerere de adoptie pentru un animal si un utilizator
+     *
+     * @param animalId identificatorul animalului solicitat
+     * @param userId identificatorul utilizatorului care trimite cererea
+     * @param message mesajul scris de utilizator in cererea de adoptie
      */
     public Adoption(Long animalId, Integer userId, String message) {
         this();
@@ -53,112 +57,144 @@ public class Adoption {
     }
 
     /**
-     * oferă acces la identificatorul din această înregistrare
+     * ofera acces la identificatorul cererii de adoptie
+     *
+     * @return identificatorul cererii de adoptie
      */
     public Long getId() {
         return id;
     }
 
     /**
-     * actualizează identificatorul pentru această înregistrare
+     * actualizeaza identificatorul cererii de adoptie
+     *
+     * @param id identificatorul cererii de adoptie
      */
     public void setId(Long id) {
         this.id = id;
     }
 
     /**
-     * oferă acces la identificatorul animalului din această înregistrare
+     * ofera acces la identificatorul animalului solicitat
+     *
+     * @return identificatorul animalului solicitat
      */
     public Long getAnimalId() {
         return animalId;
     }
 
     /**
-     * actualizează identificatorul animalului pentru această înregistrare
+     * actualizeaza identificatorul animalului solicitat
+     *
+     * @param animalId identificatorul animalului solicitat
      */
     public void setAnimalId(Long animalId) {
         this.animalId = animalId;
     }
 
     /**
-     * oferă acces la identificatorul utilizatorului din această înregistrare
+     * ofera acces la identificatorul utilizatorului care a trimis cererea
+     *
+     * @return identificatorul utilizatorului solicitant
      */
     public Integer getUserId() {
         return userId;
     }
 
     /**
-     * actualizează identificatorul utilizatorului pentru această înregistrare
+     * actualizeaza identificatorul utilizatorului care a trimis cererea
+     *
+     * @param userId identificatorul utilizatorului solicitant
      */
     public void setUserId(Integer userId) {
         this.userId = userId;
     }
 
     /**
-     * oferă acces la starea din această înregistrare
+     * ofera acces la statusul cererii de adoptie
+     *
+     * @return statusul cererii, de exemplu pending, approved sau rejected
      */
     public String getStatus() {
         return status;
     }
 
     /**
-     * actualizează starea pentru această înregistrare
+     * actualizeaza statusul cererii de adoptie
+     *
+     * @param status statusul cererii, de exemplu pending, approved sau rejected
      */
     public void setStatus(String status) {
         this.status = status;
     }
 
     /**
-     * oferă acces la mesajul din această înregistrare
+     * ofera acces la mesajul trimis de solicitant
+     *
+     * @return mesajul cererii de adoptie
      */
     public String getMessage() {
         return message;
     }
 
     /**
-     * actualizează mesajul pentru această înregistrare
+     * actualizeaza mesajul trimis de solicitant
+     *
+     * @param message mesajul cererii de adoptie
      */
     public void setMessage(String message) {
         this.message = message;
     }
 
     /**
-     * oferă acces la mesajul de răspuns din această înregistrare
+     * ofera acces la mesajul de raspuns al administratorului
+     *
+     * @return mesajul de raspuns pentru solicitant
      */
     public String getResponseMessage() {
         return responseMessage;
     }
 
     /**
-     * actualizează mesajul de răspuns pentru această înregistrare
+     * actualizeaza mesajul de raspuns al administratorului
+     *
+     * @param responseMessage mesajul de raspuns pentru solicitant
      */
     public void setResponseMessage(String responseMessage) {
         this.responseMessage = responseMessage;
     }
 
     /**
-     * oferă acces la data solicitării din această înregistrare
+     * ofera acces la data trimiterii cererii
+     *
+     * @return data la care a fost trimisa cererea
      */
     public LocalDateTime getRequestDate() {
         return requestDate;
     }
 
     /**
-     * actualizează data solicitării pentru această înregistrare
+     * actualizeaza data trimiterii cererii
+     *
+     * @param requestDate data la care a fost trimisa cererea
      */
     public void setRequestDate(LocalDateTime requestDate) {
         this.requestDate = requestDate;
     }
 
     /**
-     * oferă acces la data răspunsului din această înregistrare
+     * ofera acces la data raspunsului oferit cererii
+     *
+     * @return data la care administratorul a raspuns cererii
      */
     public LocalDateTime getResponseDate() {
         return responseDate;
     }
 
     /**
-     * actualizează data răspunsului pentru această înregistrare
+     * actualizeaza data raspunsului oferit cererii
+     *
+     * @param responseDate data la care administratorul a raspuns cererii
      */
     public void setResponseDate(LocalDateTime responseDate) {
         this.responseDate = responseDate;

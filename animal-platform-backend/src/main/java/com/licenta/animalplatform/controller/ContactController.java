@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 /**
- * preia mesajele trimise din formularul de contact și le transmite serviciului de e-mail
+ * preia mesajele trimise din formularul de contact si le transmite serviciului de e-mail
  */
 @RestController
 @RequestMapping("/api/contact")
@@ -20,14 +20,19 @@ public class ContactController {
     private final ContactService contactService;
 
     /**
-     * construiește o instanță de ContactController și inițializează datele de care aceasta are nevoie
+     * construieste controllerul de contact si primeste serviciul care trimite mesajele pe e-mail
+     *
+     * @param contactService serviciul care se ocupa de expedierea mesajelor de contact
      */
     public ContactController(ContactService contactService) {
         this.contactService = contactService;
     }
 
     /**
-     * validează și expediază mesajul completat în pagina de contact
+     * valideaza si expediaza mesajul completat in pagina de contact
+     *
+     * @param request datele completate in formularul de contact
+     * @return mesaj de confirmare daca e-mailul a fost trimis, sau mesaj de eroare daca expedierea nu reuseste
      */
     @PostMapping
     public ResponseEntity<Map<String, String>> sendContactMessage(@Valid @RequestBody ContactRequest request) {

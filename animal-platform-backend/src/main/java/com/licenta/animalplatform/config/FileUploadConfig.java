@@ -6,7 +6,7 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * expune fișierele încărcate de utilizatori ca resurse accesibile prin endpoint-ul dedicat
+ * expune fisierele incarcate de utilizatori ca resurse accesibile prin endpoint-ul dedicat
  */
 @Configuration
 public class FileUploadConfig implements WebMvcConfigurer {
@@ -15,7 +15,9 @@ public class FileUploadConfig implements WebMvcConfigurer {
     private String uploadDir;
 
     /**
-     * leagă adresele publice pentru încărcări de directorul în care sunt păstrate fișierele
+     * leaga adresele publice pentru incarcari de directorul in care sunt pastrate fisierele
+     *
+     * @param registry obiectul Spring MVC in care se inregistreaza ruta publica pentru fisierele incarcate
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {

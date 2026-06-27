@@ -1,4 +1,4 @@
-/** verifică inițializarea paginii principale împreună cu dependențele sale Angular */
+/** verifica initializarea paginii principale impreuna cu dependentele sale Angular */
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';

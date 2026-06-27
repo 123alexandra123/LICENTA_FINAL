@@ -1,4 +1,4 @@
-"""verifică endpoint-urile, validarea datelor și structura predicțiilor oferite de API-ul ML"""
+"""verifica endpoint-urile, validarea datelor si structura predictiilor oferite de API-ul ML"""
 
 import pytest
 import json
@@ -29,7 +29,11 @@ VALID_SEVERITY_LEVELS = {
 
 @pytest.fixture
 def client():
-    """pregătește un client Flask izolat pentru fiecare test care îl solicită"""
+    """
+    pregateste un client Flask izolat pentru fiecare test care il solicita
+
+    @return clientul de test Flask folosit pentru cereri locale catre API-ul ML
+    """
     import sys
     import os
     repo_dir = os.path.join(os.path.dirname(__file__), '..', '..')
@@ -41,38 +45,58 @@ def client():
 
 
 class TestHealthEndpoint:
-    """grupează verificările endpoint-ului care raportează starea API-ului ML"""
+    """grupeaza verificarile endpoint-ului care raporteaza starea API-ului ML"""
 
     def test_health_returns_200(self, client):
-        """verifică faptul că endpoint-ul de stare răspunde cu succes"""
+        """
+        verifica faptul ca endpoint-ul de stare raspunde cu succes
+
+        @param client clientul Flask folosit pentru apelarea endpoint-ului testat
+        """
         response = client.get('/api/health')
         assert response.status_code == 200
 
     def test_health_returns_json(self, client):
-        """verifică faptul că endpoint-ul de stare întoarce conținut JSON"""
+        """
+        verifica faptul ca endpoint-ul de stare intoarce continut JSON
+
+        @param client clientul Flask folosit pentru apelarea endpoint-ului testat
+        """
         response = client.get('/api/health')
         data = json.loads(response.data)
         assert isinstance(data, dict)
 
     def test_health_contains_status(self, client):
-        """confirmă că răspunsul de stare conține câmpul obligatoriu `status`"""
+        """
+        confirma ca raspunsul de stare contine campul obligatoriu `status`
+
+        @param client clientul Flask folosit pentru apelarea endpoint-ului testat
+        """
         response = client.get('/api/health')
         data = json.loads(response.data)
         assert 'status' in data
 
 
 class TestPredictEndpoint:
-    """acoperă cererile valide și invalide trimise endpoint-ului de predicție"""
+    """acopera cererile valide si invalide trimise endpoint-ului de predictie"""
 
     def test_predict_missing_body_returns_400(self, client):
-        """confirmă că o cerere fără date clinice este respinsă cu codul 400"""
+        """
+        confirma ca o cerere fara date clinice este respinsa cu codul 400
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         response = client.post('/api/predict',
                                content_type='application/json',
                                data='{}')
         assert response.status_code == 400
 
     def test_predict_valid_request_returns_200(self, client):
-        """confirmă că o cerere validă de predicție este procesată cu succes"""
+        """
+        confirma ca o cerere valida de predictie este procesata cu succes
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {
             'species': 'dog',
             'symptoms': ['vomiting', 'lethargy', 'loss of appetite']
@@ -83,7 +107,11 @@ class TestPredictEndpoint:
         assert response.status_code == 200
 
     def test_predict_response_has_required_fields(self, client):
-        """confirmă că predicția conține toate câmpurile cerute de backend"""
+        """
+        confirma ca predictia contine toate campurile cerute de backend
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {
             'species': 'cat',
             'symptoms': ['sneezing', 'runny nose']
@@ -96,7 +124,11 @@ class TestPredictEndpoint:
         assert REQUIRED_PREDICTION_FIELDS.issubset(data.keys())
 
     def test_predict_invalid_species_returns_error(self, client):
-        """confirmă că o specie neacceptată produce un răspuns de eroare clar"""
+        """
+        confirma ca o specie neacceptata produce un raspuns de eroare clar
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {
             'species': 'dragon',
             'symptoms': ['flying', 'breathing fire']
@@ -107,7 +139,11 @@ class TestPredictEndpoint:
         assert response.status_code in [200, 400, 422, 500]
 
     def test_predict_empty_symptoms_returns_error(self, client):
-        """confirmă că predicția nu pornește atunci când lista simptomelor este goală"""
+        """
+        confirma ca predictia nu porneste atunci cand lista simptomelor este goala
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {
             'species': 'dog',
             'symptoms': []
@@ -118,17 +154,25 @@ class TestPredictEndpoint:
         assert response.status_code in [400, 422]
 
     def test_predict_content_type_required(self, client):
-        """confirmă că endpoint-ul solicită tipul de conținut JSON"""
+        """
+        confirma ca endpoint-ul solicita tipul de continut JSON
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         response = client.post('/api/predict',
                                data='species=dog&symptoms=vomiting')
         assert response.status_code in [400, 415, 500]
 
 
 class TestAPIStructure:
-    """verifică regulile HTTP și tipurile de conținut oferite de API"""
+    """verifica regulile HTTP si tipurile de continut oferite de API"""
 
     def test_predict_returns_json_content_type(self, client):
-        """confirmă că răspunsul predicției are tipul de conținut JSON"""
+        """
+        confirma ca raspunsul predictiei are tipul de continut JSON
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {'species': 'dog', 'symptoms': ['vomiting']}
         response = client.post('/api/predict',
                                content_type='application/json',
@@ -137,21 +181,33 @@ class TestAPIStructure:
         assert 'application/json' in response.content_type
 
     def test_unknown_endpoint_returns_404(self, client):
-        """confirmă că o adresă necunoscută întoarce codul 404"""
+        """
+        confirma ca o adresa necunoscuta intoarce codul 404
+
+        @param client clientul Flask folosit pentru apelarea unei rute inexistente
+        """
         response = client.get('/api/unknown_endpoint_xyz')
         assert response.status_code == 404
 
     def test_get_on_predict_not_allowed(self, client):
-        """confirmă că endpoint-ul de predicție nu acceptă cereri GET"""
+        """
+        confirma ca endpoint-ul de predictie nu accepta cereri GET
+
+        @param client clientul Flask folosit pentru apelarea endpoint-ului de predictie
+        """
         response = client.get('/api/predict')
         assert response.status_code == 405
 
 
 class TestModelPredictions:
-    """verifică forma și valorile de bază ale predicțiilor pentru mai multe specii"""
+    """verifica forma si valorile de baza ale predictiilor pentru mai multe specii"""
 
     def test_prediction_category_is_string(self, client):
-        """confirmă că denumirea diagnosticului este întoarsă ca text"""
+        """
+        confirma ca denumirea diagnosticului este intoarsa ca text
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {'species': 'dog', 'symptoms': ['fever', 'coughing']}
         response = client.post('/api/predict',
                                content_type='application/json',
@@ -162,7 +218,11 @@ class TestModelPredictions:
         assert data['primaryDiagnosis'].strip()
 
     def test_prediction_severity_is_valid(self, client):
-        """confirmă că severitatea se află în lista valorilor acceptate"""
+        """
+        confirma ca severitatea se afla in lista valorilor acceptate
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {'species': 'cat', 'symptoms': ['vomiting', 'diarrhea']}
         response = client.post('/api/predict',
                                content_type='application/json',
@@ -173,7 +233,11 @@ class TestModelPredictions:
         assert data['urgencyLevel'] in VALID_URGENCY_LEVELS
 
     def test_dog_prediction_works(self, client):
-        """verifică o predicție completă pentru simptomele unui câine"""
+        """
+        verifica o predictie completa pentru simptomele unui caine
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {
             'species': 'dog',
             'symptoms': ['lethargy', 'loss of appetite', 'vomiting']
@@ -190,7 +254,11 @@ class TestModelPredictions:
         assert isinstance(data['recommendedTreatments'], list)
 
     def test_cat_prediction_works(self, client):
-        """verifică o predicție completă pentru simptomele unei pisici"""
+        """
+        verifica o predictie completa pentru simptomele unei pisici
+
+        @param client clientul Flask folosit pentru trimiterea cererii de predictie
+        """
         payload = {
             'species': 'cat',
             'symptoms': ['sneezing', 'watery eyes', 'nasal discharge']

@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 /**
- * reprezintă un animal publicat în platformă, împreună cu datele sale descriptive și starea adopției
+ * reprezinta un animal publicat in platforma, impreuna cu datele sale descriptive si starea adoptiei
  */
 @Entity
 @Table(name = "animals")
@@ -55,7 +55,7 @@ public class Animal {
     private Boolean neutered;
 
     /**
-     * construiește o instanță de Animal și inițializează datele de care aceasta are nevoie
+     * construieste un animal nou cu data sosirii de astazi si statusul initial disponibil
      */
     public Animal() {
         this.dateArrived = LocalDate.now();
@@ -63,7 +63,13 @@ public class Animal {
     }
 
     /**
-     * construiește o instanță de Animal și inițializează datele de care aceasta are nevoie
+     * construieste un animal nou cu datele principale completate
+     *
+     * @param name numele animalului
+     * @param species specia animalului
+     * @param breed rasa animalului
+     * @param age varsta animalului exprimata in luni
+     * @param gender sexul animalului
      */
     public Animal(String name, String species, String breed, Integer age, String gender) {
         this();
@@ -75,70 +81,90 @@ public class Animal {
     }
 
     /**
-     * oferă acces la identificatorul din această înregistrare
+     * ofera acces la identificatorul animalului
+     *
+     * @return identificatorul animalului
      */
     public Long getId() {
         return id;
     }
 
     /**
-     * actualizează identificatorul pentru această înregistrare
+     * actualizeaza identificatorul animalului
+     *
+     * @param id identificatorul animalului
      */
     public void setId(Long id) {
         this.id = id;
     }
 
     /**
-     * oferă acces la numele din această înregistrare
+     * ofera acces la numele animalului
+     *
+     * @return numele animalului
      */
     public String getName() {
         return name;
     }
 
     /**
-     * actualizează numele pentru această înregistrare
+     * actualizeaza numele animalului
+     *
+     * @param name numele animalului
      */
     public void setName(String name) {
         this.name = name;
     }
 
     /**
-     * oferă acces la specia din această înregistrare
+     * ofera acces la specia animalului
+     *
+     * @return specia animalului
      */
     public String getSpecies() {
         return species;
     }
 
     /**
-     * actualizează specia pentru această înregistrare
+     * actualizeaza specia animalului
+     *
+     * @param species specia animalului
      */
     public void setSpecies(String species) {
         this.species = species;
     }
 
     /**
-     * oferă acces la rasa din această înregistrare
+     * ofera acces la rasa animalului
+     *
+     * @return rasa animalului
      */
     public String getBreed() {
         return breed;
     }
 
     /**
-     * actualizează rasa pentru această înregistrare
+     * actualizeaza rasa animalului
+     *
+     * @param breed rasa animalului
      */
     public void setBreed(String breed) {
         this.breed = breed;
     }
 
     /**
-     * oferă acces la vârsta din această înregistrare
+     * calculeaza si intoarce varsta animalului pe baza datei de nastere salvate
+     *
+     * @return varsta animalului exprimata in luni, sau null daca data nasterii nu este completa
      */
     public Integer getAge() {
         return calculateAgeFromBirthDate();
     }
 
     /**
-     * actualizează vârsta pentru această înregistrare
+     * actualizeaza varsta animalului si o transforma in componente de data de nastere
+     *
+     * @param age varsta animalului exprimata in luni
      */
     public void setAge(Integer age) {
         if (age == null) {
@@ -156,49 +182,63 @@ public class Animal {
     }
 
     /**
-     * oferă acces la anul nașterii din această înregistrare
+     * ofera acces la anul nasterii animalului
+     *
+     * @return anul nasterii animalului
      */
     public Integer getBirthYear() {
         return birthYear;
     }
 
     /**
-     * actualizează anul nașterii pentru această înregistrare
+     * actualizeaza anul nasterii animalului
+     *
+     * @param birthYear anul nasterii animalului
      */
     public void setBirthYear(Integer birthYear) {
         this.birthYear = birthYear;
     }
 
     /**
-     * oferă acces la luna nașterii din această înregistrare
+     * ofera acces la luna nasterii animalului
+     *
+     * @return luna nasterii animalului
      */
     public Integer getBirthMonth() {
         return birthMonth;
     }
 
     /**
-     * actualizează luna nașterii pentru această înregistrare
+     * actualizeaza luna nasterii animalului
+     *
+     * @param birthMonth luna nasterii animalului
      */
     public void setBirthMonth(Integer birthMonth) {
         this.birthMonth = birthMonth;
     }
 
     /**
-     * oferă acces la ziua nașterii din această înregistrare
+     * ofera acces la ziua nasterii animalului
+     *
+     * @return ziua nasterii animalului
      */
     public Integer getBirthDay() {
         return birthDay;
     }
 
     /**
-     * actualizează ziua nașterii pentru această înregistrare
+     * actualizeaza ziua nasterii animalului
+     *
+     * @param birthDay ziua nasterii animalului
      */
     public void setBirthDay(Integer birthDay) {
         this.birthDay = birthDay;
     }
 
     /**
-     * calculează vârsta animalului folosind componentele disponibile ale datei de naștere
+     * calculeaza varsta animalului folosind componentele disponibile ale datei de nastere
+     *
+     * @return varsta animalului exprimata in luni, sau null daca data nu poate fi calculata
      */
     private Integer calculateAgeFromBirthDate() {
         if (birthYear == null || birthMonth == null || birthDay == null) {
@@ -226,126 +266,162 @@ public class Animal {
     }
 
     /**
-     * oferă acces la sexul din această înregistrare
+     * ofera acces la sexul animalului
+     *
+     * @return sexul animalului
      */
     public String getGender() {
         return gender;
     }
 
     /**
-     * actualizează sexul pentru această înregistrare
+     * actualizeaza sexul animalului
+     *
+     * @param gender sexul animalului
      */
     public void setGender(String gender) {
         this.gender = gender;
     }
 
     /**
-     * oferă acces la descrierea din această înregistrare
+     * ofera acces la descrierea animalului
+     *
+     * @return descrierea animalului
      */
     public String getDescription() {
         return description;
     }
 
     /**
-     * actualizează descrierea pentru această înregistrare
+     * actualizeaza descrierea animalului
+     *
+     * @param description descrierea animalului
      */
     public void setDescription(String description) {
         this.description = description;
     }
 
     /**
-     * oferă acces la adresa imaginii din această înregistrare
+     * ofera acces la adresa imaginii animalului
+     *
+     * @return adresa imaginii animalului
      */
     public String getImageUrl() {
         return imageUrl;
     }
 
     /**
-     * actualizează adresa imaginii pentru această înregistrare
+     * actualizeaza adresa imaginii animalului
+     *
+     * @param imageUrl adresa imaginii animalului
      */
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
     }
 
     /**
-     * oferă acces la starea din această înregistrare
+     * ofera acces la statusul animalului
+     *
+     * @return statusul animalului in fluxul de adoptie
      */
     public String getStatus() {
         return status;
     }
 
     /**
-     * actualizează starea pentru această înregistrare
+     * actualizeaza statusul animalului
+     *
+     * @param status statusul animalului in fluxul de adoptie
      */
     public void setStatus(String status) {
         this.status = status;
     }
 
     /**
-     * oferă acces la data sosirii din această înregistrare
+     * ofera acces la data sosirii animalului in platforma
+     *
+     * @return data la care animalul a fost adaugat in platforma
      */
     public LocalDate getDateArrived() {
         return dateArrived;
     }
 
     /**
-     * actualizează data sosirii pentru această înregistrare
+     * actualizeaza data sosirii animalului in platforma
+     *
+     * @param dateArrived data la care animalul a fost adaugat in platforma
      */
     public void setDateArrived(LocalDate dateArrived) {
         this.dateArrived = dateArrived;
     }
 
     /**
-     * oferă acces la greutatea din această înregistrare
+     * ofera acces la greutatea animalului
+     *
+     * @return greutatea animalului
      */
     public Double getWeight() {
         return weight;
     }
 
     /**
-     * actualizează greutatea pentru această înregistrare
+     * actualizeaza greutatea animalului
+     *
+     * @param weight greutatea animalului
      */
     public void setWeight(Double weight) {
         this.weight = weight;
     }
 
     /**
-     * oferă acces la culoarea din această înregistrare
+     * ofera acces la culoarea animalului
+     *
+     * @return culoarea animalului
      */
     public String getColor() {
         return color;
     }
 
     /**
-     * actualizează culoarea pentru această înregistrare
+     * actualizeaza culoarea animalului
+     *
+     * @param color culoarea animalului
      */
     public void setColor(String color) {
         this.color = color;
     }
 
     /**
-     * oferă acces la starea vaccinării din această înregistrare
+     * ofera acces la starea vaccinarii animalului
+     *
+     * @return true daca animalul este vaccinat, false daca nu este, sau null daca informatia lipseste
      */
     public Boolean getVaccinated() {
         return vaccinated;
     }
 
     /**
-     * actualizează starea vaccinării pentru această înregistrare
+     * actualizeaza starea vaccinarii animalului
+     *
+     * @param vaccinated starea vaccinarii animalului
      */
     public void setVaccinated(Boolean vaccinated) {
         this.vaccinated = vaccinated;
     }
 
     /**
-     * oferă acces la starea sterilizării din această înregistrare
+     * ofera acces la starea sterilizarii animalului
+     *
+     * @return true daca animalul este sterilizat, false daca nu este, sau null daca informatia lipseste
      */
     public Boolean getNeutered() {
         return neutered;
     }
 
     /**
-     * actualizează starea sterilizării pentru această înregistrare
+     * actualizeaza starea sterilizarii animalului
+     *
+     * @param neutered starea sterilizarii animalului
      */
     public void setNeutered(Boolean neutered) {
         this.neutered = neutered;

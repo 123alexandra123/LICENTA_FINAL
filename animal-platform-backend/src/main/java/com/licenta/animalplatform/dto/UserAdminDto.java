@@ -4,7 +4,7 @@ import com.licenta.animalplatform.model.User;
 import java.time.LocalDateTime;
 
 /**
- * oferă administratorului datele de profil necesare pentru gestionarea unui utilizator, fără a expune parola
+ * ofera administratorului datele de profil necesare pentru gestionarea unui utilizator, fara a expune parola
  */
 public class UserAdminDto extends UserPublicDto {
     private String email;
@@ -15,13 +15,15 @@ public class UserAdminDto extends UserPublicDto {
     private LocalDateTime createdAt;
 
     /**
-     * construiește o instanță de UserAdminDto și inițializează datele de care aceasta are nevoie
+     * construieste un obiect gol folosit de framework la serializare si deserializare
      */
     public UserAdminDto() {
     }
 
     /**
-     * construiește o instanță de UserAdminDto și inițializează datele de care aceasta are nevoie
+     * construieste profilul administrativ pornind de la entitatea utilizatorului
+     *
+     * @param user utilizatorul din care se preiau datele vizibile pentru administrator
      */
     public UserAdminDto(User user) {
         super(user);
@@ -34,84 +36,108 @@ public class UserAdminDto extends UserPublicDto {
     }
 
     /**
-     * oferă acces la adresa de e-mail din această înregistrare
+     * ofera acces la adresa de e-mail a utilizatorului
+     *
+     * @return adresa de e-mail a utilizatorului
      */
     public String getEmail() {
         return email;
     }
 
     /**
-     * actualizează adresa de e-mail pentru această înregistrare
+     * actualizeaza adresa de e-mail a utilizatorului
+     *
+     * @param email adresa de e-mail a utilizatorului
      */
     public void setEmail(String email) {
         this.email = email;
     }
 
     /**
-     * oferă acces la numărul de telefon din această înregistrare
+     * ofera acces la numarul de telefon al utilizatorului
+     *
+     * @return numarul de telefon al utilizatorului
      */
     public String getPhone() {
         return phone;
     }
 
     /**
-     * actualizează numărul de telefon pentru această înregistrare
+     * actualizeaza numarul de telefon al utilizatorului
+     *
+     * @param phone numarul de telefon al utilizatorului
      */
     public void setPhone(String phone) {
         this.phone = phone;
     }
 
     /**
-     * oferă acces la adresa din această înregistrare
+     * ofera acces la adresa utilizatorului
+     *
+     * @return adresa utilizatorului
      */
     public String getAddress() {
         return address;
     }
 
     /**
-     * actualizează adresa pentru această înregistrare
+     * actualizeaza adresa utilizatorului
+     *
+     * @param address adresa utilizatorului
      */
     public void setAddress(String address) {
         this.address = address;
     }
 
     /**
-     * oferă acces la orașul din această înregistrare
+     * ofera acces la orasul utilizatorului
+     *
+     * @return orasul utilizatorului
      */
     public String getCity() {
         return city;
     }
 
     /**
-     * actualizează orașul pentru această înregistrare
+     * actualizeaza orasul utilizatorului
+     *
+     * @param city orasul utilizatorului
      */
     public void setCity(String city) {
         this.city = city;
     }
 
     /**
-     * oferă acces la țara din această înregistrare
+     * ofera acces la tara utilizatorului
+     *
+     * @return tara utilizatorului
      */
     public String getCountry() {
         return country;
     }
 
     /**
-     * actualizează țara pentru această înregistrare
+     * actualizeaza tara utilizatorului
+     *
+     * @param country tara utilizatorului
      */
     public void setCountry(String country) {
         this.country = country;
     }
 
     /**
-     * oferă acces la data creării din această înregistrare
+     * ofera acces la data crearii contului
+     *
+     * @return data la care a fost creat contul
      */
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
     /**
-     * actualizează data creării pentru această înregistrare
+     * actualizeaza data crearii contului
+     *
+     * @param createdAt data la care a fost creat contul
      */
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;

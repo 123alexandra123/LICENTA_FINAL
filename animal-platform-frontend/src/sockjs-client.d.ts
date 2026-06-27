@@ -1,4 +1,4 @@
-/** declară modulul sockjs-client ca să poată fi importat în TypeScript */
+/** declara modulul sockjs-client ca sa poata fi importat in TypeScript */
 
 declare module 'sockjs-client' {
   export default class SockJS {

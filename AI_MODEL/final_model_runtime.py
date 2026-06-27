@@ -1,4 +1,4 @@
-"""conține regulile de normalizare, încărcare și predicție pentru modelul veterinar final"""
+"""contine regulile de normalizare, incarcare si predictie pentru modelul veterinar final"""
 
 import json
 import re
@@ -10,7 +10,11 @@ import pandas as pd
 
 
 def _patch_numpy_bitgenerator_pickle_compat() -> None:
-    """ajută joblib să încarce modelele salvate chiar dacă versiunea de NumPy diferă"""
+    """
+    ajuta joblib sa incarce modelele salvate chiar daca versiunea de NumPy difera
+
+    @return nu intoarce o valoare utila, doar aplica ajustarea daca este nevoie
+    """
     try:
         import numpy.random._pickle as numpy_random_pickle
     except Exception:
@@ -23,7 +27,12 @@ def _patch_numpy_bitgenerator_pickle_compat() -> None:
         return
 
     def _compat_bit_generator_ctor(bit_generator_name="MT19937"):
-        """adaptează numele generatorului aleator la forma acceptată de versiunea NumPy instalată"""
+        """
+        adapteaza numele generatorului aleator la forma acceptata de versiunea NumPy instalata
+
+        @param bit_generator_name numele sau clasa generatorului aleator salvat in model
+        @return generatorul creat prin constructorul original din NumPy
+        """
         if isinstance(bit_generator_name, type):
             bit_generator_name = bit_generator_name.__name__
         return original_ctor(bit_generator_name)
@@ -73,7 +82,12 @@ FINAL_MODEL_DIAGNOSIS_PREFIXES = [
 
 
 def normalize_species(species: str | None) -> str:
-    """aduce denumirea speciei la valoarea canonică folosită de model"""
+    """
+    aduce denumirea speciei la valoarea canonica folosita de model
+
+    @param species denumirea speciei primita din aplicatie sau din conversatie
+    @return specia in forma folosita la antrenarea modelului
+    """
     species_lower = str(species or "").strip().lower()
     mapping = {
         "dog": "dogs",
@@ -123,7 +137,12 @@ def normalize_species(species: str | None) -> str:
 
 
 def diagnosis_prefix(label: str) -> str:
-    """extrage categoria de specie aflată la începutul etichetei de diagnostic"""
+    """
+    extrage categoria de specie aflata la inceputul etichetei de diagnostic
+
+    @param label eticheta diagnosticului intors de model
+    @return prefixul de specie sau multi-species daca nu se gaseste unul clar
+    """
     label_lower = str(label).strip().lower()
     for prefix in FINAL_MODEL_DIAGNOSIS_PREFIXES:
         if label_lower == prefix or label_lower.startswith(prefix + " "):
@@ -132,7 +151,12 @@ def diagnosis_prefix(label: str) -> str:
 
 
 def probability_level_from_confidence(confidence: float) -> str:
-    """transformă scorul numeric de încredere într-un nivel ușor de afișat"""
+    """
+    transforma scorul numeric de incredere intr-un nivel usor de afisat
+
+    @param confidence procentul de incredere calculat pentru predictie
+    @return nivelul textual al probabilitatii, precum high, medium sau low
+    """
     if confidence >= 85.0:
         return "HIGH"
     if confidence >= 60.0:
@@ -143,7 +167,12 @@ def probability_level_from_confidence(confidence: float) -> str:
 
 
 def parse_duration_to_days(duration) -> float:
-    """transformă durata descrisă în date într-un număr comparabil de zile"""
+    """
+    transforma durata descrisa in date intr-un numar comparabil de zile
+
+    @param duration durata simptomelor, primita ca text sau numar
+    @return durata exprimata in zile
+    """
     if duration is None:
         return 0.0
     if isinstance(duration, (int, float)) and not pd.isna(duration):
@@ -179,7 +208,12 @@ def parse_duration_to_days(duration) -> float:
 
 
 def urgency_from_severity(severity: str) -> str:
-    """stabilește nivelul de urgență pornind de la severitatea estimată"""
+    """
+    stabileste nivelul de urgenta pornind de la severitatea estimata
+
+    @param severity severitatea estimata pentru caz
+    @return nivelul de urgenta folosit in raspunsul aplicatiei
+    """
     severity_key = str(severity or "").strip().lower()
     mapping = {
         "mild": "Low",
@@ -199,7 +233,13 @@ SEVERITY_RANK = {
 
 
 def max_severity(current: str, candidate: str) -> str:
-    """compară severitatea dată de model cu severitatea propusă de regulile de urgență și o păstrează pe cea mai gravă"""
+    """
+    compara severitatea data de model cu severitatea propusa de regulile de urgenta si o pastreaza pe cea mai grava
+
+    @param current severitatea estimata initial
+    @param candidate severitatea propusa de o regula clinica suplimentara
+    @return severitatea mai grava dintre cele doua valori
+    """
     current_key = str(current or "").strip().lower()
     candidate_key = str(candidate or "").strip().lower()
     if SEVERITY_RANK.get(candidate_key, 0) > SEVERITY_RANK.get(current_key, 0):
@@ -208,7 +248,13 @@ def max_severity(current: str, candidate: str) -> str:
 
 
 def conservative_severity_guard(model_severity: str, symptoms: list[str]) -> str:
-    """ridică prudent severitatea atunci când simptomele indică un risc mai mare decât modelul"""
+    """
+    ridica prudent severitatea atunci cand simptomele indica un risc mai mare decat modelul
+
+    @param model_severity severitatea estimata initial de model
+    @param symptoms simptomele recunoscute pentru animal
+    @return severitatea ajustata dupa regulile de siguranta clinica
+    """
     symptom_set = {str(item).strip().lower() for item in symptoms if str(item).strip()}
     severity = str(model_severity or "Moderate").title()
 
@@ -244,7 +290,12 @@ def conservative_severity_guard(model_severity: str, symptoms: list[str]) -> str
 
 
 def load_models(model_dir: str | Path):
-    """încarcă modelele și metadatele necesare predicțiilor din directorul indicat"""
+    """
+    incarca modelele si metadatele necesare predictiilor din directorul indicat
+
+    @param model_dir directorul in care se afla fisierele modelului si metadatele
+    @return modelul de diagnostic, modelul de severitate si metadatele asociate
+    """
     model_dir = Path(model_dir)
     _patch_numpy_bitgenerator_pickle_compat()
     diagnosis_model = joblib.load(model_dir / "diagnosis_model.pkl")
@@ -259,7 +310,15 @@ def build_input_frame(
     symptoms: list[str],
     duration_days: float | int | str | None = None,
 ) -> pd.DataFrame:
-    """construiește rândul de date în forma așteptată de pipeline-ul de predicție"""
+    """
+    construieste randul de date in forma asteptata de pipeline-ul de predictie
+
+    @param species specia animalului analizat
+    @param age varsta animalului
+    @param symptoms lista simptomelor folosite pentru predictie
+    @param duration_days durata simptomelor, daca este cunoscuta
+    @return tabelul cu un singur rand, pregatit pentru pipeline-ul modelului
+    """
     row = {
         "animal_species": normalize_species(species),
         "animal_breed": "mixed breed",
@@ -272,7 +331,14 @@ def build_input_frame(
 
 
 def apply_species_constraints(species: str, classes, probabilities: np.ndarray) -> np.ndarray:
-    """elimină diagnosticele incompatibile cu specia animalului"""
+    """
+    elimina diagnosticele incompatibile cu specia animalului
+
+    @param species specia animalului analizat
+    @param classes clasele de diagnostic cunoscute de model
+    @param probabilities probabilitatile calculate pentru fiecare clasa
+    @return probabilitatile ajustate dupa regulile de compatibilitate cu specia
+    """
     allowed = FINAL_MODEL_SPECIES_ALLOWED_PREFIXES.get(normalize_species(species))
     if not allowed:
         return probabilities
@@ -292,7 +358,15 @@ def apply_clinical_consistency_adjustments(
     symptoms: list[str],
     duration_days: float | int | str | None = None,
 ) -> np.ndarray:
-    """ajustează probabilitățile pentru a păstra coerența dintre simptome, specie și diagnostic"""
+    """
+    ajusteaza probabilitatile pentru a pastra coerenta dintre simptome, specie si diagnostic
+
+    @param classes clasele de diagnostic cunoscute de model
+    @param probabilities probabilitatile initiale calculate de model
+    @param symptoms simptomele recunoscute in cazul analizat
+    @param duration_days durata simptomelor, daca este disponibila
+    @return probabilitatile ajustate dupa regulile clinice suplimentare
+    """
     adjusted = np.array(probabilities, copy=True)
     symptom_set = {str(item).strip().lower() for item in symptoms if str(item).strip()}
     duration_value = parse_duration_to_days(duration_days)
@@ -410,7 +484,12 @@ def apply_clinical_consistency_adjustments(
 
 
 def infer_syndrome_from_label(label: str) -> str:
-    """identifică sindromul clinic sugerat de eticheta diagnosticului"""
+    """
+    identifica sindromul clinic sugerat de eticheta diagnosticului
+
+    @param label eticheta diagnosticului intors de model
+    @return sindromul clinic dominant sugerat de diagnostic
+    """
     value = str(label or "").strip().lower()
     if any(token in value for token in ["pneum", "respir", "cough", "nasal"]):
         return "respiratory"
@@ -428,7 +507,12 @@ def infer_syndrome_from_label(label: str) -> str:
 
 
 def infer_syndrome_from_symptoms(symptoms: list[str]) -> str:
-    """identifică sindromul dominant pe baza simptomelor recunoscute"""
+    """
+    identifica sindromul dominant pe baza simptomelor recunoscute
+
+    @param symptoms lista simptomelor folosite la predictie
+    @return sindromul clinic cu cele mai multe indicii in simptome
+    """
     symptom_set = {str(item).strip().lower() for item in symptoms if str(item).strip()}
     families = {
         "respiratory": {
@@ -465,7 +549,12 @@ def infer_syndrome_from_symptoms(symptoms: list[str]) -> str:
 
 
 def species_label_for_syndrome(species: str) -> str:
-    """alege eticheta de specie potrivită pentru prezentarea unui sindrom"""
+    """
+    alege eticheta de specie potrivita pentru prezentarea unui sindrom
+
+    @param species specia animalului in forma normalizata
+    @return eticheta de specie folosita in denumirea diagnosticului general
+    """
     mapping = {
         "dogs": "canine",
         "cats": "feline",
@@ -489,7 +578,14 @@ def species_label_for_syndrome(species: str) -> str:
 
 
 def low_confidence_presentation(species: str, symptoms: list[str], raw_label: str) -> str:
-    """construiește o formulare prudentă atunci când predicția nu are suficientă încredere"""
+    """
+    construieste o formulare prudenta atunci cand predictia nu are suficienta incredere
+
+    @param species specia animalului analizat
+    @param symptoms simptomele folosite pentru predictie
+    @param raw_label diagnosticul brut intors de model
+    @return o eticheta mai generala, potrivita pentru cazurile cu incredere redusa
+    """
     syndrome = infer_syndrome_from_symptoms(symptoms)
     if syndrome == "other":
         syndrome = infer_syndrome_from_label(raw_label)
@@ -516,7 +612,19 @@ def predict(
     duration_days: float | int | str | None = None,
     top_k: int = 7,
 ) -> dict:
-    """rulează predicția și întoarce rezultatul clinic într-o formă structurată"""
+    """
+    ruleaza predictia si intoarce rezultatul clinic intr-o forma structurata
+
+    @param diagnosis_model modelul antrenat pentru predictia diagnosticului
+    @param severity_model modelul antrenat pentru predictia severitatii
+    @param metadata metadatele modelului folosite in raspuns
+    @param species specia animalului analizat
+    @param age varsta animalului
+    @param symptoms simptomele recunoscute pentru cazul curent
+    @param duration_days durata simptomelor, daca este cunoscuta
+    @param top_k numarul de diagnostice alternative pastrate in rezultat
+    @return dictionarul cu diagnosticul principal, severitatea, urgenta si diagnosticele diferentiale
+    """
     duration_value = parse_duration_to_days(duration_days)
     frame = build_input_frame(species, age, symptoms, duration_days=duration_value)
 

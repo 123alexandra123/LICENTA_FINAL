@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * oferă acces REST la conversațiile dintre utilizatori și medicii veterinari
+ * ofera acces REST la conversatiile dintre utilizatori si medicii veterinari
  */
 @RestController
 @RequestMapping("/api/chat")
@@ -35,7 +35,10 @@ public class ChatMessageController {
     private UserRepository userRepository;
 
     /**
-     * validează și salvează mesajul, apoi îl transmite către destinatar
+     * valideaza expeditorul, salveaza mesajul si il transmite in timp real catre participantii conversatiei
+     *
+     * @param message mesajul trimis din frontend, cu destinatarul, tipul conversatiei si textul introdus
+     * @return mesajul salvat, completat cu datele reale ale expeditorului autentificat
      */
     @PostMapping("/send")
     public ResponseEntity<ChatMessage> sendMessage(@RequestBody ChatMessage message) {
@@ -50,7 +53,11 @@ public class ChatMessageController {
     }
 
     /**
-     * întoarce, în ordine cronologică, conversația dintre cei doi utilizatori
+     * intoarce, in ordine cronologica, conversatia dintre doi utilizatori
+     *
+     * @param user1 identificatorul primului utilizator din conversatie
+     * @param user2 identificatorul celui de-al doilea utilizator din conversatie
+     * @return lista mesajelor schimbate intre cei doi utilizatori
      */
     @GetMapping("/conversation")
     public ResponseEntity<List<ChatMessage>> getConversation(
@@ -67,7 +74,10 @@ public class ChatMessageController {
     }
 
     /**
-     * întoarce toate mesajele în care este implicat utilizatorul indicat
+     * intoarce toate mesajele in care este implicat utilizatorul indicat
+     *
+     * @param userId identificatorul utilizatorului pentru care se cauta mesajele
+     * @return lista mesajelor trimise sau primite de utilizator
      */
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<ChatMessage>> getAllMessagesForUser(@PathVariable Integer userId) {
@@ -77,7 +87,10 @@ public class ChatMessageController {
     }
 
     /**
-     * întoarce mesajele care nu au fost încă citite de utilizator
+     * intoarce mesajele care nu au fost inca citite de utilizator
+     *
+     * @param userId identificatorul utilizatorului pentru care se cauta mesajele necitite
+     * @return lista mesajelor necitite ale utilizatorului
      */
     @GetMapping("/unread/{userId}")
     public ResponseEntity<List<ChatMessage>> getUnreadMessages(@PathVariable Integer userId) {
@@ -87,7 +100,11 @@ public class ChatMessageController {
     }
 
     /**
-     * întoarce mesajele utilizatorului care aparțin tipului de conversație cerut
+     * intoarce mesajele utilizatorului care apartin tipului de conversatie cerut
+     *
+     * @param userId identificatorul utilizatorului pentru care se filtreaza mesajele
+     * @param chatType tipul conversatiei, de exemplu mesaj general sau conversatie cu medic veterinar
+     * @return lista mesajelor care apartin tipului cerut
      */
     @GetMapping("/type")
     public ResponseEntity<List<ChatMessage>> getMessagesByType(
@@ -100,7 +117,10 @@ public class ChatMessageController {
     }
 
     /**
-     * marchează mesajul indicat ca fiind citit
+     * marcheaza mesajul indicat ca fiind citit pentru utilizatorul autentificat
+     *
+     * @param messageId identificatorul mesajului care trebuie marcat ca citit
+     * @return raspuns simplu de confirmare dupa actualizare
      */
     @PatchMapping("/{messageId}/read")
     public ResponseEntity<Void> markAsRead(@PathVariable Long messageId) {
@@ -110,7 +130,12 @@ public class ChatMessageController {
     }
 
     /**
-     * schimbă textul unui mesaj existent, dacă utilizatorul are dreptul să îl modifice
+     * schimba textul unui mesaj existent, daca utilizatorul autentificat are dreptul sa il modifice
+     *
+     * @param messageId identificatorul mesajului care trebuie modificat
+     * @param requesterId identificatorul trimis din frontend pentru compatibilitate cu cererea
+     * @param payload datele trimise pentru modificare, in special noul text al mesajului
+     * @return mesajul actualizat
      */
     @PatchMapping("/{messageId}")
     public ResponseEntity<ChatMessage> updateMessage(
@@ -123,7 +148,11 @@ public class ChatMessageController {
     }
 
     /**
-     * șterge mesajul și notifică participanții conversației în timp real
+     * sterge mesajul indicat daca utilizatorul autentificat are dreptul sa faca aceasta actiune
+     *
+     * @param messageId identificatorul mesajului care trebuie sters
+     * @param requesterId identificatorul trimis din frontend pentru compatibilitate cu cererea
+     * @return raspuns fara continut dupa stergerea mesajului
      */
     @DeleteMapping("/{messageId}")
     public ResponseEntity<Void> deleteMessage(
@@ -135,7 +164,11 @@ public class ChatMessageController {
     }
 
     /**
-     * marchează drept citite toate mesajele din conversația indicată
+     * marcheaza drept citite toate mesajele din conversatia indicata pentru destinatar
+     *
+     * @param senderId identificatorul utilizatorului care a trimis mesajele
+     * @param receiverId identificatorul utilizatorului care primeste mesajele si le marcheaza ca citite
+     * @return raspuns simplu de confirmare dupa actualizarea conversatiei
      */
     @PatchMapping("/read-all")
     public ResponseEntity<Void> markAllAsRead(
@@ -147,7 +180,10 @@ public class ChatMessageController {
     }
 
     /**
-     * construiește lista persoanelor cu care utilizatorul a purtat conversații
+     * construieste lista persoanelor cu care utilizatorul a purtat conversatii
+     *
+     * @param userId identificatorul utilizatorului pentru care se cauta partenerii de conversatie
+     * @return lista partenerilor de conversatie, impreuna cu informatii utile pentru afisare
      */
     @GetMapping("/partners/{userId}")
     public ResponseEntity<List<Map<String, Object>>> getConversationPartners(@PathVariable Integer userId) {
@@ -157,7 +193,9 @@ public class ChatMessageController {
     }
 
     /**
-     * publică mesajul pe canalele WebSocket ale expeditorului și destinatarului
+     * publica mesajul pe canalele WebSocket ale expeditorului si destinatarului
+     *
+     * @param message mesajul salvat care trebuie transmis in timp real catre participanti
      */
     private void broadcastMessage(ChatMessage message) {
         messagingTemplate.convertAndSend("/queue/messages/" + message.getReceiverId(), message);
@@ -165,7 +203,10 @@ public class ChatMessageController {
     }
 
     /**
-     * pune în mesaj datele utilizatorului autentificat, ca expeditorul să nu poată fi falsificat din frontend
+     * pune in mesaj datele utilizatorului autentificat, ca expeditorul sa nu poata fi falsificat din frontend
+     *
+     * @param message mesajul care urmeaza sa fie completat cu datele reale ale expeditorului
+     * @param currentUser utilizatorul autentificat care trimite mesajul
      */
     private void applySenderFromAuthenticatedUser(ChatMessage message, User currentUser) {
         message.setSenderId(currentUser.getId());
@@ -179,7 +220,10 @@ public class ChatMessageController {
     }
 
     /**
-     * alege numele afișat în conversație din datele disponibile în profil
+     * alege numele afisat in conversatie din datele disponibile in profil
+     *
+     * @param user utilizatorul pentru care se construieste numele afisat
+     * @return prenumele si numele daca exista, altfel username-ul contului
      */
     private String getDisplayName(User user) {
         String fullName = ((user.getFirstName() != null ? user.getFirstName() : "") + " "

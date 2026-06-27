@@ -1,10 +1,15 @@
-/** atașează tokenul de autentificare la cererile http */
+/** ataseaza tokenul de autentificare la cererile http */
 
 import { HttpInterceptorFn } from '@angular/common/http';
-/** expune configurația authInterceptor folosită de aplicație */
+/**
+ * expune configuratia authInterceptor folosita de aplicatie
+ *
+ * @param req cererea HTTP care trebuie verificata inainte de trimitere
+ * @param next functia care trimite cererea mai departe dupa interceptor
+ */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = sessionStorage.getItem('jwtToken');
-  /** gestionează pasul if din fluxul componentei */
+  /** gestioneaza pasul if din fluxul componentei */
   if (token) {
     const clonedRequest = req.clone({
       setHeaders: {

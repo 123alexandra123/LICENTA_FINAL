@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * primește datele medicale introduse de veterinar și întoarce evaluarea orientativă produsă de modelul AI
+ * primeste datele medicale introduse de veterinar si intoarce evaluarea orientativa produsa de modelul AI
  */
 @RestController
 @RequestMapping("/api/ai")
@@ -18,7 +18,10 @@ public class AiDiagnosisController {
     private AiDiagnosisService aiDiagnosisService;
 
     /**
-     * trimite simptomele către serviciul de analiză și întoarce rezultatul într-un format ușor de afișat
+     * trimite simptomele catre serviciul de analiza si intoarce rezultatul intr-un format usor de afisat
+     *
+     * @param request datele medicale introduse pentru animal, precum specie, varsta si simptome
+     * @return rezultatul analizei AI, cu diagnostic orientativ, severitate si recomandari
      */
     @PostMapping("/diagnose")
     public ResponseEntity<AiDiagnosisResponse> diagnose(@RequestBody AiDiagnosisRequest request) {

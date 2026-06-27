@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * reprezintă datele completate de utilizator în formularul de contact
+ * reprezinta datele completate de utilizator in formularul de contact
  */
 public class ContactRequest {
 
@@ -27,56 +27,72 @@ public class ContactRequest {
     private String message;
 
     /**
-     * oferă acces la numele din această înregistrare
+     * ofera acces la numele persoanei care trimite formularul
+     *
+     * @return numele completat in formularul de contact
      */
     public String getName() {
         return name;
     }
 
     /**
-     * actualizează numele pentru această înregistrare
+     * actualizeaza numele persoanei care trimite formularul
+     *
+     * @param name numele completat in formularul de contact
      */
     public void setName(String name) {
         this.name = name;
     }
 
     /**
-     * oferă acces la adresa de e-mail din această înregistrare
+     * ofera acces la adresa de e-mail a expeditorului
+     *
+     * @return adresa de e-mail completata in formular
      */
     public String getEmail() {
         return email;
     }
 
     /**
-     * actualizează adresa de e-mail pentru această înregistrare
+     * actualizeaza adresa de e-mail a expeditorului
+     *
+     * @param email adresa de e-mail completata in formular
      */
     public void setEmail(String email) {
         this.email = email;
     }
 
     /**
-     * oferă acces la subiectul din această înregistrare
+     * ofera acces la subiectul mesajului
+     *
+     * @return subiectul completat in formular
      */
     public String getSubject() {
         return subject;
     }
 
     /**
-     * actualizează subiectul pentru această înregistrare
+     * actualizeaza subiectul mesajului
+     *
+     * @param subject subiectul completat in formular
      */
     public void setSubject(String subject) {
         this.subject = subject;
     }
 
     /**
-     * oferă acces la mesajul din această înregistrare
+     * ofera acces la mesajul trimis prin formular
+     *
+     * @return continutul mesajului de contact
      */
     public String getMessage() {
         return message;
     }
 
     /**
-     * actualizează mesajul pentru această înregistrare
+     * actualizeaza mesajul trimis prin formular
+     *
+     * @param message continutul mesajului de contact
      */
     public void setMessage(String message) {
         this.message = message;

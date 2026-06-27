@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * oferă endpoint-urile pentru consultarea, adăugarea și administrarea animalelor din platformă
+ * ofera endpoint-urile pentru consultarea, adaugarea si administrarea animalelor din platforma
  */
 @RestController
 @RequestMapping("/api/animals")
@@ -33,7 +33,15 @@ public class AnimalController {
     private String uploadBaseDir;
 
     /**
-     * întoarce animalele din dashboard, aplicând filtrele primite atunci când acestea sunt prezente
+     * intoarce animalele afisate in dashboard si aplica filtrele primite din query atunci cand utilizatorul le completeaza
+     *
+     * @param species specia dupa care se filtreaza animalele, daca este aleasa in interfata
+     * @param status starea animalului dupa care se filtreaza lista, de exemplu disponibil sau adoptat
+     * @param ageMin varsta minima acceptata pentru rezultatele afisate
+     * @param ageMax varsta maxima acceptata pentru rezultatele afisate
+     * @param gender genul animalului folosit la filtrare, daca este selectat
+     * @param query textul introdus pentru cautarea dupa nume sau alte informatii relevante
+     * @return lista animalelor care respecta filtrele primite
      */
     @GetMapping
     public ResponseEntity<List<Animal>> getAllAnimals(
@@ -49,7 +57,10 @@ public class AnimalController {
     }
 
     /**
-     * caută animalul după identificator și întoarce datele sale complete
+     * cauta animalul dupa identificatorul primit in adresa
+     *
+     * @param id identificatorul animalului care trebuie gasit
+     * @return datele complete ale animalului, sau raspuns not found daca animalul nu exista
      */
     @GetMapping("/{id}")
     public ResponseEntity<Animal> getAnimalById(@PathVariable Long id) {
@@ -59,7 +70,9 @@ public class AnimalController {
     }
 
     /**
-     * întoarce animalele care sunt încă disponibile pentru adopție
+     * intoarce animalele care sunt inca disponibile pentru adoptie
+     *
+     * @return lista animalelor care pot fi adoptate in acel moment
      */
     @GetMapping("/available")
     public ResponseEntity<List<Animal>> getAvailableAnimals() {
@@ -68,7 +81,9 @@ public class AnimalController {
     }
 
     /**
-     * întoarce lista speciilor existente, fără valori duplicate
+     * intoarce lista speciilor existente in baza de date, fara valori duplicate
+     *
+     * @return lista speciilor folosite pentru filtrarea animalelor in frontend
      */
     @GetMapping("/species")
     public ResponseEntity<List<String>> getDistinctSpecies() {
@@ -76,7 +91,10 @@ public class AnimalController {
     }
 
     /**
-     * filtrează animalele după specia indicată
+     * filtreaza animalele dupa specia primita in adresa
+     *
+     * @param species specia pentru care se cauta animalele
+     * @return lista animalelor care apartin speciei indicate
      */
     @GetMapping("/species/{species}")
     public ResponseEntity<List<Animal>> getAnimalsBySpecies(@PathVariable String species) {
@@ -85,7 +103,10 @@ public class AnimalController {
     }
 
     /**
-     * filtrează animalele după starea curentă a adopției
+     * filtreaza animalele dupa starea curenta a adoptiei
+     *
+     * @param status starea dupa care se cauta animalele
+     * @return lista animalelor care au starea indicata
      */
     @GetMapping("/status/{status}")
     public ResponseEntity<List<Animal>> getAnimalsByStatus(@PathVariable String status) {
@@ -94,7 +115,10 @@ public class AnimalController {
     }
 
     /**
-     * validează și salvează un animal nou în catalog
+     * valideaza si salveaza in catalog datele unui animal nou
+     *
+     * @param animal datele animalului trimise din formular
+     * @return animalul salvat, impreuna cu identificatorul generat in baza de date
      */
     @PostMapping
     public ResponseEntity<Animal> createAnimal(@RequestBody Animal animal) {
@@ -103,7 +127,11 @@ public class AnimalController {
     }
 
     /**
-     * actualizează datele animalului identificat prin URL
+     * actualizeaza datele animalului identificat prin adresa cererii
+     *
+     * @param id identificatorul animalului care trebuie actualizat
+     * @param animal noile date trimise pentru animal
+     * @return animalul actualizat, sau raspuns not found daca identificatorul nu exista
      */
     @PutMapping("/{id}")
     public ResponseEntity<Animal> updateAnimal(@PathVariable Long id, @RequestBody Animal animal) {
@@ -116,7 +144,11 @@ public class AnimalController {
     }
 
     /**
-     * schimbă starea adopției pentru animalul indicat
+     * schimba starea adoptiei pentru animalul indicat si aplica restrictiile speciale pentru rolul de medic veterinar
+     *
+     * @param id identificatorul animalului pentru care se schimba statusul
+     * @param status noul status primit in corpul cererii
+     * @return animalul cu statusul actualizat, raspuns forbidden pentru tranzitii nepermise sau not found daca animalul nu exista
      */
     @PatchMapping("/{id}/status")
     public ResponseEntity<Animal> updateAnimalStatus(@PathVariable Long id, @RequestBody String status) {
@@ -137,7 +169,11 @@ public class AnimalController {
     }
 
     /**
-     * verifică dacă identitatea autentificată deține rolul cerut
+     * verifica daca utilizatorul autentificat are rolul cerut pentru operatia curenta
+     *
+     * @param authentication obiectul Spring Security care contine utilizatorul autentificat si rolurile lui
+     * @param role rolul care trebuie gasit in lista de autoritati
+     * @return true daca utilizatorul are rolul cerut, altfel false
      */
     private boolean hasRole(Authentication authentication, String role) {
         return authentication != null && authentication.getAuthorities().stream()
@@ -146,7 +182,11 @@ public class AnimalController {
     }
 
     /**
-     * verifică dacă medicul veterinar poate face tranziția de status solicitată
+     * verifica daca medicul veterinar poate face tranzitia de status ceruta pentru animal
+     *
+     * @param animalId identificatorul animalului pentru care se cere schimbarea statusului
+     * @param requestedStatus statusul nou solicitat de medicul veterinar
+     * @return true daca tranzitia este permisa pentru medicul veterinar, altfel false
      */
     private boolean isVetStatusChangeAllowed(Long animalId, String requestedStatus) {
         String normalizedRequestedStatus = requestedStatus == null ? "" : requestedStatus.trim();
@@ -164,7 +204,10 @@ public class AnimalController {
     }
 
     /**
-     * șterge animalul și curăță informațiile dependente care nu mai sunt necesare
+     * sterge animalul si curata informatiile dependente care nu mai sunt necesare
+     *
+     * @param id identificatorul animalului care trebuie sters
+     * @return raspuns fara continut daca stergerea reuseste, sau not found daca animalul nu exista
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAnimal(@PathVariable Long id) {
@@ -177,7 +220,10 @@ public class AnimalController {
     }
 
     /**
-     * salvează imaginea unui animal și întoarce adresa publică a fișierului
+     * salveaza imaginea incarcata pentru un animal si intoarce adresa publica a fisierului
+     *
+     * @param file fisierul imagine trimis din formularul de incarcare
+     * @return adresa imaginii salvate, sau un mesaj de eroare daca fisierul nu este valid
      */
     @PostMapping("/upload-image")
     public ResponseEntity<?> uploadAnimalImage(@RequestParam("file") MultipartFile file) {

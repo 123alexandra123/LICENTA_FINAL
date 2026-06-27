@@ -31,7 +31,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * testează prin MockMvc endpoint-urile pentru cererile de adopție și regulile lor de acces
+ * testeaza prin MockMvc endpoint-urile pentru cererile de adoptie si regulile lor de acces
  */
 @WebMvcTest(AdoptionController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
@@ -61,7 +61,7 @@ class AdoptionControllerTest {
     private User currentUser;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -94,7 +94,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: POST /api/adoptions - creează cerere adopție întoarce 201
+     * verifica scenariul HTTP: POST /api/adoptions - creeaza cerere adoptie intoarce 201
      */
     @Test
     @DisplayName("POST /api/adoptions - creeaza cerere adoptie returneaza 201")
@@ -112,7 +112,7 @@ class AdoptionControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/adoptions - utilizator neautentificat nu poate crea cerere
+     * verifica scenariul HTTP: POST /api/adoptions - utilizator neautentificat nu poate crea cerere
      */
     @Test
     @DisplayName("POST /api/adoptions - utilizator neautentificat nu poate crea cerere")
@@ -126,7 +126,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/adoptions - întoarce toate cererile
+     * verifica scenariul HTTP: GET /api/adoptions - intoarce toate cererile
      */
     @Test
     @DisplayName("GET /api/adoptions - returneaza toate cererile")
@@ -140,7 +140,7 @@ class AdoptionControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: GET /api/adoptions - utilizator neautentificat nu poate consulta cereri
+     * verifica scenariul HTTP: GET /api/adoptions - utilizator neautentificat nu poate consulta cereri
      */
     @Test
     @DisplayName("GET /api/adoptions - utilizator neautentificat nu poate citi cereri")
@@ -151,7 +151,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/adoptions/{id} - cerere găsită întoarce 200
+     * verifica scenariul HTTP: GET /api/adoptions/{id} - cerere gasita intoarce 200
      */
     @Test
     @DisplayName("GET /api/adoptions/{id} - cerere gasita returneaza 200")
@@ -166,7 +166,7 @@ class AdoptionControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: GET /api/adoptions/{id} - ID inexistent întoarce 404
+     * verifica scenariul HTTP: GET /api/adoptions/{id} - ID inexistent intoarce 404
      */
     @Test
     @DisplayName("GET /api/adoptions/{id} - ID inexistent returneaza 404")
@@ -180,7 +180,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/adoptions/user/{userId} - întoarce cererile utilizatorului
+     * verifica scenariul HTTP: GET /api/adoptions/user/{userId} - intoarce cererile utilizatorului
      */
     @Test
     @DisplayName("GET /api/adoptions/user/{userId} - returneaza cererile utilizatorului")
@@ -196,7 +196,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/adoptions/animal/{animalId} - întoarce cererile pentru un animal
+     * verifica scenariul HTTP: GET /api/adoptions/animal/{animalId} - intoarce cererile pentru un animal
      */
     @Test
     @DisplayName("GET /api/adoptions/animal/{animalId} - returneaza cererile pentru un animal")
@@ -212,7 +212,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: GET /api/adoptions/status/{status} - filtrează după status
+     * verifica scenariul HTTP: GET /api/adoptions/status/{status} - filtreaza dupa status
      */
     @Test
     @DisplayName("GET /api/adoptions/status/{status} - filtreaza dupa status")
@@ -227,7 +227,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: PATCH /api/adoptions/{id}/approve - aprobă cererea
+     * verifica scenariul HTTP: PATCH /api/adoptions/{id}/approve - aproba cererea
      */
     @Test
     @DisplayName("PATCH /api/adoptions/{id}/approve - aproba cererea")
@@ -245,7 +245,7 @@ class AdoptionControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: PATCH /api/adoptions/{id} - rol USER nu poate modifica statusul
+     * verifica scenariul HTTP: PATCH /api/adoptions/{id} - rol USER nu poate modifica statusul
      */
     @Test
     @DisplayName("PATCH /api/adoptions/{id} - rol USER nu poate modifica statusul")
@@ -260,7 +260,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: PATCH /api/adoptions/{id}/reject - respinge cererea
+     * verifica scenariul HTTP: PATCH /api/adoptions/{id}/reject - respinge cererea
      */
     @Test
     @DisplayName("PATCH /api/adoptions/{id}/reject - respinge cererea")
@@ -279,7 +279,7 @@ class AdoptionControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: DELETE /api/adoptions/{id} - șterge cererea întoarce 204
+     * verifica scenariul HTTP: DELETE /api/adoptions/{id} - sterge cererea intoarce 204
      */
     @Test
     @DisplayName("DELETE /api/adoptions/{id} - sterge cererea returneaza 204")
@@ -293,7 +293,7 @@ class AdoptionControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: DELETE /api/adoptions/{id} - rol USER nu poate șterge cererea
+     * verifica scenariul HTTP: DELETE /api/adoptions/{id} - rol USER nu poate sterge cererea
      */
     @Test
     @DisplayName("DELETE /api/adoptions/{id} - rol USER nu poate sterge cererea")

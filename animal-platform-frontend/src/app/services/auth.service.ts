@@ -5,7 +5,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, BehaviorSubject, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { API_BASE_URL, resolveBackendUrl } from '../config/api.config';
-/** descrie datele unui utilizator păstrate în sesiune sau primite de la backend */
+/** descrie datele unui utilizator pastrate in sesiune sau primite de la backend */
 export interface User {
   id?: number;
   username: string;
@@ -26,7 +26,7 @@ export interface LoginRequest {
   email: string;
   password: string;
 }
-/** descrie datele trimise la înregistrare */
+/** descrie datele trimise la inregistrare */
 export interface RegisterRequest {
   username: string;
   email: string;
@@ -39,12 +39,12 @@ export interface RegisterRequest {
   city?: string;
   country?: string;
 }
-/** descrie răspunsul primit după autentificare */
+/** descrie raspunsul primit dupa autentificare */
 export interface LoginResponse {
   token: string;
   user: User;
 }
-/** descrie un răspuns simplu cu mesaj de la backend */
+/** descrie un raspuns simplu cu mesaj de la backend */
 export interface ApiResponse {
   success: boolean;
   message: string;
@@ -60,7 +60,7 @@ export interface ResetPasswordRequest {
   newPassword: string;
 }
 
-/** gestionează autentificarea, sesiunea locală și recuperarea parolei */
+/** gestioneaza autentificarea, sesiunea locala si recuperarea parolei */
 @Injectable({
   providedIn: 'root'
 })
@@ -76,7 +76,11 @@ export class AuthService {
       'Accept': 'application/json'
     })
   };
-  /** primește serviciile de care componenta are nevoie */
+  /**
+   * pregateste serviciul de autentificare si reface sesiunea salvata in browser, daca exista
+   *
+   * @param http clientul Angular folosit pentru cererile catre backend
+   */
   constructor(private http: HttpClient) {
 
 
@@ -88,7 +92,12 @@ export class AuthService {
       this.currentUserSubject.next(this.normalizeUser(JSON.parse(savedUser)));
     }
   }
-  /** gestionează pasul store authenticated session din fluxul componentei */
+  /**
+   * salveaza utilizatorul si tokenul in sesiunea browserului dupa autentificare
+   *
+   * @param user utilizatorul primit de la backend
+   * @param token tokenul jwt primit la login sau register
+   */
   private storeAuthenticatedSession(user: User, token?: string): void {
     const normalizedUser = this.normalizeUser(user);
     sessionStorage.setItem('currentUser', JSON.stringify(normalizedUser));
@@ -97,14 +106,24 @@ export class AuthService {
     }
     this.currentUserSubject.next(normalizedUser);
   }
-  /** gestionează pasul normalize user din fluxul componentei */
+  /**
+   * normalizeaza datele utilizatorului inainte sa fie pastrate in sesiune
+   *
+   * @param user utilizatorul primit de la backend sau citit din sesiune
+   * @return utilizatorul cu valorile ajustate pentru afisarea in frontend
+   */
   private normalizeUser(user: User): User {
     if (user.avatar === '/uploads/avatars/Dog-Face-icon.png') {
       return { ...user, avatar: '/Dog-Face-icon.png' };
     }
     return user;
   }
-  /** trimite datele de autentificare și salvează sesiunea primită */
+  /**
+   * trimite datele de autentificare si salveaza sesiunea primita
+   *
+   * @param loginData e-mailul si parola completate in formularul de login
+   * @return un observable cu utilizatorul autentificat
+   */
   login(loginData: LoginRequest): Observable<User> {
     const loginPayload = {
       email: loginData.email,
@@ -139,7 +158,12 @@ export class AuthService {
         })
       );
   }
-  /** trimite datele pentru crearea unui cont nou */
+  /**
+   * trimite datele pentru crearea unui cont nou si salveaza sesiunea primita
+   *
+   * @param registerData datele completate in formularul de inregistrare
+   * @return un observable cu tokenul si utilizatorul creat
+   */
   register(registerData: RegisterRequest): Observable<LoginResponse> {
     const registerPayload = {
       username: registerData.username,
@@ -180,7 +204,12 @@ export class AuthService {
         })
       );
   }
-  /** pornește fluxul de recuperare a parolei */
+  /**
+   * porneste fluxul de recuperare a parolei pentru adresa indicata
+   *
+   * @param payload adresa de e-mail pentru care se cere resetarea parolei
+   * @return un observable cu mesajul de confirmare primit de la backend
+   */
   forgotPassword(payload: ForgotPasswordRequest): Observable<string> {
     return this.http.post<{ message: string }>(`${this.API_URL}/forgot-password`, payload, this.httpOptions)
       .pipe(
@@ -198,7 +227,12 @@ export class AuthService {
         })
       );
   }
-  /** trimite tokenul și parola nouă către backend */
+  /**
+   * trimite tokenul si parola noua catre backend
+   *
+   * @param payload tokenul de resetare si parola noua aleasa de utilizator
+   * @return un observable cu mesajul de confirmare primit de la backend
+   */
   resetPassword(payload: ResetPasswordRequest): Observable<string> {
     return this.http.post<{ message: string }>(`${this.API_URL}/reset-password`, payload, this.httpOptions)
       .pipe(
@@ -216,35 +250,63 @@ export class AuthService {
         })
       );
   }
-  /** închide sesiunea curentă și readuce utilizatorul la starea neautentificată */
+  /**
+   * inchide sesiunea curenta si readuce utilizatorul la starea neautentificata
+   */
   logout(): void {
     localStorage.removeItem('currentUser');
     localStorage.removeItem('jwtToken');
     sessionStorage.clear();
     this.currentUserSubject.next(null);
   }
-  /** verifică dacă există o sesiune validă în browser */
+  /**
+   * verifica daca exista o sesiune activa in browser
+   *
+   * @return true daca exista utilizator autentificat in sesiune, altfel false
+   */
   isLoggedIn(): boolean {
     return this.currentUserSubject.value !== null;
   }
-  /** întoarce utilizatorul salvat în sesiunea curentă */
+  /**
+   * intoarce utilizatorul salvat in sesiunea curenta
+   *
+   * @return utilizatorul autentificat sau null daca nu exista sesiune
+   */
   getCurrentUser(): User | null {
     return this.currentUserSubject.value;
   }
-  /** actualizează datele utilizatorului din sesiune */
+  /**
+   * actualizeaza datele utilizatorului din sesiune
+   *
+   * @param user noile date ale utilizatorului
+   * @param token tokenul nou, daca backend-ul a trimis unul
+   */
   updateCurrentUser(user: User, token?: string): void {
     this.storeAuthenticatedSession(user, token);
   }
-  /** verifică rolul utilizatorului curent */
+  /**
+   * verifica rolul utilizatorului curent
+   *
+   * @param role rolul care trebuie comparat cu rolul utilizatorului autentificat
+   * @return true daca utilizatorul are rolul cerut, altfel false
+   */
   hasRole(role: string): boolean {
     const user = this.getCurrentUser();
     return user ? user.role.toLowerCase() === role.toLowerCase() : false;
   }
-  /** întoarce tokenul păstrat în session storage */
+  /**
+   * intoarce tokenul pastrat in session storage
+   *
+   * @return tokenul jwt al sesiunii curente sau null daca utilizatorul nu este autentificat
+   */
   getAuthToken(): string | null {
     return sessionStorage.getItem('jwtToken');
   }
-  /** verifică rapid dacă backend-ul răspunde */
+  /**
+   * verifica rapid daca backend-ul raspunde
+   *
+   * @return un observable care intoarce true daca backend-ul este disponibil
+   */
   checkBackendConnection(): Observable<boolean> {
     return this.http.get(`${this.API_URL}/health`, {
       ...this.httpOptions,
@@ -256,7 +318,12 @@ export class AuthService {
       })
     );
   }
-  /** alege ruta de dashboard potrivită rolului */
+  /**
+   * alege ruta de dashboard potrivita rolului
+   *
+   * @param role rolul utilizatorului autentificat
+   * @return ruta frontend catre dashboard-ul potrivit
+   */
   getDashboardRoute(role: string): string {
     switch (role.toLowerCase()) {
       case 'admin': return '/admin-dashboard';
@@ -265,7 +332,12 @@ export class AuthService {
       default: return '/dashboard';
     }
   }
-  /** întoarce descrierea pe înțelesul utilizatorului pentru un rol */
+  /**
+   * intoarce descrierea pe intelesul utilizatorului pentru un rol
+   *
+   * @param role rolul pentru care se construieste descrierea
+   * @return textul afisat in interfata pentru rolul respectiv
+   */
   getRoleDescription(role: string): string {
     switch (role.toLowerCase()) {
       case 'admin': return 'Manager - Full platform coordination';

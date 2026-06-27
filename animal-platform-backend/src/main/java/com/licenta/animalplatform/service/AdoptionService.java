@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * aplică regulile de creare, consultare și soluționare a cererilor de adopție
+ * aplica regulile de creare, consultare si solutionare a cererilor de adoptie
  */
 @Service
 public class AdoptionService {
@@ -20,7 +20,10 @@ public class AdoptionService {
     private AdoptionRepository adoptionRepository;
 
     /**
-     * creează o cerere de adopție nouă după verificarea datelor și a disponibilității animalului
+     * creeaza o cerere de adoptie noua dupa verificarea animalului si a utilizatorului
+     *
+     * @param adoption cererea de adoptie care trebuie validata si salvata
+     * @return cererea de adoptie salvata in baza de date
      */
     public Adoption createAdoptionRequest(Adoption adoption) {
         if (adoption.getAnimalId() == null || adoption.getUserId() == null) {
@@ -40,42 +43,61 @@ public class AdoptionService {
     }
 
     /**
-     * întoarce toate cererile de adopție înregistrate
+     * intoarce toate cererile de adoptie inregistrate
+     *
+     * @return lista completa a cererilor de adoptie
      */
     public List<Adoption> getAllAdoptions() {
         return adoptionRepository.findAll();
     }
 
     /**
-     * întoarce cererile de adopție depuse pentru animalul indicat
+     * intoarce cererile de adoptie depuse pentru animalul indicat
+     *
+     * @param animalId identificatorul animalului pentru care se cauta cererile
+     * @return lista cererilor asociate animalului
      */
     public List<Adoption> getAdoptionsByAnimal(Long animalId) {
         return adoptionRepository.findByAnimalId(animalId);
     }
 
     /**
-     * întoarce cererile de adopție trimise de utilizatorul indicat
+     * intoarce cererile de adoptie trimise de utilizatorul indicat
+     *
+     * @param userId identificatorul utilizatorului pentru care se cauta cererile
+     * @return lista cererilor trimise de utilizator
      */
     public List<Adoption> getAdoptionsByUser(Integer userId) {
         return adoptionRepository.findByUserId(userId);
     }
 
     /**
-     * filtrează cererile de adopție după starea lor curentă
+     * filtreaza cererile de adoptie dupa starea lor curenta
+     *
+     * @param status statusul dupa care se filtreaza cererile
+     * @return lista cererilor care au statusul indicat
      */
     public List<Adoption> getAdoptionsByStatus(String status) {
         return adoptionRepository.findByStatus(status);
     }
 
     /**
-     * caută o cerere de adopție după identificator
+     * cauta o cerere de adoptie dupa identificator
+     *
+     * @param id identificatorul cererii de adoptie
+     * @return cererea gasita, impachetata in Optional, sau Optional gol daca nu exista
      */
     public Optional<Adoption> getAdoptionById(Long id) {
         return adoptionRepository.findById(id);
     }
 
     /**
-     * schimbă starea cererii de adopție și păstrează răspunsul oferit solicitantului
+     * schimba starea cererii de adoptie si pastreaza raspunsul oferit solicitantului
+     *
+     * @param id identificatorul cererii care trebuie actualizata
+     * @param status noul status al cererii de adoptie
+     * @param responseMessage mesajul scris pentru persoana care a trimis cererea
+     * @return cererea de adoptie actualizata
      */
     public Adoption updateAdoptionStatus(Long id, String status, String responseMessage) {
         Adoption adoption = adoptionRepository.findById(id)
@@ -89,7 +111,9 @@ public class AdoptionService {
     }
 
     /**
-     * șterge cererea de adopție indicată
+     * sterge cererea de adoptie indicata
+     *
+     * @param id identificatorul cererii de adoptie care trebuie stearsa
      */
     public void deleteAdoption(Long id) {
         Adoption adoption = adoptionRepository.findById(id)
@@ -98,7 +122,10 @@ public class AdoptionService {
     }
 
     /**
-     * elimină cererile respinse rămase pentru un animal și întoarce numărul lor
+     * elimina cererile respinse ramase pentru un animal si intoarce numarul lor
+     *
+     * @param animalId identificatorul animalului pentru care se sterg cererile respinse
+     * @return numarul cererilor respinse sterse
      */
     @Transactional
     public long deleteRejectedAdoptionsForAnimal(Long animalId) {

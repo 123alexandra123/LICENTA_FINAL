@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 /**
- * se ocupă de autentificarea utilizatorilor și emiterea tokenurilor de acces
+ * se ocupa de autentificarea utilizatorilor si emiterea tokenurilor de acces
  */
 @Service
 public class AuthService {
@@ -19,7 +19,10 @@ public class AuthService {
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     /**
-     * validează datele primite și creează un cont nou
+     * valideaza datele primite si creeaza un cont nou daca e-mailul si username-ul nu sunt deja folosite
+     *
+     * @param user datele utilizatorului care trebuie inregistrat
+     * @return mesajul care arata daca inregistrarea a reusit sau de ce a fost refuzata
      */
     public String register(User user) {
         if (userRepository.existsByEmail(user.getEmail())) {
@@ -35,7 +38,11 @@ public class AuthService {
     }
 
     /**
-     * verifică datele de autentificare și întoarce tokenul necesar cererilor ulterioare
+     * verifica e-mailul si parola introduse la autentificare
+     *
+     * @param email adresa de e-mail introdusa de utilizator
+     * @param password parola introdusa in formularul de login
+     * @return utilizatorul gasit daca datele sunt corecte, altfel Optional gol
      */
     public Optional<User> login(String email, String password) {
         Optional<User> existingUser = userRepository.findByEmail(email);

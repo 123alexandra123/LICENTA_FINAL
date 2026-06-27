@@ -24,7 +24,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 /**
- * verifică trimiterea mesajului principal și a confirmării din formularul de contact
+ * verifica trimiterea mesajului principal si a confirmarii din formularul de contact
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("ContactService Unit Tests")
@@ -37,7 +37,7 @@ class ContactServiceTest {
     private ContactRequest request;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -55,7 +55,7 @@ class ContactServiceTest {
     }
 
     /**
-     * verifică metoda {@code sendContactMessage} atunci când sunt trimise atât mesajul de suport, cât și confirmarea
+     * verifica metoda {@code sendContactMessage} atunci cand sunt trimise atat mesajul de suport, cat si confirmarea
      */
     @Test
     @DisplayName("sendContactMessage - trimite mesajul catre support si confirmarea catre utilizator")
@@ -80,7 +80,7 @@ class ContactServiceTest {
     }
 
     /**
-     * verifică metoda {@code sendContactMessage} atunci când confirmarea eșuează fără a pierde mesajul principal
+     * verifica metoda {@code sendContactMessage} atunci cand confirmarea esueaza fara a pierde mesajul principal
      */
     @Test
     @DisplayName("sendContactMessage - nu esueaza daca pica doar emailul de confirmare")
@@ -97,7 +97,7 @@ class ContactServiceTest {
     }
 
     /**
-     * verifică metoda {@code sendContactMessage} atunci când mesajul principal nu poate fi livrat
+     * verifica metoda {@code sendContactMessage} atunci cand mesajul principal nu poate fi livrat
      */
     @Test
     @DisplayName("sendContactMessage - arunca exceptie daca pica emailul principal")

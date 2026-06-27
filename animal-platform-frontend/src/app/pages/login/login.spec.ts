@@ -1,4 +1,4 @@
-/** verifică dacă pagina de autentificare poate fi construită în mediul izolat Angular */
+/** verifica daca pagina de autentificare poate fi construita in mediul izolat Angular */
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';

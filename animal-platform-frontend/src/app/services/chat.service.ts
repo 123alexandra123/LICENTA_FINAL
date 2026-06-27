@@ -6,7 +6,7 @@ import { Observable, Subject } from 'rxjs';
 import { Client, IMessage } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import { API_BASE_URL, WS_BASE_URL } from '../config/api.config';
-/** descrie un mesaj de chat folosit în conversații */
+/** descrie un mesaj de chat folosit in conversatii */
 export interface ChatMessage {
   id?: number;
   senderId: number;
@@ -20,7 +20,7 @@ export interface ChatMessage {
   isRead?: boolean;
   chatType: 'ADOPTION_INFO' | 'MEDICAL_INFO';
 }
-/** descrie un utilizator afișat în lista conversațiilor */
+/** descrie un utilizator afisat in lista conversatiilor */
 export interface ConversationPartner {
   userId: number;
   userName: string;
@@ -39,7 +39,7 @@ export interface ChatMessageEvent {
   receiverId?: number;
 }
 
-/** gestionează comunicarea rest și websocket pentru chat */
+/** gestioneaza comunicarea rest si websocket pentru chat */
 @Injectable({
   providedIn: 'root'
 })
@@ -57,8 +57,18 @@ export class ChatService {
   public messageEvents$ = this.messageEventSubject.asObservable();
   public connected$ = this.connectedSubject.asObservable();
 
+  /**
+   * pregateste serviciul de chat care foloseste atat REST, cat si WebSocket
+   *
+   * @param http clientul Angular folosit pentru cererile REST catre backend
+   */
   constructor(private http: HttpClient) {}
-  /** gestionează pasul connect din fluxul componentei */
+
+  /**
+   * deschide conexiunea WebSocket pentru utilizatorul curent si se aboneaza la mesajele lui
+   *
+   * @param userId identificatorul utilizatorului conectat la chat
+   */
   connect(userId: number): void {
     if (this.stompClient?.connected && this.currentUserId === userId) {
       console.info('[WebSocket] Already connected for current user.');
@@ -140,7 +150,9 @@ export class ChatService {
 
     client.activate();
   }
-  /** gestionează pasul disconnect din fluxul componentei */
+  /**
+   * inchide conexiunea WebSocket curenta
+   */
   disconnect(): void {
     const client = this.stompClient;
     this.stompClient = null;
@@ -152,7 +164,11 @@ export class ChatService {
       client.deactivate();
     }
   }
-  /** gestionează pasul send message via web socket din fluxul componentei */
+  /**
+   * trimite un mesaj prin WebSocket catre conversatia activa
+   *
+   * @param message mesajul care trebuie trimis in timp real
+   */
   sendMessageViaWebSocket(message: ChatMessage): void {
     if (this.stompClient && this.stompClient.connected) {
       console.info('[WebSocket] Sending chat message.');
@@ -164,7 +180,13 @@ export class ChatService {
       console.error('[WebSocket] Cannot send message because the connection is not active.');
     }
   }
-  /** actualizează datele pentru update message via web socket */
+  /**
+   * trimite prin WebSocket modificarea unui mesaj existent
+   *
+   * @param messageId identificatorul mesajului editat
+   * @param requesterId identificatorul utilizatorului care face modificarea
+   * @param message textul nou al mesajului
+   */
   updateMessageViaWebSocket(messageId: number, requesterId: number, message: string): void {
     if (this.stompClient && this.stompClient.connected) {
       console.info('[WebSocket] Sending edit event.');
@@ -176,7 +198,12 @@ export class ChatService {
       console.error('[WebSocket] Cannot edit message because the connection is not active.');
     }
   }
-  /** șterge înregistrarea pentru delete message via web socket */
+  /**
+   * trimite prin WebSocket cererea de stergere a unui mesaj
+   *
+   * @param messageId identificatorul mesajului care trebuie sters
+   * @param requesterId identificatorul utilizatorului care cere stergerea
+   */
   deleteMessageViaWebSocket(messageId: number, requesterId: number): void {
     if (this.stompClient && this.stompClient.connected) {
       console.info('[WebSocket] Sending delete event.');
@@ -188,62 +215,126 @@ export class ChatService {
       console.error('[WebSocket] Cannot delete message because the connection is not active.');
     }
   }
-  /** trimite mesajul către conversația activă */
+  /**
+   * trimite mesajul catre backend prin REST
+   *
+   * @param message mesajul care trebuie salvat
+   * @return un observable cu mesajul salvat de backend
+   */
   sendMessage(message: ChatMessage): Observable<ChatMessage> {
     return this.http.post<ChatMessage>(`${this.apiUrl}/send`, message);
   }
-  /** întoarce valoarea calculată pentru get conversation */
+  /**
+   * cere conversatia dintre doi utilizatori
+   *
+   * @param user1 identificatorul primului utilizator
+   * @param user2 identificatorul celui de-al doilea utilizator
+   * @return un observable cu mesajele conversatiei
+   */
   getConversation(user1: number, user2: number): Observable<ChatMessage[]> {
     const params = new HttpParams()
       .set('user1', user1.toString())
       .set('user2', user2.toString());
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/conversation`, { params });
   }
-  /** întoarce valoarea calculată pentru get all messages for user */
+  /**
+   * cere toate mesajele in care apare un utilizator
+   *
+   * @param userId identificatorul utilizatorului
+   * @return un observable cu mesajele trimise sau primite de utilizator
+   */
   getAllMessagesForUser(userId: number): Observable<ChatMessage[]> {
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/user/${userId}`);
   }
-  /** întoarce valoarea calculată pentru get unread messages */
+  /**
+   * cere mesajele necitite ale unui utilizator
+   *
+   * @param userId identificatorul utilizatorului care primeste mesajele
+   * @return un observable cu mesajele necitite
+   */
   getUnreadMessages(userId: number): Observable<ChatMessage[]> {
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/unread/${userId}`);
   }
-  /** întoarce valoarea calculată pentru get messages by type */
+  /**
+   * cere mesajele filtrate dupa tipul conversatiei
+   *
+   * @param userId identificatorul utilizatorului pentru care se filtreaza mesajele
+   * @param chatType tipul conversatiei, adoptie sau informatii medicale
+   * @return un observable cu mesajele care corespund tipului cerut
+   */
   getMessagesByType(userId: number, chatType: 'ADOPTION_INFO' | 'MEDICAL_INFO'): Observable<ChatMessage[]> {
     const params = new HttpParams()
       .set('userId', userId.toString())
       .set('chatType', chatType);
     return this.http.get<ChatMessage[]>(`${this.apiUrl}/type`, { params });
   }
-  /** marchează starea pentru mark as read */
+  /**
+   * marcheaza un mesaj ca fiind citit
+   *
+   * @param messageId identificatorul mesajului care trebuie marcat ca citit
+   * @return un observable fara continut, folosit pentru confirmarea actualizarii
+   */
   markAsRead(messageId: number): Observable<void> {
     return this.http.patch<void>(`${this.apiUrl}/${messageId}/read`, {});
   }
-  /** actualizează datele pentru update message */
+  /**
+   * modifica un mesaj folosind endpoint-ul REST
+   *
+   * @param messageId identificatorul mesajului care trebuie modificat
+   * @param requesterId identificatorul utilizatorului care cere modificarea
+   * @param message textul nou al mesajului
+   * @return un observable cu mesajul actualizat
+   */
   updateMessage(messageId: number, requesterId: number, message: string): Observable<ChatMessage> {
     const params = new HttpParams().set('requesterId', requesterId.toString());
     return this.http.patch<ChatMessage>(`${this.apiUrl}/${messageId}`, { message }, { params });
   }
-  /** șterge înregistrarea pentru delete message */
+  /**
+   * sterge un mesaj folosind endpoint-ul REST
+   *
+   * @param messageId identificatorul mesajului care trebuie sters
+   * @param requesterId identificatorul utilizatorului care cere stergerea
+   * @return un observable fara continut, folosit pentru confirmarea stergerii
+   */
   deleteMessage(messageId: number, requesterId: number): Observable<void> {
     const params = new HttpParams().set('requesterId', requesterId.toString());
     return this.http.delete<void>(`${this.apiUrl}/${messageId}`, { params });
   }
-  /** marchează starea pentru mark all as read */
+  /**
+   * marcheaza drept citite toate mesajele trimise de un utilizator catre altul
+   *
+   * @param senderId identificatorul utilizatorului care a trimis mesajele
+   * @param receiverId identificatorul utilizatorului care primeste mesajele
+   * @return un observable fara continut, folosit pentru confirmarea actualizarii
+   */
   markAllAsRead(senderId: number, receiverId: number): Observable<void> {
     const params = new HttpParams()
       .set('senderId', senderId.toString())
       .set('receiverId', receiverId.toString());
     return this.http.patch<void>(`${this.apiUrl}/read-all`, {}, { params });
   }
-  /** întoarce valoarea calculată pentru get conversation partners */
+  /**
+   * cere lista persoanelor cu care utilizatorul are conversatii
+   *
+   * @param userId identificatorul utilizatorului pentru care se cauta partenerii
+   * @return un observable cu partenerii de conversatie si ultimele mesaje
+   */
   getConversationPartners(userId: number): Observable<ConversationPartner[]> {
     return this.http.get<ConversationPartner[]>(`${this.apiUrl}/partners/${userId}`);
   }
-  /** verifică starea pentru is connected */
+  /**
+   * verifica daca WebSocket-ul este conectat
+   *
+   * @return true daca exista o conexiune activa, altfel false
+   */
   isConnected(): boolean {
     return this.stompClient ? this.stompClient.connected : false;
   }
-  /** întoarce valoarea calculată pentru get connect headers */
+  /**
+   * construieste headerele folosite la conectarea WebSocket
+   *
+   * @return obiectul cu tokenul jwt daca exista o sesiune autentificata
+   */
   private getConnectHeaders(): Record<string, string> {
     const token = sessionStorage.getItem('jwtToken');
     return token ? { Authorization: `Bearer ${token}` } : {};

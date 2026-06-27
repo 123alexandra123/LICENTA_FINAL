@@ -21,7 +21,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
- * verifică operațiile serviciului pentru istoricul medical al animalelor
+ * verifica operatiile serviciului pentru istoricul medical al animalelor
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("MedicalRecordService Unit Tests")
@@ -37,7 +37,7 @@ class MedicalRecordServiceTest {
     private MedicalRecord recordCat;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -61,7 +61,7 @@ class MedicalRecordServiceTest {
 
 
     /**
-     * verifică metoda {@code getAllMedicalRecords} atunci când sunt întoarse toate înregistrările
+     * verifica metoda {@code getAllMedicalRecords} atunci cand sunt intoarse toate inregistrarile
      */
     @Test
     @DisplayName("getAllMedicalRecords - returneaza toate fisele medicale")
@@ -75,7 +75,7 @@ class MedicalRecordServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAllMedicalRecords} atunci când repository-ul nu conține înregistrări
+     * verifica metoda {@code getAllMedicalRecords} atunci cand repository-ul nu contine inregistrari
      */
     @Test
     @DisplayName("getAllMedicalRecords - returneaza lista goala")
@@ -89,7 +89,7 @@ class MedicalRecordServiceTest {
 
 
     /**
-     * verifică metoda {@code getMedicalRecordsByAnimal} atunci când sunt întoarse fișele medicale potrivite
+     * verifica metoda {@code getMedicalRecordsByAnimal} atunci cand sunt intoarse fisele medicale potrivite
      */
     @Test
     @DisplayName("getMedicalRecordsByAnimal - filtreaza dupa animalId")
@@ -104,7 +104,7 @@ class MedicalRecordServiceTest {
     }
 
     /**
-     * verifică metoda {@code getMedicalRecordsByAnimal} atunci când nu există fișe medicale
+     * verifica metoda {@code getMedicalRecordsByAnimal} atunci cand nu exista fise medicale
      */
     @Test
     @DisplayName("getMedicalRecordsByAnimal - animal fara fise returneaza lista goala")
@@ -119,7 +119,7 @@ class MedicalRecordServiceTest {
 
 
     /**
-     * verifică metoda {@code getMedicalRecordsByVet} atunci când sunt întoarse fișele medicale potrivite
+     * verifica metoda {@code getMedicalRecordsByVet} atunci cand sunt intoarse fisele medicale potrivite
      */
     @Test
     @DisplayName("getMedicalRecordsByVet - filtreaza dupa vetId")
@@ -134,7 +134,7 @@ class MedicalRecordServiceTest {
 
 
     /**
-     * verifică metoda {@code getMedicalRecordById} atunci când fișa există
+     * verifica metoda {@code getMedicalRecordById} atunci cand fisa exista
      */
     @Test
     @DisplayName("getMedicalRecordById - gaseste fisa")
@@ -148,7 +148,7 @@ class MedicalRecordServiceTest {
     }
 
     /**
-     * verifică metoda {@code getMedicalRecordById} atunci când fișa nu există
+     * verifica metoda {@code getMedicalRecordById} atunci cand fisa nu exista
      */
     @Test
     @DisplayName("getMedicalRecordById - ID inexistent")
@@ -162,7 +162,7 @@ class MedicalRecordServiceTest {
 
 
     /**
-     * verifică metoda {@code createMedicalRecord} atunci când fișa medicală este salvată
+     * verifica metoda {@code createMedicalRecord} atunci cand fisa medicala este salvata
      */
     @Test
     @DisplayName("createMedicalRecord - salveaza fisa medicala noua")
@@ -178,7 +178,7 @@ class MedicalRecordServiceTest {
 
 
     /**
-     * verifică metoda {@code updateMedicalRecord} atunci când fișa există și este actualizată
+     * verifica metoda {@code updateMedicalRecord} atunci cand fisa exista si este actualizata
      */
     @Test
     @DisplayName("updateMedicalRecord - actualizeaza fisa medicala")
@@ -199,7 +199,7 @@ class MedicalRecordServiceTest {
     }
 
     /**
-     * verifică metoda {@code updateMedicalRecord} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     * verifica metoda {@code updateMedicalRecord} atunci cand inregistrarea nu exista si este aruncata exceptia asteptata
      */
     @Test
     @DisplayName("updateMedicalRecord - ID inexistent arunca exceptie")
@@ -212,7 +212,7 @@ class MedicalRecordServiceTest {
 
 
     /**
-     * verifică metoda {@code deleteMedicalRecord} atunci când identificatorul există și înregistrarea este ștearsă
+     * verifica metoda {@code deleteMedicalRecord} atunci cand identificatorul exista si inregistrarea este stearsa
      */
     @Test
     @DisplayName("deleteMedicalRecord - sterge fisa medicala")
@@ -226,7 +226,7 @@ class MedicalRecordServiceTest {
     }
 
     /**
-     * verifică metoda {@code deleteMedicalRecord} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     * verifica metoda {@code deleteMedicalRecord} atunci cand inregistrarea nu exista si este aruncata exceptia asteptata
      */
     @Test
     @DisplayName("deleteMedicalRecord - ID inexistent arunca exceptie")

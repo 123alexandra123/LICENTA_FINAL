@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * gestionează profilurile utilizatorilor, conturile de veterinar și operațiile administrative asupra conturilor
+ * gestioneaza profilurile utilizatorilor, conturile de veterinar si operatiile administrative asupra conturilor
  */
 @RestController
 @RequestMapping("/api/users")
@@ -50,7 +50,9 @@ public class UserController {
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     /**
-     * întoarce conturile vizibile utilizatorului autentificat
+     * intoarce conturile vizibile utilizatorului autentificat si ascunde parolele inainte de raspuns
+     *
+     * @return lista utilizatorilor fara datele sensibile de autentificare
      */
     @GetMapping
     public ResponseEntity<List<User>> getAllUsers() {
@@ -61,7 +63,10 @@ public class UserController {
     }
 
     /**
-     * caută un utilizator după identificator, respectând regulile de acces
+     * cauta un utilizator dupa identificator si limiteaza informatiile intoarse daca profilul nu apartine solicitantului
+     *
+     * @param id identificatorul utilizatorului cautat
+     * @return profilul complet pentru proprietar sau administrator, profil public pentru ceilalti utilizatori, ori eroare daca nu exista
      */
     @GetMapping("/{id}")
     public ResponseEntity<?> getUserById(@PathVariable Integer id) {
@@ -91,7 +96,9 @@ public class UserController {
     }
 
     /**
-     * identifică și întoarce utilizatorul autentificat în cererea curentă
+     * identifica si intoarce utilizatorul autentificat in cererea curenta
+     *
+     * @return datele utilizatorului autentificat, sau eroare daca cererea nu are un cont valid
      */
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser() {
@@ -116,7 +123,10 @@ public class UserController {
     }
 
     /**
-     * salvează modificările făcute de utilizator asupra propriului profil
+     * salveaza modificarile facute de utilizator asupra propriului profil
+     *
+     * @param updatedUser noile date de profil trimise din formular
+     * @return utilizatorul actualizat si un token nou, sau mesaj de eroare daca actualizarea nu reuseste
      */
     @PutMapping("/profile")
     public ResponseEntity<?> updateProfile(@RequestBody User updatedUser) {
@@ -141,7 +151,10 @@ public class UserController {
     }
 
     /**
-     * verifică parola curentă și o înlocuiește cu cea nouă
+     * verifica parola curenta si o inlocuieste cu cea noua pentru utilizatorul autentificat
+     *
+     * @param passwordData datele trimise din formular, cu parola veche si parola noua
+     * @return mesaj de confirmare daca parola a fost schimbata, sau mesaj de eroare daca datele sunt gresite
      */
     @PutMapping("/password")
     public ResponseEntity<?> updatePassword(@RequestBody Map<String, String> passwordData) {
@@ -172,7 +185,10 @@ public class UserController {
     }
 
     /**
-     * validează și salvează fotografia de profil a utilizatorului curent
+     * valideaza si salveaza fotografia de profil a utilizatorului curent
+     *
+     * @param file imaginea aleasa de utilizator pentru avatar
+     * @return adresa avatarului salvat si datele actualizate ale utilizatorului, sau mesaj de eroare daca fisierul nu este valid
      */
     @PostMapping("/avatar")
     public ResponseEntity<?> uploadAvatar(@RequestParam("file") MultipartFile file) {
@@ -253,7 +269,9 @@ public class UserController {
     }
 
     /**
-     * șterge fotografia de profil și elimină referința ei din cont
+     * sterge fotografia de profil si elimina referinta ei din cont
+     *
+     * @return mesaj de confirmare si utilizatorul actualizat, sau mesaj de eroare daca operatia nu reuseste
      */
     @DeleteMapping("/avatar")
     public ResponseEntity<?> deleteAvatar() {
@@ -281,7 +299,10 @@ public class UserController {
     }
 
     /**
-     * șterge contul indicat și datele care depind de acesta
+     * sterge contul de medic veterinar indicat, doar daca cererea vine de la un administrator
+     *
+     * @param id identificatorul contului de medic veterinar care trebuie sters
+     * @return mesaj de confirmare daca stergerea reuseste, sau mesaj de eroare pentru acces invalid ori cont inexistent
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Integer id) {
@@ -325,7 +346,10 @@ public class UserController {
     }
 
     /**
-     * întoarce profilurile publice ale utilizatorilor care au rolul cerut
+     * intoarce profilurile publice ale utilizatorilor care au rolul cerut
+     *
+     * @param role rolul dupa care se filtreaza utilizatorii
+     * @return lista profilurilor publice pentru utilizatorii cu rolul indicat
      */
     @GetMapping("/role/{role}")
     public ResponseEntity<List<UserPublicDto>> getUsersByRole(@PathVariable String role) {
@@ -336,7 +360,9 @@ public class UserController {
     }
 
     /**
-     * întoarce administratorului detaliile necesare pentru gestionarea medicilor veterinari
+     * intoarce administratorului detaliile necesare pentru gestionarea medicilor veterinari
+     *
+     * @return lista conturilor de medic veterinar, cu datele necesare administrarii
      */
     @GetMapping("/vets/details")
     public ResponseEntity<List<UserAdminDto>> getVetDetailsForAdmin() {
@@ -347,7 +373,10 @@ public class UserController {
     }
 
     /**
-     * creează un cont de medic veterinar din secțiunea de administrare
+     * creeaza un cont de medic veterinar din sectiunea de administrare
+     *
+     * @param request datele completate de administrator pentru noul cont de medic veterinar
+     * @return contul de medic veterinar creat, sau mesaj de eroare daca datele nu sunt valide ori utilizatorul nu este administrator
      */
     @PostMapping("/vets")
     public ResponseEntity<?> createVetAccount(@RequestBody RegisterRequest request) {

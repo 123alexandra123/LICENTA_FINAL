@@ -1,4 +1,4 @@
-/** definește rutele și regulile de încărcare ale paginilor frontend */
+/** defineste rutele si regulile de incarcare ale paginilor frontend */
 
 import { Routes } from '@angular/router';
 import { MainPage } from './pages/main-page/main-page';
@@ -15,7 +15,7 @@ import { VetAiChatComponent } from './pages/vet-ai-chat/vet-ai-chat';
 import { OurVetsComponent } from './pages/our-vets/our-vets';
 import { HelpComponent } from './pages/help/help';
 import { authGuard, loginGuard, adminGuard, vetStaffGuard } from './guards/auth.guard';
-/** expune configurația routes folosită de aplicație */
+/** expune configuratia routes folosita de aplicatie */
 export const routes: Routes = [
   { path: '', component: MainPage },
   { path: 'login', component: Login, canActivate: [loginGuard] },

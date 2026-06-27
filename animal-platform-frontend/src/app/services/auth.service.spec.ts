@@ -1,4 +1,4 @@
-/** verifică autentificarea, înregistrarea și păstrarea sesiunii în serviciul frontend */
+/** verifica autentificarea, inregistrarea si pastrarea sesiunii in serviciul frontend */
 
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import {

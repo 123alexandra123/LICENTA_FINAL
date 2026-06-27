@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * conține operațiile de lucru cu istoricul medical al animalelor
+ * contine operatiile de lucru cu istoricul medical al animalelor
  */
 @Service
 public class MedicalRecordService {
@@ -18,42 +18,60 @@ public class MedicalRecordService {
     private MedicalRecordRepository medicalRecordRepository;
 
     /**
-     * întoarce toate fișele medicale disponibile
+     * intoarce toate fisele medicale disponibile
+     *
+     * @return lista completa a fiselor medicale
      */
     public List<MedicalRecord> getAllMedicalRecords() {
         return medicalRecordRepository.findAll();
     }
 
     /**
-     * întoarce istoricul medical al animalului indicat
+     * intoarce istoricul medical al animalului indicat
+     *
+     * @param animalId identificatorul animalului pentru care se cauta istoricul
+     * @return lista fiselor medicale ale animalului, de la cele mai recente
      */
     public List<MedicalRecord> getMedicalRecordsByAnimal(Long animalId) {
         return medicalRecordRepository.findByAnimalIdOrderByRecordDateDesc(animalId);
     }
 
     /**
-     * întoarce fișele completate de medicul veterinar indicat
+     * intoarce fisele completate de medicul veterinar indicat
+     *
+     * @param vetId identificatorul medicului veterinar
+     * @return lista fiselor medicale completate de acel medic
      */
     public List<MedicalRecord> getMedicalRecordsByVet(Integer vetId) {
         return medicalRecordRepository.findByVetId(vetId);
     }
 
     /**
-     * caută o fișă medicală după identificator
+     * cauta o fisa medicala dupa identificator
+     *
+     * @param id identificatorul fisei medicale
+     * @return fisa gasita, impachetata in Optional, sau Optional gol daca nu exista
      */
     public Optional<MedicalRecord> getMedicalRecordById(Long id) {
         return medicalRecordRepository.findById(id);
     }
 
     /**
-     * salvează o consultație nouă în istoricul animalului
+     * salveaza o consultatie noua in istoricul animalului
+     *
+     * @param medicalRecord datele consultatiei care trebuie salvate
+     * @return fisa medicala salvata in baza de date
      */
     public MedicalRecord createMedicalRecord(MedicalRecord medicalRecord) {
         return medicalRecordRepository.save(medicalRecord);
     }
 
     /**
-     * actualizează informațiile unei fișe medicale existente
+     * actualizeaza informatiile unei fise medicale existente
+     *
+     * @param id identificatorul fisei care trebuie actualizata
+     * @param recordDetails noile date ale fisei medicale
+     * @return fisa medicala actualizata si salvata
      */
     public MedicalRecord updateMedicalRecord(Long id, MedicalRecord recordDetails) {
         MedicalRecord record = medicalRecordRepository.findById(id)
@@ -73,7 +91,9 @@ public class MedicalRecordService {
     }
 
     /**
-     * șterge fișa medicală indicată
+     * sterge fisa medicala indicata
+     *
+     * @param id identificatorul fisei medicale care trebuie stearsa
      */
     public void deleteMedicalRecord(Long id) {
         MedicalRecord record = medicalRecordRepository.findById(id)

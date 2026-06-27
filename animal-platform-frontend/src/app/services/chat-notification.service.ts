@@ -3,14 +3,14 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { BehaviorSubject, Subscription, interval } from 'rxjs';
 import { ChatMessage, ChatService } from './chat.service';
-/** grupează numărul de mesaje necitite pe roluri și expeditori */
+/** grupeaza numarul de mesaje necitite pe roluri si expeditori */
 export interface UnreadSummary {
   totalCount: number;
   byRole: Record<string, number>;
   bySender: Record<number, { count: number; role: string }>;
 }
 
-/** ține evidența mesajelor necitite pentru conversațiile utilizatorului */
+/** tine evidenta mesajelor necitite pentru conversatiile utilizatorului */
 @Injectable({
   providedIn: 'root'
 })
@@ -27,8 +27,18 @@ export class ChatNotificationService implements OnDestroy {
 
   readonly summary$ = this.summarySubject.asObservable();
 
+  /**
+   * primeste serviciul de chat folosit pentru citirea mesajelor necitite
+   *
+   * @param chatService serviciul care comunica cu backend-ul pentru mesajele de chat
+   */
   constructor(private chatService: ChatService) {}
-  /** gestionează pasul start din fluxul componentei */
+
+  /**
+   * gestioneaza pasul start din fluxul componentei
+   *
+   * @param userId id-ul utilizatorului pentru care se lucreaza
+   */
   start(userId: number): void {
     if (!userId) {
       return;
@@ -53,7 +63,7 @@ export class ChatNotificationService implements OnDestroy {
       }
     });
   }
-  /** gestionează pasul stop din fluxul componentei */
+  /** gestioneaza pasul stop din fluxul componentei */
   stop(): void {
     this.pollingSub?.unsubscribe();
     this.pollingSub = null;
@@ -64,7 +74,7 @@ export class ChatNotificationService implements OnDestroy {
     this.currentUserId = null;
     this.summarySubject.next({ totalCount: 0, byRole: {}, bySender: {} });
   }
-  /** gestionează pasul refresh now din fluxul componentei */
+  /** gestioneaza pasul refresh now din fluxul componentei */
   refreshNow(): void {
     if (!this.currentUserId) {
       return;
@@ -79,27 +89,51 @@ export class ChatNotificationService implements OnDestroy {
       }
     });
   }
-  /** marchează starea pentru mark conversation as read */
+  /**
+   * marcheaza starea pentru mark conversation as read
+   *
+   * @param senderId id-ul utilizatorului care a trimis mesajul
+   * @param receiverId id-ul utilizatorului care primeste mesajul
+   */
   markConversationAsRead(senderId: number, receiverId: number): void {
     this.chatService.markAllAsRead(senderId, receiverId).subscribe({
       next: () => this.refreshNow(),
       error: () => this.refreshNow()
     });
   }
-  /** gestionează pasul has any unread din fluxul componentei */
+  /**
+   * gestioneaza pasul has any unread din fluxul componentei
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   hasAnyUnread(): boolean {
     return this.summarySubject.value.totalCount > 0;
   }
-  /** gestionează pasul unread for role din fluxul componentei */
+  /**
+   * gestioneaza pasul unread for role din fluxul componentei
+   *
+   * @param role rolul folosit pentru filtrare sau verificare
+   * @return valoarea numerica folosita de interfata
+   */
   unreadForRole(role: string): number {
     const normalizedRole = role.toUpperCase();
     return this.summarySubject.value.byRole[normalizedRole] || 0;
   }
-  /** gestionează pasul unread for sender din fluxul componentei */
+  /**
+   * gestioneaza pasul unread for sender din fluxul componentei
+   *
+   * @param senderId id-ul utilizatorului care a trimis mesajul
+   * @return valoarea numerica folosita de interfata
+   */
   unreadForSender(senderId: number): number {
     return this.summarySubject.value.bySender[senderId]?.count || 0;
   }
-  /** gestionează pasul build summary din fluxul componentei */
+  /**
+   * gestioneaza pasul build summary din fluxul componentei
+   *
+   * @param messages lista de mesaje folosita pentru calcul
+   * @return valoarea calculata de metoda pentru pasul urmator din interfata
+   */
   private buildSummary(messages: ChatMessage[]): UnreadSummary {
     const byRole: Record<string, number> = {};
     const bySender: Record<number, { count: number; role: string }> = {};
@@ -126,7 +160,7 @@ export class ChatNotificationService implements OnDestroy {
       bySender
     };
   }
-  /** eliberează abonările și resursele folosite de componentă */
+  /** elibereaza abonarile si resursele folosite de componenta */
   ngOnDestroy(): void {
     this.stop();
   }

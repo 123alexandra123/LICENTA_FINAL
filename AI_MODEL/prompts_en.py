@@ -1,4 +1,4 @@
-"""păstrează textele și regulile folosite pentru răspunsurile asistentului veterinar în limba engleză"""
+"""pastreaza textele si regulile folosite pentru raspunsurile asistentului veterinar in limba engleza"""
 
 SYSTEM_PROMPT_EN = (
     "*** ABSOLUTE RULE — LANGUAGE: You MUST write EVERY word of EVERY response in English. "
@@ -149,7 +149,13 @@ TRIGGER_PHRASES_EN = [
 
 
 def build_final_vet_summary_en(ml_result, animal_label):
-    """formulează în engleză rezumatul clinic destinat utilizatorului"""
+    """
+    formuleaza in engleza rezumatul clinic destinat utilizatorului
+
+    @param ml_result rezultatul final primit de la modelul antrenat
+    @param animal_label denumirea animalului folosita in textul afisat
+    @return rezumatul clinic in limba engleza, pregatit pentru conversatie
+    """
     urgency      = str(ml_result["urgency"])
     severity     = str(ml_result["severity"])
     probability  = str(ml_result["probability_level"])

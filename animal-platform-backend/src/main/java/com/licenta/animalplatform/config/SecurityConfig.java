@@ -14,7 +14,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * reunește regulile de securitate ale aplicației și stabilește ce rute sunt publice sau necesită un anumit rol
+ * reuneste regulile de securitate ale aplicatiei si stabileste ce rute sunt publice sau necesita un anumit rol
  */
 @Configuration
 @EnableWebSecurity
@@ -24,7 +24,9 @@ public class SecurityConfig {
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
     /**
-     * furnizează encoderul BCrypt folosit la salvarea și verificarea parolelor
+     * furnizeaza encoderul BCrypt folosit la salvarea si verificarea parolelor
+     *
+     * @return encoderul care cripteaza parolele inainte de salvare si le verifica la autentificare
      */
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -32,7 +34,10 @@ public class SecurityConfig {
     }
 
     /**
-     * construiește lanțul de filtre și aplică regulile de autorizare pentru fiecare categorie de endpoint-uri
+     * construieste lantul de filtre si aplica regulile de autorizare pentru fiecare categorie de endpoint-uri
+     *
+     * @param http obiectul Spring Security folosit pentru configurarea rutelor, rolurilor si filtrelor
+     * @return lantul de securitate folosit de aplicatie pentru cererile HTTP
      */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {

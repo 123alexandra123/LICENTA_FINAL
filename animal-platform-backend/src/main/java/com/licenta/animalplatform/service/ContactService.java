@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * validează mesajele de contact și le trimite către adresa configurată a platformei
+ * valideaza mesajele de contact si le trimite catre adresa configurata a platformei
  */
 @Service
 public class ContactService {
@@ -21,7 +21,11 @@ public class ContactService {
     private final String toEmail;
 
     /**
-     * construiește o instanță de ContactService și inițializează datele de care aceasta are nevoie
+     * construieste serviciul de contact si primeste datele necesare pentru trimiterea e-mailurilor
+     *
+     * @param mailSender componenta Spring care trimite e-mailurile
+     * @param fromEmail adresa folosita ca expeditor
+     * @param toEmail adresa platformei care primeste mesajele din formular
      */
     public ContactService(
             JavaMailSender mailSender,
@@ -34,7 +38,9 @@ public class ContactService {
     }
 
     /**
-     * validează și expediază mesajul completat în pagina de contact
+     * expediaza mesajul completat in pagina de contact si incearca sa trimita o confirmare expeditorului
+     *
+     * @param request datele completate in formularul de contact
      */
     public void sendContactMessage(ContactRequest request) {
         sendSupportMail(request);
@@ -43,6 +49,8 @@ public class ContactService {
 
     /**
      * trimite echipei platformei mesajul primit din formularul de contact
+     *
+     * @param request datele mesajului care trebuie trimis catre echipa platformei
      */
     private void sendSupportMail(ContactRequest request) {
         SimpleMailMessage supportMail = new SimpleMailMessage();
@@ -61,7 +69,9 @@ public class ContactService {
     }
 
     /**
-     * încearcă să trimită expeditorului o confirmare fără a anula mesajul principal dacă această etapă eșuează
+     * incearca sa trimita expeditorului o confirmare fara a anula mesajul principal daca aceasta etapa esueaza
+     *
+     * @param request datele mesajului folosite pentru construirea confirmarii
      */
     private void sendConfirmationMailBestEffort(ContactRequest request) {
         SimpleMailMessage confirmationMail = new SimpleMailMessage();
@@ -78,7 +88,10 @@ public class ContactService {
     }
 
     /**
-     * compune conținutul e-mailului trimis către echipa de suport
+     * compune continutul e-mailului trimis catre echipa de suport
+     *
+     * @param request datele completate in formularul de contact
+     * @return textul e-mailului trimis catre echipa platformei
      */
     private String buildBody(ContactRequest request) {
         return "New contact form message from AnimalCare website\n\n"
@@ -91,6 +104,9 @@ public class ContactService {
 
     /**
      * compune mesajul de confirmare primit de utilizator
+     *
+     * @param request datele completate in formularul de contact
+     * @return textul e-mailului de confirmare trimis catre utilizator
      */
     private String buildConfirmationBody(ContactRequest request) {
         return "Hello " + request.getName() + ",\n\n"

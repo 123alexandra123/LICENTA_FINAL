@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
- * centralizează identificarea utilizatorului curent și verificările de acces bazate pe rol
+ * centralizeaza identificarea utilizatorului curent si verificarile de acces bazate pe rol
  */
 @Service
 public class AuthenticatedUserService {
@@ -17,14 +17,18 @@ public class AuthenticatedUserService {
     private final UserRepository userRepository;
 
     /**
-     * construiește o instanță de AuthenticatedUserService și inițializează datele de care aceasta are nevoie
+     * construieste serviciul care cauta utilizatorul autentificat in baza de date
+     *
+     * @param userRepository repository-ul folosit pentru cautarea contului dupa e-mail sau username
      */
     public AuthenticatedUserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
     /**
-     * identifică și întoarce utilizatorul autentificat în cererea curentă
+     * identifica si intoarce utilizatorul autentificat in cererea curenta
+     *
+     * @return utilizatorul autentificat gasit in baza de date
      */
     public User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -41,14 +45,19 @@ public class AuthenticatedUserService {
     }
 
     /**
-     * verifică dacă utilizatorul are drepturi de administrator
+     * verifica daca utilizatorul are drepturi de administrator
+     *
+     * @param user utilizatorul pentru care se verifica rolul
+     * @return true daca utilizatorul are rol de administrator, altfel false
      */
     public boolean isAdmin(User user) {
         return "ADMIN".equalsIgnoreCase(user.getRole());
     }
 
     /**
-     * oprește operația dacă utilizatorul primit nu are rol de administrator
+     * opreste operatia daca utilizatorul primit nu are rol de administrator
+     *
+     * @param user utilizatorul care trebuie sa aiba drepturi de administrator
      */
     public void requireAdmin(User user) {
         if (!isAdmin(user)) {
@@ -58,6 +67,8 @@ public class AuthenticatedUserService {
 
     /**
      * permite continuarea numai proprietarului contului sau unui administrator
+     *
+     * @param requestedUserId identificatorul contului asupra caruia se incearca operatia
      */
     public void requireSelfOrAdmin(Integer requestedUserId) {
         User currentUser = getCurrentUser();

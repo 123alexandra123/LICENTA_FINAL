@@ -21,7 +21,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
- * verifică filtrarea și administrarea animalelor la nivelul serviciului
+ * verifica filtrarea si administrarea animalelor la nivelul serviciului
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AnimalService Unit Tests")
@@ -38,7 +38,7 @@ class AnimalServiceTest {
     private Animal dogReserved;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -67,7 +67,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code getAllAnimals} atunci când sunt întoarse toate animalele
+     * verifica metoda {@code getAllAnimals} atunci cand sunt intoarse toate animalele
      */
     @Test
     @DisplayName("getAllAnimals - returneaza toate animalele")
@@ -81,7 +81,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAllAnimals} atunci când nu există animale și lista rămâne goală
+     * verifica metoda {@code getAllAnimals} atunci cand nu exista animale si lista ramane goala
      */
     @Test
     @DisplayName("getAllAnimals - lista goala daca nu exista animale")
@@ -95,7 +95,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code getAnimalById} atunci când animalul există și este întors
+     * verifica metoda {@code getAnimalById} atunci cand animalul exista si este intors
      */
     @Test
     @DisplayName("getAnimalById - animal gasit")
@@ -109,7 +109,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAnimalById} atunci când animalul nu există și rezultatul este gol
+     * verifica metoda {@code getAnimalById} atunci cand animalul nu exista si rezultatul este gol
      */
     @Test
     @DisplayName("getAnimalById - id inexistent returneaza empty")
@@ -123,7 +123,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code getAvailableAnimals} atunci când sunt întoarse numai animalele disponibile
+     * verifica metoda {@code getAvailableAnimals} atunci cand sunt intoarse numai animalele disponibile
      */
     @Test
     @DisplayName("getAvailableAnimals - returneaza doar animalele disponibile")
@@ -137,7 +137,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAvailableAnimals} atunci când nu există animale disponibile
+     * verifica metoda {@code getAvailableAnimals} atunci cand nu exista animale disponibile
      */
     @Test
     @DisplayName("getAvailableAnimals - lista goala daca toate adoptate")
@@ -151,7 +151,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code getDistinctSpecies} atunci când speciile sunt normalizate și nu conțin duplicate
+     * verifica metoda {@code getDistinctSpecies} atunci cand speciile sunt normalizate si nu contin duplicate
      */
     @Test
     @DisplayName("getDistinctSpecies - returneaza speciile distincte normalizate")
@@ -164,7 +164,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAnimalsBySpecies} atunci când sunt întoarse animalele care respectă filtrul
+     * verifica metoda {@code getAnimalsBySpecies} atunci cand sunt intoarse animalele care respecta filtrul
      */
     @Test
     @DisplayName("getAnimalsBySpecies - filtreaza dupa specie")
@@ -180,7 +180,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAnimalsBySpecies} atunci când specia nu există în catalog
+     * verifica metoda {@code getAnimalsBySpecies} atunci cand specia nu exista in catalog
      */
     @Test
     @DisplayName("getAnimalsBySpecies - specie inexistenta returneaza lista goala")
@@ -194,7 +194,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code createAnimal} atunci când animalul este salvat și întors
+     * verifica metoda {@code createAnimal} atunci cand animalul este salvat si intors
      */
     @Test
     @DisplayName("createAnimal - salveaza si returneaza animalul")
@@ -217,7 +217,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code updateAnimal} atunci când animalul există, este actualizat și întors
+     * verifica metoda {@code updateAnimal} atunci cand animalul exista, este actualizat si intors
      */
     @Test
     @DisplayName("updateAnimal - actualizeaza detaliile animalului")
@@ -239,7 +239,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code updateAnimal} atunci când identificatorul nu există și este aruncată excepția așteptată
+     * verifica metoda {@code updateAnimal} atunci cand identificatorul nu exista si este aruncata exceptia asteptata
      */
     @Test
     @DisplayName("updateAnimal - ID inexistent arunca exceptie")
@@ -252,7 +252,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code deleteAnimal} atunci când animalul există și este șters
+     * verifica metoda {@code deleteAnimal} atunci cand animalul exista si este sters
      */
     @Test
     @DisplayName("deleteAnimal - sterge animalul")
@@ -266,7 +266,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code deleteAnimal} atunci când identificatorul nu există și este aruncată excepția așteptată
+     * verifica metoda {@code deleteAnimal} atunci cand identificatorul nu exista si este aruncata exceptia asteptata
      */
     @Test
     @DisplayName("deleteAnimal - ID inexistent arunca exceptie")
@@ -279,7 +279,7 @@ class AnimalServiceTest {
 
 
     /**
-     * verifică metoda {@code updateAnimalStatus} atunci când starea se schimbă în AVAILABLE
+     * verifica metoda {@code updateAnimalStatus} atunci cand starea se schimba in AVAILABLE
      */
     @Test
     @DisplayName("updateAnimalStatus - schimba statusul in Available")
@@ -293,7 +293,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code updateAnimalStatus} atunci când starea se schimbă în ADOPTED
+     * verifica metoda {@code updateAnimalStatus} atunci cand starea se schimba in ADOPTED
      */
     @Test
     @DisplayName("updateAnimalStatus - schimba statusul in Adopted")
@@ -307,7 +307,7 @@ class AnimalServiceTest {
     }
 
     /**
-     * verifică metoda {@code updateAnimalStatus} atunci când starea nu este acceptată
+     * verifica metoda {@code updateAnimalStatus} atunci cand starea nu este acceptata
      */
     @Test
     @DisplayName("updateAnimalStatus - status invalid e normalizat la Available")

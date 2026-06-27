@@ -1,4 +1,4 @@
-"""implementează asistentul conversațional veterinar, de la extragerea simptomelor până la răspunsul final"""
+"""implementeaza asistentul conversational veterinar, de la extragerea simptomelor pana la raspunsul final"""
 
 import os
 import sys
@@ -56,7 +56,12 @@ TOP_K_MATCHES = 5
 
 
 def _unique_models(*groups):
-    """combină modelele cerute cu modelele de rezervă și păstrează fiecare model o singură dată"""
+    """
+    combina modelele cerute cu modelele de rezerva si pastreaza fiecare model o singura data
+
+    @param groups listele de modele care trebuie puse in ordinea de incercare
+    @return lista finala de modele, fara duplicate
+    """
     ordered = []
     seen = set()
     for group in groups:
@@ -99,7 +104,11 @@ _OLLAMA_PREFERRED_FAST = _unique_models(
 
 
 def _available_ollama_models():
-    """citește modelele instalate în serviciul Ollama local"""
+    """
+    citeste modelele instalate in serviciul Ollama local
+
+    @return multimea numelor de modele disponibile local
+    """
     try:
         import ollama
         return {item.get("model", "") for item in ollama.list().get("models", []) if item.get("model")}
@@ -108,7 +117,13 @@ def _available_ollama_models():
 
 
 def _matches_available_model(candidate, available_names):
-    """verifică dacă modelul cerut corespunde unuia dintre modelele disponibile"""
+    """
+    verifica daca modelul cerut corespunde unuia dintre modelele disponibile
+
+    @param candidate modelul cerut in configurarea aplicatiei
+    @param available_names modelele gasite in Ollama local
+    @return true daca modelul cerut poate fi folosit, altfel false
+    """
     candidate = str(candidate or "").strip()
     if not candidate:
         return False
@@ -121,7 +136,14 @@ def _matches_available_model(candidate, available_names):
 
 
 def _wait_for_ollama_models(required_models, timeout_seconds=600, poll_seconds=3):
-    """așteaptă până când modelele necesare devin disponibile sau expiră timpul alocat"""
+    """
+    asteapta pana cand modelele necesare devin disponibile sau expira timpul alocat
+
+    @param required_models modelele Ollama necesare pentru pornirea normala a asistentului
+    @param timeout_seconds timpul maxim de asteptare, in secunde
+    @param poll_seconds intervalul dintre doua verificari consecutive
+    @return true daca modelele au fost gasite la timp, altfel false
+    """
     import time
 
     timeout_seconds = max(int(timeout_seconds or 0), 0)
@@ -153,7 +175,13 @@ def _wait_for_ollama_models(required_models, timeout_seconds=600, poll_seconds=3
         time.sleep(poll_seconds)
 
 def _pick_best_ollama_model(preferred_list, fallback):
-    """alege primul model disponibil din ordinea de preferință configurată"""
+    """
+    alege primul model disponibil din ordinea de preferinta configurata
+
+    @param preferred_list modelele incercate in ordinea preferata
+    @param fallback modelul folosit daca nu se gaseste niciun model preferat
+    @return numele modelului Ollama ales pentru rulare
+    """
     try:
         available_names = _available_ollama_models()
         for candidate in preferred_list:
@@ -201,7 +229,11 @@ except Exception as e:
 
 
 def load_matching_symptom_vocabulary():
-    """încarcă vocabularul folosit la recunoașterea simptomelor din conversație"""
+    """
+    incarca vocabularul folosit la recunoasterea simptomelor din conversatie
+
+    @return lista simptomelor cunoscute si sursa din care au fost incarcate
+    """
     dataset_path = BASE_DIR / "dataset" / "final_dataset.csv"
     try:
         df = pd.read_csv(
@@ -333,7 +365,12 @@ RO_EN = {
 
 
 def _tokenize_input(user_text: str) -> list[str]:
-    """împarte mesajul utilizatorului în termeni normalizați pentru comparare"""
+    """
+    imparte mesajul utilizatorului in termeni normalizati pentru comparare
+
+    @param user_text mesajul scris de utilizator in conversatie
+    @return lista de fragmente si expresii scurte care pot fi comparate cu vocabularul de simptome
+    """
     text = user_text.lower()
     for delim in [",", ";", "\n", ".", " si ", " and ", " & ", " cu ", " cu "]:
         text = text.replace(delim, "|")
@@ -350,7 +387,13 @@ def _tokenize_input(user_text: str) -> list[str]:
 
 
 def match_symptoms_semantic(user_text: str, debug: bool = False) -> list[str]:
-    """recunoaște simptomele din text folosind asemănarea semantică și regulile vocabularului"""
+    """
+    recunoaste simptomele din text folosind asemanarea semantica si regulile vocabularului
+
+    @param user_text textul din care se cauta simptome
+    @param debug daca este true, afiseaza in consola potrivirile gasite pentru verificare
+    @return simptomele potrivite cu vocabularul cunoscut
+    """
     if embed_model is None or len(canon_embs) == 0:
         return []
 
@@ -739,7 +782,12 @@ CHAT_SYMPTOM_MAP = [
 
 
 def normalize_match_text(value) -> str:
-    """normalizează textul înainte de potrivirea expresiilor clinice"""
+    """
+    normalizeaza textul inainte de potrivirea expresiilor clinice
+
+    @param value textul brut care trebuie comparat cu regulile clinice
+    @return textul simplificat, fara diferente importante de diacritice, spatii sau litere mari
+    """
     text = str(value or "").lower().replace("\r\n", "\n").replace("\r", "\n")
     broken_diacritic_replacements = {
         "f?r?": "fara",
@@ -892,7 +940,13 @@ NEGATED_SYMPTOM_PATTERNS.extend([
 
 
 def remove_negated_symptoms(raw_text, matched_symptoms):
-    """elimină simptomele pe care utilizatorul le-a negat explicit"""
+    """
+    elimina simptomele pe care utilizatorul le-a negat explicit
+
+    @param raw_text mesajul original in care se cauta formulari de negare
+    @param matched_symptoms simptomele gasite inainte de filtrarea negarilor
+    @return lista simptomelor ramase dupa eliminarea celor negate
+    """
     text = normalize_match_text(raw_text)
     filtered = []
     removed = set()
@@ -931,7 +985,14 @@ def remove_negated_symptoms(raw_text, matched_symptoms):
 
 
 def match_positive_symptoms(user_text: str, debug: bool = False, use_semantic: bool = True) -> list[str]:
-    """întoarce doar simptomele afirmate sau deduse pozitiv din mesaj"""
+    """
+    intoarce doar simptomele afirmate sau deduse pozitiv din mesaj
+
+    @param user_text mesajul utilizatorului din care se cauta simptome
+    @param debug activeaza informatii suplimentare pentru verificarea potrivirilor
+    @param use_semantic stabileste daca se foloseste si potrivirea semantica, nu doar regulile directe
+    @return lista simptomelor confirmate ca fiind prezente
+    """
     matched = []
     if use_semantic:
         matched = remove_negated_symptoms(user_text, match_symptoms_semantic(user_text, debug=debug))
@@ -939,13 +1000,25 @@ def match_positive_symptoms(user_text: str, debug: bool = False, use_semantic: b
 
 
 def enrich_symptoms_from_text(raw_text, matched_symptoms):
-    """adaugă în listă simptomele găsite prin expresii și reguli cunoscute"""
+    """
+    adauga in lista simptomele gasite prin expresii si reguli cunoscute
+
+    @param raw_text textul clinic complet analizat
+    @param matched_symptoms simptomele gasite deja prin potrivirea semantica sau directa
+    @return lista simptomelor imbogatita si ordonata dupa relevanta
+    """
     text = normalize_match_text(raw_text)
     scores = {}
     first_pos = {}
 
     def bump(symptom, weight, pos=None):
-        """mărește scorul unui simptom (cât de sigur este) și păstrează poziția indiciului care l-a susținut"""
+        """
+        mareste scorul unui simptom si pastreaza pozitia indiciului care l-a sustinut
+
+        @param symptom simptomul pentru care se creste scorul
+        @param weight greutatea acordata indiciului gasit in text
+        @param pos pozitia din text unde a fost gasit indiciul
+        """
         clean = str(symptom).strip().lower()
         if not clean:
             return
@@ -981,7 +1054,12 @@ def enrich_symptoms_from_text(raw_text, matched_symptoms):
 
 
 def normalize_homefocus_species(species):
-    """aduce specia la forma cerută de modelul final"""
+    """
+    aduce specia la forma ceruta de modelul final
+
+    @param species specia primita din frontend sau din conversatie
+    @return specia normalizata pentru modelul final
+    """
     species_lower = str(species or "").strip().lower()
     mapping = {
         "dog": "dogs", "dogs": "dogs", "canine": "dogs", "caine": "dogs", "câine": "dogs",
@@ -999,7 +1077,13 @@ def normalize_homefocus_species(species):
 
 
 def split_symptoms_for_homefocus(raw_text, matched_symptoms):
-    """separă simptomele într-o listă curată pentru modelul final"""
+    """
+    separa simptomele intr-o lista curata pentru modelul final
+
+    @param raw_text textul complet din care au fost extrase simptomele
+    @param matched_symptoms simptomele recunoscute inainte de curatarea finala
+    @return lista simptomelor pregatite pentru modelul final
+    """
     symptoms = []
     seen = set()
     enriched = enforce_dermatology_dominant_symptoms(
@@ -1019,7 +1103,13 @@ def split_symptoms_for_homefocus(raw_text, matched_symptoms):
 
 
 def enforce_dermatology_dominant_symptoms(raw_text, symptoms):
-    """păstrează prioritatea indiciilor dermatologice atunci când acestea domină descrierea"""
+    """
+    pastreaza prioritatea indiciilor dermatologice atunci cand acestea domina descrierea
+
+    @param raw_text textul clinic analizat
+    @param symptoms simptomele recunoscute inainte de ajustare
+    @return lista simptomelor ajustata pentru cazurile cu indicii dermatologice dominante
+    """
     text = normalize_match_text(raw_text)
     current = [str(symptom).strip().lower() for symptom in symptoms or [] if str(symptom).strip()]
     symptom_set = set(current)
@@ -1064,7 +1154,14 @@ def enforce_dermatology_dominant_symptoms(raw_text, symptoms):
 
 
 def predict_homefocus(animal_name, raw_text, matched_symptoms):
-    """rulează modelul final folosind specia, vârsta și simptomele primite"""
+    """
+    ruleaza modelul final folosind specia, textul clinic si simptomele recunoscute
+
+    @param animal_name specia animalului selectata in interfata
+    @param raw_text textul clinic complet folosit pentru context
+    @param matched_symptoms simptomele extrase din conversatie
+    @return rezultatul modelului final, cu diagnostic, severitate si diagnostice diferentiale
+    """
     if not HOMEFOCUS_LOADED:
         return None
 
@@ -1094,7 +1191,14 @@ def predict_homefocus(animal_name, raw_text, matched_symptoms):
 
 
 def ml_predict(matched_symptoms, animal_name="Dog", raw_text=""):
-    """pregătește simptomele și solicită predicția modelului veterinar"""
+    """
+    pregateste simptomele si solicita predictia modelului veterinar
+
+    @param matched_symptoms simptomele recunoscute in conversatie
+    @param animal_name specia animalului pentru care se face predictia
+    @param raw_text textul clinic complet folosit ca suport pentru predictie
+    @return rezultatul clinic structurat pentru raspunsul final
+    """
     final_result = predict_homefocus(animal_name, raw_text, matched_symptoms)
     if not final_result:
         raise RuntimeError("Final model confidence too low")
@@ -1180,7 +1284,12 @@ RO_PROBABILITY_MAP = {
 
 
 def detect_clinical_syndrome(ml_result):
-    """determină sindromul clinic dominant din rezultatul modelului"""
+    """
+    determina sindromul clinic dominant din rezultatul modelului
+
+    @param ml_result rezultatul intors de modelul antrenat, cu diagnostic si simptome potrivite
+    @return numele sindromului clinic dominant folosit pentru recomandari si intrebari
+    """
     symptoms = {str(item).strip().lower() for item in ml_result.get("symptoms_matched", []) if str(item).strip()}
     raw_disease = str(ml_result.get("raw_disease", ml_result.get("disease", ""))).lower()
 
@@ -1248,7 +1357,12 @@ def detect_clinical_syndrome(ml_result):
 
 
 def translate_display_diagnosis_ro(label: str) -> str:
-    """traduce eticheta diagnosticului într-o formulare românească potrivită pentru afișare"""
+    """
+    traduce eticheta diagnosticului intr-o formulare romaneasca potrivita pentru afisare
+
+    @param label diagnosticul in forma interna sau in limba engleza
+    @return diagnosticul formulat mai natural pentru afisarea in romana
+    """
     value = str(label)
     if value in RO_DIAGNOSIS_MAP:
         return RO_DIAGNOSIS_MAP[value]
@@ -1285,7 +1399,13 @@ def translate_display_diagnosis_ro(label: str) -> str:
 
 
 def build_report_lists(ml_result, is_en=False):
-    """construiește listele de constatări, recomandări și semne de alarmă din raport"""
+    """
+    construieste listele de constatari, recomandari si semne de alarma din raport
+
+    @param ml_result rezultatul clinic calculat de modelul antrenat
+    @param is_en stabileste daca listele sunt construite in engleza sau in romana
+    @return investigatiile recomandate si pasii initiali de management
+    """
     syndrome = detect_clinical_syndrome(ml_result)
     if is_en:
         if syndrome == "respiratory":
@@ -1476,7 +1596,13 @@ def build_report_lists(ml_result, is_en=False):
 
 
 def format_differentials(differentials, is_en=False):
-    """formatează diagnosticele diferențiale într-o listă ușor de citit"""
+    """
+    formateaza diagnosticele diferentiale intr-o lista usor de citit
+
+    @param differentials diagnosticele alternative intoarse de model
+    @param is_en stabileste daca textele raman in engleza sau sunt adaptate pentru romana
+    @return lista diagnosticelor diferentiale pregatite pentru afisare
+    """
     items = []
     for item in differentials[:5]:
         label = str(item)
@@ -1491,7 +1617,13 @@ def format_differentials(differentials, is_en=False):
 
 
 def build_formatted_diagnosis(ml_result, is_en=False):
-    """construiește secțiunea de diagnostic afișată în conversație"""
+    """
+    construieste sectiunea de diagnostic afisata in conversatie
+
+    @param ml_result rezultatul complet primit de la modelul antrenat
+    @param is_en stabileste limba in care se pregateste sectiunea de diagnostic
+    @return dictionarul cu diagnosticul principal, severitatea, urgenta si recomandarile
+    """
     investigations, management = build_report_lists(ml_result, is_en=is_en)
 
     if is_en:
@@ -1523,7 +1655,13 @@ def build_formatted_diagnosis(ml_result, is_en=False):
 
 
 def ollama_chat(messages, model=None):
-    """trimite mesajele utilizatorului la Ollama și returnează răspunsul primit de la model"""
+    """
+    trimite istoricul conversatiei la Ollama pentru a obtine urmatoarea intrebare sau formulare intermediara
+
+    @param messages mesajele conversatiei trimise catre modelul generativ
+    @param model modelul Ollama folosit pentru generarea textului, daca se doreste altul decat cel implicit
+    @return textul primit de la Ollama, care este apoi verificat si ajustat inainte de raspunsul final
+    """
 
     if model is None:
         model = OLLAMA_MODEL
@@ -1555,7 +1693,12 @@ def ollama_chat(messages, model=None):
 
 
 def polish_romanian_reply(text):
-    """corectează formulările nefirești rămase în răspunsul românesc"""
+    """
+    corecteaza formularile nefiresti ramase in raspunsul romanesc
+
+    @param text raspunsul generat sau pregatit pentru utilizator
+    @return textul corectat cu formulari mai naturale in limba romana
+    """
     if not text:
         return text
 
@@ -1651,7 +1794,12 @@ def polish_romanian_reply(text):
 
 
 def fold_text(text: str) -> str:
-    """uniformizează textul pentru comparații care nu depind de diacritice sau litere mari"""
+    """
+    uniformizeaza textul pentru comparatii care nu depind de diacritice sau litere mari
+
+    @param text textul care trebuie pregatit pentru comparatii simple
+    @return textul fara diacritice, scris cu litere mici si cu spatiile curatate
+    """
     value = unicodedata.normalize("NFKD", str(text or ""))
     value = value.encode("ascii", "ignore").decode("ascii")
     value = value.lower()
@@ -1660,13 +1808,25 @@ def fold_text(text: str) -> str:
 
 
 def contains_trigger(text: str, trigger_phrases: list[str]) -> bool:
-    """verifică dacă textul conține una dintre expresiile de declanșare"""
+    """
+    verifica daca textul contine una dintre expresiile de declansare
+
+    @param text textul in care se cauta expresiile
+    @param trigger_phrases expresiile care pot porni analiza finala
+    @return true daca una dintre expresii apare in text, altfel false
+    """
     folded = fold_text(text)
     return any(fold_text(phrase) in folded for phrase in trigger_phrases)
 
 
 def history_has_trigger(messages, trigger_phrases: list[str]) -> bool:
-    """caută expresiile de declanșare în mesajele anterioare ale utilizatorului"""
+    """
+    cauta expresiile de declansare in mesajele anterioare ale utilizatorului
+
+    @param messages istoricul conversatiei analizate
+    @param trigger_phrases expresiile care indica trecerea spre analiza finala
+    @return true daca asistentul a folosit deja o expresie de declansare, altfel false
+    """
     for message in messages or []:
         if message.get("role") == "assistant" and contains_trigger(message.get("content", ""), trigger_phrases):
             return True
@@ -1674,12 +1834,22 @@ def history_has_trigger(messages, trigger_phrases: list[str]) -> bool:
 
 
 def is_start_consultation_message(content: str) -> bool:
-    """recunoaște mesajele care deschid explicit o consultație nouă"""
+    """
+    recunoaste mesajele care deschid explicit o consultatie noua
+
+    @param content textul mesajului verificat
+    @return true daca mesajul porneste o consultatie noua, altfel false
+    """
     return str(content or "").strip().lower().startswith("start consultatie")
 
 
 def get_clinical_user_messages(messages) -> list[str]:
-    """selectează din istoric mesajele utilizatorului care conțin informații clinice"""
+    """
+    selecteaza din istoric mesajele utilizatorului care contin informatii clinice
+
+    @param messages istoricul complet al conversatiei
+    @return mesajele utilizatorului care pot fi folosite in analiza clinica
+    """
     result = []
     for message in messages or []:
         if message.get("role") != "user":
@@ -1692,12 +1862,22 @@ def get_clinical_user_messages(messages) -> list[str]:
 
 
 def clinical_text_from_messages(messages) -> str:
-    """reunește într-un singur text informațiile clinice oferite în conversație"""
+    """
+    reuneste intr-un singur text informatiile clinice oferite in conversatie
+
+    @param messages istoricul complet al conversatiei
+    @return textul clinic rezultat din mesajele utilizatorului
+    """
     return "\n".join(get_clinical_user_messages(messages))
 
 
 def is_normal_short_answer(content: str) -> bool:
-    """recunoaște răspunsurile scurte care descriu o stare normală"""
+    """
+    recunoaste raspunsurile scurte care descriu o stare normala
+
+    @param content raspunsul scurt dat de utilizator
+    @return true daca raspunsul spune ca nu exista modificari, altfel false
+    """
     text = normalize_match_text(content)
     if not text:
         return False
@@ -1718,7 +1898,12 @@ def is_normal_short_answer(content: str) -> bool:
 
 
 def is_negative_short_answer(content: str) -> bool:
-    """recunoaște răspunsurile scurte prin care utilizatorul neagă un simptom"""
+    """
+    recunoaste raspunsurile scurte prin care utilizatorul neaga un simptom
+
+    @param content raspunsul scurt dat de utilizator
+    @return true daca raspunsul neaga un simptom sau o problema, altfel false
+    """
     text = normalize_match_text(content)
     if not text:
         return False
@@ -1729,7 +1914,12 @@ def is_negative_short_answer(content: str) -> bool:
 
 
 def slots_answered_by_previous_question(messages) -> set[str]:
-    """stabilește ce informații clinice au fost completate de răspunsul anterior"""
+    """
+    stabileste ce informatii clinice au fost completate de raspunsul anterior
+
+    @param messages istoricul conversatiei, cu intrebarile asistentului si raspunsurile utilizatorului
+    @return categoriile clinice la care utilizatorul a raspuns printr-un raspuns scurt
+    """
     slots = set()
     previous_assistant = None
 
@@ -1755,7 +1945,12 @@ def slots_answered_by_previous_question(messages) -> set[str]:
 
 
 def deterministic_symptoms_from_messages(messages) -> list[str]:
-    """citește istoricul conversației și extrage simptomele găsite direct în text, fără ajutorul Ollama"""
+    """
+    citeste istoricul conversatiei si extrage simptomele gasite direct in text, fara ajutorul Ollama
+
+    @param messages istoricul conversatiei analizate
+    @return simptomele identificate prin reguli locale, fara model generativ
+    """
     matched = set()
     raw_text = clinical_text_from_messages(messages)
     for content in get_clinical_user_messages(messages):
@@ -1764,7 +1959,12 @@ def deterministic_symptoms_from_messages(messages) -> list[str]:
 
 
 def covered_clinical_slots(messages) -> set[str]:
-    """întoarce categoriile de informații clinice deja discutate"""
+    """
+    intoarce categoriile de informatii clinice deja discutate
+
+    @param messages istoricul conversatiei analizate
+    @return setul categoriilor clinice pentru care exista deja informatii
+    """
     text = normalize_match_text(clinical_text_from_messages(messages))
     slots = set()
 
@@ -1793,12 +1993,23 @@ def covered_clinical_slots(messages) -> set[str]:
 
 
 def has_minimum_clinical_replies(messages, minimum_replies: int = 4) -> bool:
-    """verifică dacă au fost primite suficiente răspunsuri pentru o evaluare prudentă"""
+    """
+    verifica daca au fost primite suficiente raspunsuri pentru o evaluare prudenta
+
+    @param messages istoricul conversatiei analizate
+    @param minimum_replies numarul minim de raspunsuri clinice cerut inainte de evaluare
+    @return true daca exista suficiente raspunsuri clinice, altfel false
+    """
     return len(get_clinical_user_messages(messages)) >= minimum_replies
 
 
 def strip_acknowledgement_prefix(reply: str) -> str:
-    """elimină introducerile repetitive de confirmare din răspuns"""
+    """
+    elimina introducerile repetitive de confirmare din raspuns
+
+    @param reply raspunsul complet care poate contine o introducere inutila
+    @return partea ramasa dupa curatare, de obicei intrebarea finala
+    """
     text = str(reply or "").strip()
     if not text:
         return ""
@@ -1816,7 +2027,12 @@ def strip_acknowledgement_prefix(reply: str) -> str:
 
 
 def detect_question_slot(reply: str) -> str | None:
-    """identifică informația clinică solicitată de întrebarea asistentului"""
+    """
+    identifica informatia clinica solicitata de intrebarea asistentului
+
+    @param reply intrebarea sau raspunsul asistentului care trebuie analizat
+    @return categoria clinica ceruta de intrebare sau None daca nu poate fi recunoscuta
+    """
     text = normalize_match_text(strip_acknowledgement_prefix(reply))
     mapping = [
         ("mucosa_crt", r"\b(?:mucous membranes|mucoase|capillary refill|reumplere capilara|crt)\b"),
@@ -1839,7 +2055,12 @@ def detect_question_slot(reply: str) -> str | None:
 
 
 def dominant_syndrome_from_messages(messages) -> str:
-    """estimează sindromul dominant folosind întreaga conversație"""
+    """
+    estimeaza sindromul dominant folosind intreaga conversatie
+
+    @param messages istoricul conversatiei analizate
+    @return sindromul clinic cel mai probabil pe baza simptomelor discutate
+    """
     symptoms = set(deterministic_symptoms_from_messages(messages))
     respiratory = {"coughing", "wet cough", "intermittent cough", "nasal discharge", "purulent discharge", "difficulty breathing", "rapid breathing", "panting", "crackles"}
     digestive = {"vomiting", "bloody vomiting", "diarrhea", "bloody diarrhea", "mucus diarrhea", "black stool", "foul stool", "pain", "severe pain", "colic signs", "reduced fecal pellets", "flank pain"}
@@ -1865,7 +2086,12 @@ def dominant_syndrome_from_messages(messages) -> str:
 
 
 def has_structured_clinical_coverage(messages) -> bool:
-    """verifică dacă istoricul acoperă informațiile clinice esențiale"""
+    """
+    verifica daca istoricul acopera informatiile clinice esentiale
+
+    @param messages istoricul conversatiei analizate
+    @return true daca sunt acoperite informatiile esentiale pentru sindromul dominant, altfel false
+    """
     if not has_minimum_clinical_replies(messages, minimum_replies=4):
         return False
 
@@ -1916,7 +2142,13 @@ def has_structured_clinical_coverage(messages) -> bool:
 
 
 def next_missing_question(messages, is_en=False) -> str | None:
-    """alege următoarea întrebare relevantă care nu a primit încă răspuns"""
+    """
+    alege urmatoarea intrebare relevanta care nu a primit inca raspuns
+
+    @param messages istoricul conversatiei analizate
+    @param is_en stabileste daca intrebarea este formulata in engleza sau in romana
+    @return intrebarea care lipseste din discutie sau None daca nu mai este nevoie de una
+    """
     covered = covered_clinical_slots(messages)
     syndrome = dominant_syndrome_from_messages(messages)
 
@@ -2035,7 +2267,14 @@ def next_missing_question(messages, is_en=False) -> str | None:
 
 
 def enforce_non_redundant_followup(reply: str, messages, is_en=False) -> str:
-    """înlocuiește întrebările repetitive cu o continuare care aduce informații noi"""
+    """
+    inlocuieste intrebarile repetitive cu o continuare care aduce informatii noi
+
+    @param reply raspunsul propus inainte de verificarea redundantei
+    @param messages istoricul conversatiei folosit pentru a vedea ce s-a discutat deja
+    @param is_en stabileste limba intrebarii de inlocuire
+    @return raspunsul initial sau o intrebare noua, daca cea initiala repeta ceva deja acoperit
+    """
     asked_slot = detect_question_slot(reply)
     covered = covered_clinical_slots(messages)
     if asked_slot and asked_slot in covered:
@@ -2046,7 +2285,14 @@ def enforce_non_redundant_followup(reply: str, messages, is_en=False) -> str:
 
 
 def enforce_single_followup_question(reply: str, messages, is_en=False) -> str:
-    """limitează răspunsul la o singură întrebare de continuare, ca discuția să rămână ușor de urmărit"""
+    """
+    limiteaza raspunsul la o singura intrebare de continuare, ca discutia sa ramana usor de urmarit
+
+    @param reply raspunsul propus inainte de curatarea intrebarilor multiple
+    @param messages istoricul conversatiei folosit pentru alegerea unei intrebari mai bune
+    @param is_en stabileste limba intrebarii pastrate sau generate
+    @return raspunsul ajustat astfel incat sa contina o singura intrebare clara
+    """
     text = str(reply or "").strip()
     if text.count("?") <= 1:
         return reply
@@ -2063,7 +2309,12 @@ def enforce_single_followup_question(reply: str, messages, is_en=False) -> str:
 
 
 def has_enough_clinical_data(messages) -> bool:
-    """decide dacă informațiile strânse permit trecerea la evaluarea orientativă"""
+    """
+    decide daca informatiile stranse permit trecerea la evaluarea orientativa
+
+    @param messages istoricul conversatiei analizate
+    @return true daca exista suficiente date pentru analiza modelului, altfel false
+    """
     user_texts = get_clinical_user_messages(messages)
     if not user_texts:
         return False
@@ -2106,7 +2357,12 @@ def has_enough_clinical_data(messages) -> bool:
 
 
 def extract_duration_days_from_text(raw_text: str) -> float:
-    """extrage din conversație durata simptomelor și o exprimă în zile"""
+    """
+    extrage din conversatie durata simptomelor si o exprima in zile
+
+    @param raw_text textul clinic in care se cauta durata simptomelor
+    @return durata estimata in zile sau 0 daca nu apare o durata clara
+    """
     text = normalize_match_text(raw_text)
     patterns = [
         (r"(\d+(?:[.,]\d+)?)\s*(?:hours?|ore)", 1 / 24.0),
@@ -2122,7 +2378,14 @@ def extract_duration_days_from_text(raw_text: str) -> float:
 
 
 def extract_symptoms_from_conversation(history, model=None, animal_name="Dog"):
-    """construiește lista finală de simptome folosind întregul istoric al consultației"""
+    """
+    construieste lista finala de simptome folosind intregul istoric al consultatiei
+
+    @param history mesajele consultatiei din care se extrag simptomele
+    @param model modelul Ollama folosit pentru extragere, daca se doreste altul decat cel rapid
+    @param animal_name numele sau specia animalului folosita ca valoare de rezerva
+    @return animalul si simptomele extrase intr-un format pregatit pentru modelul antrenat
+    """
     if model is None:
         model = OLLAMA_MODEL_FAST
 
@@ -2280,7 +2543,7 @@ _DELETED_SYSTEM_PROMPT_VET = (
 
 
 def run_cli():
-    """pornește varianta interactivă a asistentului în linia de comandă"""
+    """porneste varianta interactiva a asistentului in linia de comanda"""
     parser = argparse.ArgumentParser(description="Veterinary AI Chat CLI")
     parser.add_argument("--species", type=str, default="Dog",
                         help="Specia animalului (Dog, Cat, Horse etc)")
@@ -2426,7 +2689,12 @@ def run_cli():
 
 
 def run_api(start_server=True):
-    """creează serverul de chat și îl pornește doar când funcția este apelată cu start_server=True"""
+    """
+    creeaza serverul Flask al asistentului veterinar si il porneste doar cand este cerut explicit
+
+    @param start_server stabileste daca serverul Flask trebuie pornit imediat dupa configurarea rutelor
+    @return aplicatia Flask configurata pentru endpoint-urile de chat veterinar
+    """
     from flask import Flask, request, jsonify
     from flask_cors import CORS
 
@@ -2443,7 +2711,11 @@ def run_api(start_server=True):
 
     @app.route("/api/vet-chat", methods=["POST"])
     def vet_chat():
-        """gestionează conversația veterinară și decide dacă trimite salut, întrebare sau diagnostic"""
+        """
+        gestioneaza conversatia veterinara si decide daca trimite salut, intrebare de clarificare sau diagnostic
+
+        @return raspuns JSON cu mesajul asistentului si, cand exista suficiente date, rezultatul modelului veterinar
+        """
         logger.info("Veterinary chat request received")
         data                = request.json or {}
         messages            = data.get("messages", [])
@@ -2616,7 +2888,11 @@ def run_api(start_server=True):
 
     @app.route("/api/match-symptoms", methods=["POST"])
     def match_symptoms_endpoint():
-        """expune potrivirea simptomelor pentru verificări și integrare"""
+        """
+        expune potrivirea simptomelor pentru verificari si integrare
+
+        @return raspuns JSON cu simptomele recunoscute in textul primit
+        """
         data    = request.json or {}
         text    = data.get("text", "")
         matched = match_positive_symptoms(text, debug=False, use_semantic=False)
@@ -2624,7 +2900,11 @@ def run_api(start_server=True):
 
     @app.route("/health", methods=["GET"])
     def health():
-        """întoarce starea serviciului de chat și a modelelor de care acesta depinde"""
+        """
+        intoarce starea serviciului de chat si a modelelor de care acesta depinde
+
+        @return raspuns JSON cu starea serviciului Flask, a modelului final si a modelelor Ollama
+        """
         available_models = sorted(_available_ollama_models())
         available_model_set = set(available_models)
         ollama_ready = all(
@@ -2648,7 +2928,7 @@ def run_api(start_server=True):
         })
 
     def _warmup_ollama():
-        """încarcă anticipat modelul Ollama pentru a reduce timpul primei conversații"""
+        """incarca anticipat modelul Ollama pentru a reduce timpul primei conversatii"""
         import time
         time.sleep(2)
         try:

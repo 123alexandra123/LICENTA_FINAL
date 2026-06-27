@@ -13,7 +13,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * generează cererile de resetare, trimite linkul prin e-mail și schimbă parola după validarea tokenului
+ * genereaza cererile de resetare, trimite linkul prin e-mail si schimba parola dupa validarea tokenului
  */
 @Service
 public class PasswordResetService {
@@ -25,7 +25,13 @@ public class PasswordResetService {
     private final String frontendResetUrl;
 
     /**
-     * construiește o instanță de PasswordResetService și inițializează datele de care aceasta are nevoie
+     * construieste serviciul de resetare a parolei si primeste dependentele necesare pentru e-mail si salvare
+     *
+     * @param userRepository repository-ul folosit pentru cautarea si actualizarea utilizatorilor
+     * @param mailSender componenta care trimite e-mailul cu linkul de resetare
+     * @param passwordEncoder componenta care cripteaza parola noua inainte de salvare
+     * @param fromEmail adresa de e-mail folosita ca expeditor
+     * @param frontendResetUrl adresa paginii din frontend unde utilizatorul isi poate seta parola noua
      */
     public PasswordResetService(
             UserRepository userRepository,
@@ -42,7 +48,9 @@ public class PasswordResetService {
     }
 
     /**
-     * creează tokenul temporar și pregătește trimiterea instrucțiunilor de resetare
+     * creeaza tokenul temporar si pregateste trimiterea instructiunilor de resetare
+     *
+     * @param email adresa pentru care se cere resetarea parolei
      */
     public void createResetRequest(String email) {
         Optional<User> userOpt = userRepository.findByEmail(email);
@@ -60,7 +68,11 @@ public class PasswordResetService {
     }
 
     /**
-     * validează tokenul de recuperare și salvează parola nouă
+     * valideaza tokenul de recuperare si salveaza parola noua
+     *
+     * @param token tokenul primit din linkul de resetare
+     * @param newPassword parola noua aleasa de utilizator
+     * @return true daca parola a fost schimbata, altfel false
      */
     public boolean resetPassword(String token, String newPassword) {
         Optional<User> userOpt = userRepository.findByResetPasswordToken(token);
@@ -83,6 +95,10 @@ public class PasswordResetService {
 
     /**
      * trimite utilizatorului linkul personalizat pentru alegerea unei parole noi
+     *
+     * @param email adresa utilizatorului care primeste linkul
+     * @param token tokenul temporar inclus in linkul de resetare
+     * @param firstName prenumele folosit pentru personalizarea mesajului
      */
     private void sendResetEmail(String email, String token, String firstName) {
         String resetLink = frontendResetUrl + "?token=" + token;

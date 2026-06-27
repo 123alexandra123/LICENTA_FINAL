@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.security.Principal;
 
 /**
- * autentifică mesajele STOMP (Simple Text Oriented Messaging Protocol) pe baza tokenului JWT trimis la conectarea WebSocket
+ * autentifica mesajele STOMP (Simple Text Oriented Messaging Protocol) pe baza tokenului JWT trimis la conectarea WebSocket
  */
 @Component
 public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
@@ -22,7 +22,10 @@ public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
     private final UserRepository userRepository;
 
     /**
-     * construiește o instanță de WebSocketAuthChannelInterceptor și inițializează datele de care aceasta are nevoie
+     * construieste interceptorul care verifica tokenul JWT la conectarea prin WebSocket
+     *
+     * @param jwtUtil utilitarul folosit pentru citirea si validarea tokenurilor JWT
+     * @param userRepository repository-ul folosit pentru verificarea existentei utilizatorului autentificat
      */
     public WebSocketAuthChannelInterceptor(JwtUtil jwtUtil, UserRepository userRepository) {
         this.jwtUtil = jwtUtil;
@@ -30,7 +33,11 @@ public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
     }
 
     /**
-     * verifică tokenul de la conectare și atașează utilizatorul autentificat mesajului STOMP
+     * verifica tokenul de la conectare si ataseaza utilizatorul autentificat mesajului STOMP
+     *
+     * @param message mesajul STOMP primit pe canalul WebSocket
+     * @param channel canalul prin care trece mesajul inainte sa ajunga la handler
+     * @return mesajul primit, completat cu utilizatorul autentificat atunci cand tokenul este valid
      */
     @Override
     public Message<?> preSend(Message<?> message, MessageChannel channel) {
@@ -51,20 +58,24 @@ public class WebSocketAuthChannelInterceptor implements ChannelInterceptor {
     }
 
     /**
-     * păstrează identitatea utilizatorului autentificat pe durata unei sesiuni STOMP
+     * pastreaza identitatea utilizatorului autentificat pe durata unei sesiuni STOMP
      */
     private static class StompPrincipal implements Principal {
         private final String name;
 
         /**
-         * creează identitatea STOMP asociată adresei de e-mail autentificate
+         * creeaza identitatea STOMP asociata adresei de e-mail autentificate
+         *
+         * @param name adresa de e-mail folosita ca nume al utilizatorului in sesiunea WebSocket
          */
         private StompPrincipal(String name) {
             this.name = name;
         }
 
         /**
-         * oferă acces la numele din această înregistrare
+         * ofera acces la numele din aceasta inregistrare
+         *
+         * @return adresa de e-mail asociata sesiunii STOMP
          */
         @Override
         public String getName() {

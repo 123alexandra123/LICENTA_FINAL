@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 /**
- * reprezintă contul unui utilizator și informațiile sale de profil
+ * reprezinta contul unui utilizator si informatiile sale de profil
  */
 @Entity
 @Table(name = "users")
@@ -60,12 +60,17 @@ public class User {
     private LocalDateTime resetPasswordTokenExpiry;
 
     /**
-     * construiește o instanță de User și inițializează datele de care aceasta are nevoie
+     * construieste un cont gol folosit de JPA la citirea datelor din baza de date
      */
     public User() {}
 
     /**
-     * construiește o instanță de User și inițializează datele de care aceasta are nevoie
+     * construieste un cont cu datele principale de autentificare
+     *
+     * @param username numele de utilizator al contului
+     * @param email adresa de e-mail a contului
+     * @param password parola contului, de obicei deja criptata inainte de salvare
+     * @param role rolul utilizatorului in aplicatie
      */
     public User(String username, String email, String password, String role) {
         this.username = username;
@@ -75,189 +80,241 @@ public class User {
     }
 
     /**
-     * oferă acces la identificatorul din această înregistrare
+     * ofera acces la identificatorul utilizatorului
+     *
+     * @return identificatorul utilizatorului
      */
     public Integer getId() {
         return id;
     }
 
     /**
-     * actualizează identificatorul pentru această înregistrare
+     * actualizeaza identificatorul utilizatorului
+     *
+     * @param id identificatorul utilizatorului
      */
     public void setId(Integer id) {
         this.id = id;
     }
 
     /**
-     * oferă acces la numele de utilizator din această înregistrare
+     * ofera acces la numele de utilizator
+     *
+     * @return username-ul contului
      */
     public String getUsername() {
         return username;
     }
 
     /**
-     * actualizează numele de utilizator pentru această înregistrare
+     * actualizeaza numele de utilizator
+     *
+     * @param username username-ul contului
      */
     public void setUsername(String username) {
         this.username = username;
     }
 
     /**
-     * oferă acces la adresa de e-mail din această înregistrare
+     * ofera acces la adresa de e-mail a contului
+     *
+     * @return adresa de e-mail a utilizatorului
      */
     public String getEmail() {
         return email;
     }
 
     /**
-     * actualizează adresa de e-mail pentru această înregistrare
+     * actualizeaza adresa de e-mail a contului
+     *
+     * @param email adresa de e-mail a utilizatorului
      */
     public void setEmail(String email) {
         this.email = email;
     }
 
     /**
-     * oferă acces la parola din această înregistrare
+     * ofera acces la parola salvata pentru cont
+     *
+     * @return parola contului, de regula in forma criptata
      */
     public String getPassword() {
         return password;
     }
 
     /**
-     * actualizează parola pentru această înregistrare
+     * actualizeaza parola salvata pentru cont
+     *
+     * @param password parola contului, de regula in forma criptata
      */
     public void setPassword(String password) {
         this.password = password;
     }
 
     /**
-     * oferă acces la rolul din această înregistrare
+     * ofera acces la rolul utilizatorului
+     *
+     * @return rolul utilizatorului in aplicatie
      */
     public String getRole() {
         return role;
     }
 
     /**
-     * actualizează rolul pentru această înregistrare
+     * actualizeaza rolul utilizatorului
+     *
+     * @param role rolul utilizatorului in aplicatie
      */
     public void setRole(String role) {
         this.role = role;
     }
 
     /**
-     * oferă acces la data creării din această înregistrare
+     * ofera acces la data crearii contului
+     *
+     * @return data la care a fost creat contul
      */
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
     /**
-     * actualizează data creării pentru această înregistrare
+     * actualizeaza data crearii contului
+     *
+     * @param createdAt data la care a fost creat contul
      */
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
 
     /**
-     * oferă acces la prenumele din această înregistrare
+     * ofera acces la prenumele utilizatorului
+     *
+     * @return prenumele utilizatorului
      */
     public String getFirstName() {
         return firstName;
     }
 
     /**
-     * actualizează prenumele pentru această înregistrare
+     * actualizeaza prenumele utilizatorului
+     *
+     * @param firstName prenumele utilizatorului
      */
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
 
     /**
-     * oferă acces la numele de familie din această înregistrare
+     * ofera acces la numele de familie al utilizatorului
+     *
+     * @return numele de familie al utilizatorului
      */
     public String getLastName() {
         return lastName;
     }
 
     /**
-     * actualizează numele de familie pentru această înregistrare
+     * actualizeaza numele de familie al utilizatorului
+     *
+     * @param lastName numele de familie al utilizatorului
      */
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
     /**
-     * oferă acces la numărul de telefon din această înregistrare
+     * ofera acces la numarul de telefon al utilizatorului
+     *
+     * @return numarul de telefon al utilizatorului
      */
     public String getPhone() {
         return phone;
     }
 
     /**
-     * actualizează numărul de telefon pentru această înregistrare
+     * actualizeaza numarul de telefon al utilizatorului
+     *
+     * @param phone numarul de telefon al utilizatorului
      */
     public void setPhone(String phone) {
         this.phone = phone;
     }
 
     /**
-     * oferă acces la adresa din această înregistrare
+     * ofera acces la adresa utilizatorului
+     *
+     * @return adresa utilizatorului
      */
     public String getAddress() {
         return address;
     }
 
     /**
-     * actualizează adresa pentru această înregistrare
+     * actualizeaza adresa utilizatorului
+     *
+     * @param address adresa utilizatorului
      */
     public void setAddress(String address) {
         this.address = address;
     }
 
     /**
-     * oferă acces la orașul din această înregistrare
+     * ofera acces la orasul utilizatorului
+     *
+     * @return orasul utilizatorului
      */
     public String getCity() {
         return city;
     }
 
     /**
-     * actualizează orașul pentru această înregistrare
+     * actualizeaza orasul utilizatorului
+     *
+     * @param city orasul utilizatorului
      */
     public void setCity(String city) {
         this.city = city;
     }
 
     /**
-     * oferă acces la țara din această înregistrare
+     * ofera acces la tara utilizatorului
+     *
+     * @return tara utilizatorului
      */
     public String getCountry() {
         return country;
     }
 
     /**
-     * actualizează țara pentru această înregistrare
+     * actualizeaza tara utilizatorului
+     *
+     * @param country tara utilizatorului
      */
     public void setCountry(String country) {
         this.country = country;
     }
 
     /**
-     * oferă acces la adresa fotografiei de profil din această înregistrare
+     * ofera acces la adresa fotografiei de profil
+     *
+     * @return adresa avatarului, normalizata inainte de afisare
      */
     public String getAvatar() {
         return normalizeAvatar(avatar);
     }
 
     /**
-     * actualizează adresa fotografiei de profil pentru această înregistrare
+     * actualizeaza adresa fotografiei de profil
+     *
+     * @param avatar adresa avatarului care trebuie salvata
      */
     public void setAvatar(String avatar) {
         this.avatar = normalizeAvatar(avatar);
     }
 
     /**
-     * curăță adresa avatarului înainte ca profilul să fie salvat sau actualizat
+     * curata adresa avatarului inainte ca profilul sa fie salvat sau actualizat
      */
     @PrePersist
     @PreUpdate
@@ -266,7 +323,10 @@ public class User {
     }
 
     /**
-     * elimină valorile goale sau nevalide folosite pentru fotografia de profil
+     * elimina valorile vechi folosite pentru fotografia de profil implicita
+     *
+     * @param avatar adresa avatarului care trebuie verificata
+     * @return adresa avatarului in forma acceptata de aplicatie
      */
     private String normalizeAvatar(String avatar) {
         if (LEGACY_DEFAULT_AVATAR_URL.equals(avatar)) {
@@ -276,28 +336,36 @@ public class User {
     }
 
     /**
-     * oferă acces la tokenul de resetare a parolei din această înregistrare
+     * ofera acces la tokenul de resetare a parolei
+     *
+     * @return tokenul temporar folosit la resetarea parolei
      */
     public String getResetPasswordToken() {
         return resetPasswordToken;
     }
 
     /**
-     * actualizează tokenul de resetare a parolei pentru această înregistrare
+     * actualizeaza tokenul de resetare a parolei
+     *
+     * @param resetPasswordToken tokenul temporar folosit la resetarea parolei
      */
     public void setResetPasswordToken(String resetPasswordToken) {
         this.resetPasswordToken = resetPasswordToken;
     }
 
     /**
-     * oferă acces la data expirării tokenului de resetare din această înregistrare
+     * ofera acces la data expirarii tokenului de resetare
+     *
+     * @return momentul pana la care tokenul de resetare este valabil
      */
     public LocalDateTime getResetPasswordTokenExpiry() {
         return resetPasswordTokenExpiry;
     }
 
     /**
-     * actualizează data expirării tokenului de resetare pentru această înregistrare
+     * actualizeaza data expirarii tokenului de resetare
+     *
+     * @param resetPasswordTokenExpiry momentul pana la care tokenul de resetare este valabil
      */
     public void setResetPasswordTokenExpiry(LocalDateTime resetPasswordTokenExpiry) {
         this.resetPasswordTokenExpiry = resetPasswordTokenExpiry;

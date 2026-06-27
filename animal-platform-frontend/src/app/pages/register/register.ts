@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService, RegisterRequest } from '../../services/auth.service';
 
-/** gestionează formularul de creare a unui cont nou */
+/** gestioneaza formularul de creare a unui cont nou */
 @Component({
   selector: 'app-register',
   imports: [RouterLink, FormsModule, CommonModule],
@@ -56,7 +56,7 @@ export class Register {
       this.confirmPassword = '';
     }, 200);
   }
-  /** validează formularul și trimite datele către serviciul potrivit */
+  /** valideaza formularul si trimite datele catre serviciul potrivit */
   onSubmit(): void {
     this.registerData.username = this.registerData.username.trim();
     this.registerData.email = this.registerData.email.trim();
@@ -90,7 +90,11 @@ export class Register {
       }
     });
   }
-  /** verifică dacă formularul conține date suficiente pentru trimitere */
+  /**
+   * verifica daca formularul contine date suficiente pentru trimitere
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   isFormValid(): boolean {
     if (!this.registerData.username || !this.registerData.email ||
         !this.registerData.password || !this.confirmPassword ||
@@ -117,20 +121,29 @@ export class Register {
 
     return true;
   }
-  /** verifică formatul de bază al unei adrese de e-mail */
+  /**
+   * verifica formatul de baza al unei adrese de e-mail
+   *
+   * @param email adresa de e-mail care trebuie verificata
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   isValidEmail(email: string): boolean {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   }
-  /** schimbă vizibilitatea câmpului de parolă */
+  /** schimba vizibilitatea campului de parola */
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
-  /** schimbă vizibilitatea confirmării parolei */
+  /** schimba vizibilitatea confirmarii parolei */
   toggleConfirmPasswordVisibility(): void {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
-  /** întoarce valoarea calculată pentru get role info */
+  /**
+   * intoarce valoarea calculata pentru get role info
+   *
+   * @param roleValue valoarea rolului selectat in formular
+   */
   getRoleInfo(roleValue: string) {
     return this.availableRoles.find(role => role.value === roleValue);
   }

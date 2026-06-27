@@ -5,7 +5,7 @@ import { Component, HostListener, effect } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UiDialogService } from '../../services/ui-dialog.service';
 
-/** afișează dialogurile comune pentru alertă, confirmare și prompt */
+/** afiseaza dialogurile comune pentru alerta, confirmare si prompt */
 @Component({
   selector: 'app-ui-dialog',
   standalone: true,
@@ -15,7 +15,11 @@ import { UiDialogService } from '../../services/ui-dialog.service';
 })
 export class UiDialogComponent {
   promptValue = '';
-  /** primește serviciile de care componenta are nevoie */
+  /**
+   * primeste serviciile de care componenta are nevoie
+   *
+   * @param dialogService serviciul folosit pentru afisarea dialogului in interfata
+   */
   constructor(public dialogService: UiDialogService) {
     effect(() => {
       const currentDialog = this.dialogService.dialog();
@@ -28,7 +32,7 @@ export class UiDialogComponent {
   get dialog() {
     return this.dialogService.dialog();
   }
-  /** tratează evenimentul on backdrop click */
+  /** trateaza evenimentul on backdrop click */
   onBackdropClick(): void {
     const currentDialog = this.dialog;
     if (!currentDialog) {
@@ -42,7 +46,7 @@ export class UiDialogComponent {
 
     this.dialogService.close(null);
   }
-  /** tratează evenimentul on confirm */
+  /** trateaza evenimentul on confirm */
   onConfirm(): void {
     const currentDialog = this.dialog;
     if (!currentDialog) {
@@ -56,13 +60,13 @@ export class UiDialogComponent {
 
     this.dialogService.close(true);
   }
-  /** tratează evenimentul on cancel */
+  /** trateaza evenimentul on cancel */
   onCancel(): void {
     this.dialogService.close(null);
   }
 
   @HostListener('document:keydown.escape')
-  /** tratează evenimentul on escape pressed */
+  /** trateaza evenimentul on escape pressed */
   onEscapePressed(): void {
     const currentDialog = this.dialog;
     if (!currentDialog) {

@@ -9,7 +9,7 @@ import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
 
 /**
- * configurează brokerul de mesaje, endpoint-ul STOMP și filtrarea conexiunilor WebSocket
+ * configureaza brokerul de mesaje, endpoint-ul STOMP si filtrarea conexiunilor WebSocket
  */
 @Configuration
 @EnableWebSocketMessageBroker
@@ -21,14 +21,18 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     private String[] allowedOriginPatterns;
 
     /**
-     * construiește o instanță de WebSocketConfig și inițializează datele de care aceasta are nevoie
+     * construieste configuratia WebSocket si primeste verificarea de autentificare folosita pentru mesajele primite
+     *
+     * @param webSocketAuthChannelInterceptor verificarea care controleaza mesajele trimise de clienti prin WebSocket
      */
     public WebSocketConfig(WebSocketAuthChannelInterceptor webSocketAuthChannelInterceptor) {
         this.webSocketAuthChannelInterceptor = webSocketAuthChannelInterceptor;
     }
 
     /**
-     * configurează adresele pentru mesajele WebSocket: /app pentru cereri către backend, /topic și /queue pentru răspunsuri către frontend, iar /user pentru mesaje trimise unui utilizator anume
+     * configureaza adresele folosite de mesajele WebSocket: /app pentru cereri catre backend, /topic si /queue pentru raspunsuri catre frontend, iar /user pentru mesaje catre un utilizator anume
+     *
+     * @param config obiectul Spring in care se seteaza prefixele si brokerul de mesaje STOMP
      */
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
@@ -44,7 +48,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     }
 
     /**
-     * înregistrează endpoint-ul prin care clienții deschid conexiunea WebSocket
+     * inregistreaza endpoint-ul prin care frontend-ul deschide conexiunea WebSocket
+     *
+     * @param registry obiectul Spring in care se adauga adresa publica a conexiunii WebSocket
      */
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
@@ -56,7 +62,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     }
 
     /**
-     * verifică mesajele WebSocket primite de la frontend și acceptă doar utilizatorii autentificați
+     * ataseaza verificarea de autentificare pentru mesajele WebSocket primite de la frontend
+     *
+     * @param registration configuratia canalului pe care intra mesajele de la clienti
      */
     @Override
     public void configureClientInboundChannel(ChannelRegistration registration) {

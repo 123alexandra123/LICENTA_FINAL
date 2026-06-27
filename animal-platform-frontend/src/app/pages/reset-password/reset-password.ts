@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
-/** gestionează alegerea parolei noi pe baza tokenului de resetare */
+/** gestioneaza alegerea parolei noi pe baza tokenului de resetare */
 @Component({
   selector: 'app-reset-password',
   standalone: true,
@@ -28,12 +28,12 @@ export class ResetPasswordComponent implements OnInit {
     private router: Router,
     private authService: AuthService
   ) {}
-  /** inițializează datele și abonările necesare componentei */
+  /** initializeaza datele si abonarile necesare componentei */
   ngOnInit(): void {
     this.token = this.route.snapshot.queryParamMap.get('token') || '';
     this.tokenMissing = !this.token;
   }
-  /** validează formularul și trimite datele către serviciul potrivit */
+  /** valideaza formularul si trimite datele catre serviciul potrivit */
   onSubmit(): void {
     if (this.tokenMissing) {
       this.errorMessage = 'Reset token is missing from URL.';

@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * generează și validează tokenurile JWT folosite pentru autentificarea cererilor
+ * genereaza si valideaza tokenurile JWT folosite pentru autentificarea cererilor
  */
 @Component
 public class JwtUtil {
@@ -26,14 +26,19 @@ public class JwtUtil {
     private long expirationTime;
 
     /**
-     * construiește cheia criptografică folosită la semnarea tokenurilor
+     * construieste cheia criptografica folosita la semnarea si verificarea tokenurilor jwt
+     *
+     * @return cheia obtinuta din secretul configurat pentru aplicatie
      */
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
     /**
-     * generează un token JWT semnat pentru utilizatorul indicat
+     * genereaza un token jwt semnat pentru utilizatorul autentificat
+     *
+     * @param username numele utilizatorului pentru care se creeaza tokenul
+     * @return tokenul jwt folosit ulterior pentru autentificarea cererilor catre backend
      */
     public String generateToken(String username) {
         Map<String, Object> claims = new HashMap<>();
@@ -47,14 +52,20 @@ public class JwtUtil {
     }
 
     /**
-     * extrage identitatea utilizatorului dintr-un token JWT
+     * extrage numele utilizatorului salvat in interiorul tokenului jwt
+     *
+     * @param token tokenul jwt primit de la client
+     * @return numele utilizatorului pentru care a fost generat tokenul
      */
     public String extractUsername(String token) {
         return extractAllClaims(token).getSubject();
     }
 
     /**
-     * citește informațiile incluse în token după verificarea semnăturii
+     * citeste informatiile din token doar dupa ce semnatura lui a fost verificata
+     *
+     * @param token tokenul jwt care trebuie citit si verificat
+     * @return informatiile interne ale tokenului, precum utilizatorul si data expirarii
      */
     private Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
@@ -65,7 +76,11 @@ public class JwtUtil {
     }
 
     /**
-     * verifică dacă tokenul aparține utilizatorului și nu a expirat
+     * verifica daca tokenul apartine utilizatorului indicat si este inca valabil
+     *
+     * @param token tokenul jwt trimis de client
+     * @param username numele utilizatorului cu care se compara tokenul
+     * @return true daca tokenul apartine utilizatorului si nu a expirat, altfel false
      */
     public Boolean validateToken(String token, String username) {
         final String extractedUsername = extractUsername(token);
@@ -73,7 +88,10 @@ public class JwtUtil {
     }
 
     /**
-     * verifică dacă perioada de valabilitate a tokenului s-a încheiat
+     * verifica daca data de expirare din token este mai veche decat momentul curent
+     *
+     * @param token tokenul jwt pentru care se verifica expirarea
+     * @return true daca tokenul a expirat, altfel false
      */
     private Boolean isTokenExpired(String token) {
         return extractAllClaims(token).getExpiration().before(new Date());

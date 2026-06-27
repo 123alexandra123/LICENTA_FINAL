@@ -6,24 +6,45 @@ import { Observable } from 'rxjs';
 import { Animal } from '../models/animal.model';
 import { API_BASE_URL } from '../config/api.config';
 
-/** apelează endpoint-urile pentru catalogul și administrarea animalelor */
+/** apeleaza endpoint-urile pentru catalogul si administrarea animalelor */
 @Injectable({
   providedIn: 'root'
 })
 export class AnimalService {
   private apiUrl = `${API_BASE_URL}/animals`;
 
+  /**
+   * pregateste serviciul care trimite cereri HTTP catre endpoint-urile pentru animale
+   *
+   * @param http clientul Angular folosit pentru comunicarea cu backend-ul
+   */
   constructor(private http: HttpClient) { }
-  /** întoarce valoarea calculată pentru get all animals */
+
+  /**
+   * cere de la backend lista completa a animalelor
+   *
+   * @return un observable care va contine animalele primite de la backend
+   */
   getAllAnimals(): Observable<Animal[]> {
     return this.http.get<Animal[]>(this.apiUrl);
   }
-  /** întoarce valoarea calculată pentru get distinct species */
+
+  /**
+   * cere de la backend speciile existente in catalog
+   *
+   * @return un observable cu lista speciilor disponibile pentru filtrare
+   */
   getDistinctSpecies(): Observable<string[]> {
     return this.http.get<string[]>(`${this.apiUrl}/species`);
   }
 
 
+  /**
+   * trimite filtrele selectate in interfata si cere animalele care le respecta
+   *
+   * @param filters valorile alese de utilizator pentru specie, status, varsta, gen sau text de cautare
+   * @return un observable cu lista animalelor filtrate de backend
+   */
   getFilteredAnimals(filters: {
     species?: string;
     status?: string;
@@ -42,39 +63,94 @@ export class AnimalService {
 
     return this.http.get<Animal[]>(this.apiUrl, { params });
   }
-  /** întoarce valoarea calculată pentru get animal by id */
+
+  /**
+   * cere detaliile unui animal dupa identificatorul lui
+   *
+   * @param id identificatorul animalului selectat
+   * @return un observable cu datele animalului gasit
+   */
   getAnimalById(id: number): Observable<Animal> {
     return this.http.get<Animal>(`${this.apiUrl}/${id}`);
   }
-  /** întoarce valoarea calculată pentru get available animals */
+
+  /**
+   * cere animalele care pot fi adoptate in acel moment
+   *
+   * @return un observable cu animalele disponibile pentru adoptie
+   */
   getAvailableAnimals(): Observable<Animal[]> {
     return this.http.get<Animal[]>(`${this.apiUrl}/available`);
   }
-  /** întoarce valoarea calculată pentru get animals by species */
+
+  /**
+   * cere animalele care apartin unei anumite specii
+   *
+   * @param species specia aleasa pentru filtrare
+   * @return un observable cu animalele din specia indicata
+   */
   getAnimalsBySpecies(species: string): Observable<Animal[]> {
     return this.http.get<Animal[]>(`${this.apiUrl}/species/${encodeURIComponent(species.trim())}`);
   }
-  /** întoarce valoarea calculată pentru get animals by status */
+
+  /**
+   * cere animalele care au un anumit status
+   *
+   * @param status statusul dupa care se face filtrarea
+   * @return un observable cu animalele care au statusul primit
+   */
   getAnimalsByStatus(status: string): Observable<Animal[]> {
     return this.http.get<Animal[]>(`${this.apiUrl}/status/${status}`);
   }
-  /** creează înregistrarea pentru create animal */
+
+  /**
+   * trimite catre backend datele unui animal nou
+   *
+   * @param animal datele completate in formularul de adaugare
+   * @return un observable cu animalul salvat de backend
+   */
   createAnimal(animal: Animal): Observable<Animal> {
     return this.http.post<Animal>(this.apiUrl, animal);
   }
-  /** actualizează datele pentru update animal */
+
+  /**
+   * trimite catre backend modificarile facute pentru un animal existent
+   *
+   * @param id identificatorul animalului care trebuie actualizat
+   * @param animal noile date ale animalului
+   * @return un observable cu animalul actualizat
+   */
   updateAnimal(id: number, animal: Animal): Observable<Animal> {
     return this.http.put<Animal>(`${this.apiUrl}/${id}`, animal);
   }
-  /** actualizează datele pentru update animal status */
+
+  /**
+   * schimba statusul unui animal, de exemplu disponibil, adoptat sau in tratament
+   *
+   * @param id identificatorul animalului pentru care se schimba statusul
+   * @param status noul status ales pentru animal
+   * @return un observable cu animalul dupa schimbarea statusului
+   */
   updateAnimalStatus(id: number, status: string): Observable<Animal> {
     return this.http.patch<Animal>(`${this.apiUrl}/${id}/status`, status);
   }
-  /** șterge animalul după confirmarea utilizatorului */
+
+  /**
+   * cere backend-ului sa stearga animalul indicat
+   *
+   * @param id identificatorul animalului care trebuie sters
+   * @return un observable fara continut, folosit doar pentru confirmarea stergerii
+   */
   deleteAnimal(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
-  /** gestionează pasul upload animal image din fluxul componentei */
+
+  /**
+   * incarca imaginea aleasa pentru un animal si o trimite ca formular multipart
+   *
+   * @param file fisierul imagine selectat de utilizator
+   * @return un observable cu adresa imaginii salvate de backend
+   */
   uploadAnimalImage(file: File): Observable<any> {
     const formData = new FormData();
     formData.append('file', file);

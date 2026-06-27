@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, timeout } from 'rxjs';
 import { API_BASE_URL } from '../config/api.config';
-/** descrie un mesaj de chat folosit în conversații */
+/** descrie un mesaj de chat folosit in conversatii */
 export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
@@ -22,7 +22,7 @@ export interface FormattedDiagnosis {
   recommendedInvestigations: string[];
   initialManagement: string[];
 }
-/** descrie cererea trimisă către chatul veterinar */
+/** descrie cererea trimisa catre chatul veterinar */
 export interface VetChatRequest {
   messages: ChatMessage[];
   animalName: string;
@@ -30,7 +30,7 @@ export interface VetChatRequest {
   runML?: boolean;
   language?: 'ro' | 'en';
 }
-/** descrie răspunsul întors de chatul veterinar */
+/** descrie raspunsul intors de chatul veterinar */
 export interface VetChatResponse {
   reply: string;
   formattedDiagnosis?: FormattedDiagnosis;
@@ -38,7 +38,7 @@ export interface VetChatResponse {
   apiVersion?: string;
 }
 
-/** apelează serviciul de chat veterinar asistat de ai */
+/** apeleaza serviciul de chat veterinar asistat de ai */
 @Injectable({
   providedIn: 'root'
 })
@@ -47,12 +47,28 @@ export class VetChatService {
   private readonly healthUrl = `${API_BASE_URL}/ai/vet-chat/health`;
   private readonly chatTimeoutMs = 600000;
 
+  /**
+   * pregateste serviciul care comunica cu asistentul veterinar conversational
+   *
+   * @param http clientul Angular folosit pentru cererile catre backend
+   */
   constructor(private http: HttpClient) {}
-  /** trimite mesajul către serviciul de chat veterinar */
+
+  /**
+   * trimite istoricul conversatiei catre asistentul veterinar
+   *
+   * @param req mesajele conversatiei si datele animalului pentru care se cere consultarea
+   * @return un observable cu raspunsul asistentului si, cand exista suficiente date, diagnosticul formatat
+   */
   chat(req: VetChatRequest): Observable<VetChatResponse> {
     return this.http.post<VetChatResponse>(this.apiUrl, req).pipe(timeout(this.chatTimeoutMs));
   }
-  /** verifică starea serviciului extern */
+
+  /**
+   * verifica daca serviciul de chat veterinar este disponibil
+   *
+   * @return un observable cu starea serviciului si a modelelor folosite
+   */
   checkHealth(): Observable<any> {
     return this.http.get<any>(this.healthUrl).pipe(timeout(7000));
   }

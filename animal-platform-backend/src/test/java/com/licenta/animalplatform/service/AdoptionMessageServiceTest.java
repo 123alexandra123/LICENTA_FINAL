@@ -20,7 +20,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
- * verifică operațiile serviciului care gestionează mesajele unei adopții
+ * verifica operatiile serviciului care gestioneaza mesajele unei adoptii
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AdoptionMessageService Unit Tests")
@@ -36,7 +36,7 @@ class AdoptionMessageServiceTest {
     private AdoptionMessage msg2;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -59,7 +59,7 @@ class AdoptionMessageServiceTest {
 
 
     /**
-     * verifică metoda {@code sendMessage} atunci când mesajul este salvat
+     * verifica metoda {@code sendMessage} atunci cand mesajul este salvat
      */
     @Test
     @DisplayName("sendMessage - salveaza mesajul")
@@ -75,7 +75,7 @@ class AdoptionMessageServiceTest {
 
 
     /**
-     * verifică metoda {@code getMessagesByAdoption} atunci când mesajele sunt întoarse în ordinea corectă
+     * verifica metoda {@code getMessagesByAdoption} atunci cand mesajele sunt intoarse in ordinea corecta
      */
     @Test
     @DisplayName("getMessagesByAdoption - returneaza mesajele in ordine cronologica")
@@ -90,7 +90,7 @@ class AdoptionMessageServiceTest {
     }
 
     /**
-     * verifică metoda {@code getMessagesByAdoption} atunci când nu există mesaje și rezultatul rămâne gol
+     * verifica metoda {@code getMessagesByAdoption} atunci cand nu exista mesaje si rezultatul ramane gol
      */
     @Test
     @DisplayName("getMessagesByAdoption - adoptie fara mesaje returneaza lista goala")
@@ -104,7 +104,7 @@ class AdoptionMessageServiceTest {
 
 
     /**
-     * verifică metoda {@code getMessagesBySender} atunci când mesajele potrivite sunt întoarse
+     * verifica metoda {@code getMessagesBySender} atunci cand mesajele potrivite sunt intoarse
      */
     @Test
     @DisplayName("getMessagesBySender - filtreaza dupa senderId")
@@ -120,7 +120,7 @@ class AdoptionMessageServiceTest {
 
 
     /**
-     * verifică metoda {@code getMessageById} atunci când mesajul există
+     * verifica metoda {@code getMessageById} atunci cand mesajul exista
      */
     @Test
     @DisplayName("getMessageById - gaseste mesajul")
@@ -134,7 +134,7 @@ class AdoptionMessageServiceTest {
     }
 
     /**
-     * verifică metoda {@code getMessageById} atunci când mesajul nu există
+     * verifica metoda {@code getMessageById} atunci cand mesajul nu exista
      */
     @Test
     @DisplayName("getMessageById - ID inexistent returneaza empty")
@@ -148,7 +148,7 @@ class AdoptionMessageServiceTest {
 
 
     /**
-     * verifică metoda {@code markAsRead} atunci când mesajul există și este marcat drept citit
+     * verifica metoda {@code markAsRead} atunci cand mesajul exista si este marcat drept citit
      */
     @Test
     @DisplayName("markAsRead - marcheaza mesajul ca citit")
@@ -163,7 +163,7 @@ class AdoptionMessageServiceTest {
     }
 
     /**
-     * verifică metoda {@code markAsRead} atunci când mesajul nu există, fără a produce o excepție inutilă
+     * verifica metoda {@code markAsRead} atunci cand mesajul nu exista, fara a produce o exceptie inutila
      */
     @Test
     @DisplayName("markAsRead - ID inexistent nu arunca exceptie")
@@ -177,7 +177,7 @@ class AdoptionMessageServiceTest {
 
 
     /**
-     * verifică metoda {@code markAllAsRead} atunci când toate mesajele sunt marcate drept citite
+     * verifica metoda {@code markAllAsRead} atunci cand toate mesajele sunt marcate drept citite
      */
     @Test
     @DisplayName("markAllAsRead - marcheaza toate mesajele adoptiei ca citite")
@@ -193,7 +193,7 @@ class AdoptionMessageServiceTest {
     }
 
     /**
-     * verifică metoda {@code markAllAsRead} atunci când toate mesajele au deja starea de citire
+     * verifica metoda {@code markAllAsRead} atunci cand toate mesajele au deja starea de citire
      */
     @Test
     @DisplayName("markAllAsRead - dupa apel toate mesajele sunt citite")

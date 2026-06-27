@@ -1,35 +1,43 @@
 package com.licenta.animalplatform.dto;
 
 /**
- * conține tokenul de recuperare și parola nouă aleasă de utilizator
+ * contine tokenul de recuperare si parola noua aleasa de utilizator
  */
 public class ResetPasswordRequest {
     private String token;
     private String newPassword;
 
     /**
-     * oferă acces la tokenul din această înregistrare
+     * ofera acces la tokenul primit pentru resetarea parolei
+     *
+     * @return tokenul de resetare primit din link
      */
     public String getToken() {
         return token;
     }
 
     /**
-     * actualizează tokenul pentru această înregistrare
+     * actualizeaza tokenul primit pentru resetarea parolei
+     *
+     * @param token tokenul de resetare trimis din formular
      */
     public void setToken(String token) {
         this.token = token;
     }
 
     /**
-     * oferă acces la parola nouă din această înregistrare
+     * ofera acces la parola noua aleasa de utilizator
+     *
+     * @return parola noua care va fi salvata dupa validarea tokenului
      */
     public String getNewPassword() {
         return newPassword;
     }
 
     /**
-     * actualizează parola nouă pentru această înregistrare
+     * actualizeaza parola noua aleasa de utilizator
+     *
+     * @param newPassword parola noua trimisa din formular
      */
     public void setNewPassword(String newPassword) {
         this.newPassword = newPassword;

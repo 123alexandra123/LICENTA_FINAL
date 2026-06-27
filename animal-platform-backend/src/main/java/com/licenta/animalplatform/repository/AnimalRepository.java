@@ -8,18 +8,23 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 /**
- * asigură accesul la animalele salvate și la căutările folosite în catalog
+ * asigura accesul la animalele salvate si la cautarile folosite in catalog
  */
 @Repository
 public interface AnimalRepository extends JpaRepository<Animal, Long> {
 
     /**
-     * filtrează animalele după specie
+     * filtreaza animalele dupa specie
+     *
+     * @param species specia dupa care se cauta animalele
+     * @return lista animalelor care au specia indicata
      */
     List<Animal> findBySpecies(String species);
 
     /**
-     * încarcă o singură dată fiecare specie prezentă în catalog
+     * incarca o singura data fiecare specie prezenta in catalog
+     *
+     * @return lista speciilor existente, fara valori duplicate
      */
     @Query("""
             select distinct a.species
@@ -29,17 +34,26 @@ public interface AnimalRepository extends JpaRepository<Animal, Long> {
     List<String> findDistinctSpecies();
 
     /**
-     * filtrează înregistrările după starea lor curentă
+     * filtreaza inregistrarile dupa starea lor curenta
+     *
+     * @param status statusul dupa care se cauta animalele
+     * @return lista animalelor care au statusul indicat
      */
     List<Animal> findByStatus(String status);
 
     /**
-     * filtrează animalele după sex
+     * filtreaza animalele dupa sex
+     *
+     * @param gender genul dupa care se cauta animalele
+     * @return lista animalelor care au genul indicat
      */
     List<Animal> findByGender(String gender);
 
     /**
-     * încarcă animalele cu starea indicată, începând cu cea mai recentă sosire
+     * incarca animalele cu starea indicata, incepand cu cea mai recenta sosire
+     *
+     * @param status statusul dupa care se filtreaza animalele
+     * @return lista animalelor cu statusul indicat, ordonata dupa data sosirii
      */
     List<Animal> findByStatusOrderByDateArrivedDesc(String status);
 }

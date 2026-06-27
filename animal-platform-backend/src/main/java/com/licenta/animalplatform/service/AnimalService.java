@@ -11,7 +11,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * conține regulile de administrare a animalelor și sincronizează schimbările de status cu adopțiile existente
+ * contine regulile de administrare a animalelor si sincronizeaza schimbarile de status cu adoptiile existente
  */
 @Service
 public class AnimalService {
@@ -31,7 +31,10 @@ public class AnimalService {
     private AnimalRepository animalRepository;
 
     /**
-     * transformă variantele de status într-o valoare unică, folosită consecvent în aplicație
+     * transforma variantele de status intr-o valoare unica, folosita consecvent in aplicatie
+     *
+     * @param status statusul primit din formular sau din baza de date
+     * @return statusul standard acceptat de aplicatie
      */
     private String normalizeStatus(String status) {
         if (status == null) {
@@ -55,7 +58,10 @@ public class AnimalService {
     }
 
     /**
-     * curăță denumirea speciei înainte de salvare sau filtrare
+     * curata denumirea speciei inainte de salvare sau filtrare
+     *
+     * @param species denumirea speciei introdusa sau citita din baza de date
+     * @return denumirea speciei intr-o forma uniforma, usor de comparat
      */
     private String normalizeSpecies(String species) {
         if (species == null) {
@@ -91,14 +97,24 @@ public class AnimalService {
     }
 
     /**
-     * întoarce animalele din catalog, aplicând filtrele primite atunci când acestea sunt prezente
+     * intoarce toate animalele salvate in catalog
+     *
+     * @return lista completa a animalelor din baza de date
      */
     public List<Animal> getAllAnimals() {
         return animalRepository.findAll();
     }
 
     /**
-     * aplică filtrele de căutare peste catalogul de animale
+     * aplica filtrele de cautare peste catalogul de animale
+     *
+     * @param species specia dupa care se filtreaza, daca este completata
+     * @param status statusul dupa care se filtreaza, daca este completat
+     * @param ageMin varsta minima acceptata in rezultate
+     * @param ageMax varsta maxima acceptata in rezultate
+     * @param gender genul animalului folosit la filtrare
+     * @param query textul folosit pentru cautarea dupa nume sau rasa
+     * @return lista animalelor care respecta filtrele primite
      */
     public List<Animal> getFilteredAnimals(String species, String status, Integer ageMin, Integer ageMax, String gender, String query) {
         List<Animal> animals = animalRepository.findAll();
@@ -119,14 +135,19 @@ public class AnimalService {
     }
 
     /**
-     * caută animalul după identificator și întoarce datele sale complete
+     * cauta animalul dupa identificator si intoarce datele sale complete
+     *
+     * @param id identificatorul animalului cautat
+     * @return animalul gasit, impachetat in Optional, sau Optional gol daca nu exista
      */
     public Optional<Animal> getAnimalById(Long id) {
         return animalRepository.findById(id);
     }
 
     /**
-     * întoarce animalele care sunt încă disponibile pentru adopție
+     * intoarce animalele care sunt inca disponibile pentru adoptie
+     *
+     * @return lista animalelor cu status disponibil, ordonata de la cele mai recente
      */
     public List<Animal> getAvailableAnimals() {
         return animalRepository.findAll().stream()
@@ -136,7 +157,9 @@ public class AnimalService {
     }
 
     /**
-     * întoarce lista speciilor existente, fără valori duplicate
+     * intoarce lista speciilor existente, fara valori duplicate
+     *
+     * @return lista speciilor normalizate si sortate alfabetic
      */
     public List<String> getDistinctSpecies() {
         return animalRepository.findDistinctSpecies().stream()
@@ -148,7 +171,10 @@ public class AnimalService {
     }
 
     /**
-     * filtrează animalele după specia indicată
+     * filtreaza animalele dupa specia indicata
+     *
+     * @param species specia pentru care se cauta animalele
+     * @return lista animalelor care apartin speciei respective
      */
     public List<Animal> getAnimalsBySpecies(String species) {
         String normalizedSpecies = normalizeSpecies(species);
@@ -159,7 +185,10 @@ public class AnimalService {
     }
 
     /**
-     * filtrează animalele după starea curentă a adopției
+     * filtreaza animalele dupa starea curenta a adoptiei
+     *
+     * @param status statusul pentru care se cauta animalele
+     * @return lista animalelor care au statusul indicat
      */
     public List<Animal> getAnimalsByStatus(String status) {
         String normalizedStatus = normalizeStatus(status);
@@ -169,7 +198,10 @@ public class AnimalService {
     }
 
     /**
-     * validează și salvează un animal nou în catalog
+     * valideaza si salveaza un animal nou in catalog
+     *
+     * @param animal datele animalului care trebuie adaugat
+     * @return animalul salvat in baza de date
      */
     public Animal createAnimal(Animal animal) {
         animal.setSpecies(normalizeSpecies(animal.getSpecies()));
@@ -178,7 +210,11 @@ public class AnimalService {
     }
 
     /**
-     * actualizează datele animalului identificat prin URL
+     * actualizeaza datele animalului identificat prin id
+     *
+     * @param id identificatorul animalului care trebuie actualizat
+     * @param animalDetails noile valori care vor inlocui datele existente
+     * @return animalul actualizat si salvat in baza de date
      */
     public Animal updateAnimal(Long id, Animal animalDetails) {
         Animal animal = animalRepository.findById(id)
@@ -201,7 +237,9 @@ public class AnimalService {
     }
 
     /**
-     * șterge animalul și curăță informațiile dependente care nu mai sunt necesare
+     * sterge animalul indicat din baza de date
+     *
+     * @param id identificatorul animalului care trebuie sters
      */
     public void deleteAnimal(Long id) {
         Animal animal = animalRepository.findById(id)
@@ -210,7 +248,11 @@ public class AnimalService {
     }
 
     /**
-     * schimbă starea adopției pentru animalul indicat
+     * schimba starea adoptiei pentru animalul indicat
+     *
+     * @param id identificatorul animalului pentru care se schimba statusul
+     * @param status noul status primit din cerere
+     * @return animalul salvat dupa actualizarea statusului
      */
     public Animal updateAnimalStatus(Long id, String status) {
         Animal animal = animalRepository.findById(id)
@@ -220,7 +262,9 @@ public class AnimalService {
     }
 
     /**
-     * parcurge animalele salvate și aduce toate statusurile la forma folosită în prezent de aplicație
+     * parcurge animalele salvate si aduce toate statusurile la forma folosita in prezent de aplicatie
+     *
+     * @return numarul animalelor pentru care statusul a fost modificat
      */
     @Transactional
     public int normalizeAllStatusesInDatabase() {

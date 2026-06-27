@@ -21,7 +21,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
- * verifică regulile de creare, citire, actualizare și ștergere a cererilor de adopție
+ * verifica regulile de creare, citire, actualizare si stergere a cererilor de adoptie
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("AdoptionService Unit Tests")
@@ -38,7 +38,7 @@ class AdoptionServiceTest {
     private Adoption rejectedAdoption;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -68,7 +68,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code createAdoptionRequest} atunci când cererea de adopție este salvată
+     * verifica metoda {@code createAdoptionRequest} atunci cand cererea de adoptie este salvata
      */
     @Test
     @DisplayName("createAdoptionRequest - salveaza cererea de adoptie")
@@ -85,7 +85,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code getAllAdoptions} atunci când sunt întoarse toate cererile de adopție
+     * verifica metoda {@code getAllAdoptions} atunci cand sunt intoarse toate cererile de adoptie
      */
     @Test
     @DisplayName("getAllAdoptions - returneaza toate cererile")
@@ -98,7 +98,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAllAdoptions} atunci când repository-ul nu conține înregistrări
+     * verifica metoda {@code getAllAdoptions} atunci cand repository-ul nu contine inregistrari
      */
     @Test
     @DisplayName("getAllAdoptions - lista goala")
@@ -112,7 +112,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code getAdoptionsByAnimal} atunci când sunt întoarse numai cererile potrivite
+     * verifica metoda {@code getAdoptionsByAnimal} atunci cand sunt intoarse numai cererile potrivite
      */
     @Test
     @DisplayName("getAdoptionsByAnimal - filtreaza dupa animalId")
@@ -127,7 +127,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code getAdoptionsByUser} atunci când sunt întoarse numai cererile potrivite
+     * verifica metoda {@code getAdoptionsByUser} atunci cand sunt intoarse numai cererile potrivite
      */
     @Test
     @DisplayName("getAdoptionsByUser - filtreaza dupa userId")
@@ -142,7 +142,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code getAdoptionsByStatus} atunci când filtrul solicitat este PENDING
+     * verifica metoda {@code getAdoptionsByStatus} atunci cand filtrul solicitat este PENDING
      */
     @Test
     @DisplayName("getAdoptionsByStatus - returneaza cereri PENDING")
@@ -156,7 +156,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAdoptionsByStatus} atunci când filtrul solicitat este APPROVED
+     * verifica metoda {@code getAdoptionsByStatus} atunci cand filtrul solicitat este APPROVED
      */
     @Test
     @DisplayName("getAdoptionsByStatus - returneaza cereri APPROVED")
@@ -170,7 +170,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAdoptionsByStatus} atunci când filtrul solicitat este REJECTED
+     * verifica metoda {@code getAdoptionsByStatus} atunci cand filtrul solicitat este REJECTED
      */
     @Test
     @DisplayName("getAdoptionsByStatus - returneaza cereri REJECTED")
@@ -185,7 +185,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code getAdoptionById} atunci când cererea există și este întoarsă
+     * verifica metoda {@code getAdoptionById} atunci cand cererea exista si este intoarsa
      */
     @Test
     @DisplayName("getAdoptionById - gaseste cererea")
@@ -199,7 +199,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code getAdoptionById} atunci când înregistrarea nu există și rezultatul este gol
+     * verifica metoda {@code getAdoptionById} atunci cand inregistrarea nu exista si rezultatul este gol
      */
     @Test
     @DisplayName("getAdoptionById - ID inexistent returneaza empty")
@@ -213,7 +213,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code updateAdoptionStatus} atunci când cererea este aprobată și starea ei se actualizează
+     * verifica metoda {@code updateAdoptionStatus} atunci cand cererea este aprobata si starea ei se actualizeaza
      */
     @Test
     @DisplayName("updateAdoptionStatus - aproba cererea de adoptie")
@@ -229,7 +229,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code updateAdoptionStatus} atunci când cererea este respinsă și starea ei se actualizează
+     * verifica metoda {@code updateAdoptionStatus} atunci cand cererea este respinsa si starea ei se actualizeaza
      */
     @Test
     @DisplayName("updateAdoptionStatus - respinge cererea de adoptie")
@@ -244,7 +244,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code updateAdoptionStatus} atunci când data răspunsului este completată automat
+     * verifica metoda {@code updateAdoptionStatus} atunci cand data raspunsului este completata automat
      */
     @Test
     @DisplayName("updateAdoptionStatus - data raspunsului setata automat")
@@ -259,7 +259,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code updateAdoptionStatus} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     * verifica metoda {@code updateAdoptionStatus} atunci cand inregistrarea nu exista si este aruncata exceptia asteptata
      */
     @Test
     @DisplayName("updateAdoptionStatus - ID inexistent arunca exceptie")
@@ -272,7 +272,7 @@ class AdoptionServiceTest {
 
 
     /**
-     * verifică metoda {@code deleteAdoption} atunci când identificatorul există și înregistrarea este ștearsă
+     * verifica metoda {@code deleteAdoption} atunci cand identificatorul exista si inregistrarea este stearsa
      */
     @Test
     @DisplayName("deleteAdoption - sterge cererea")
@@ -286,7 +286,7 @@ class AdoptionServiceTest {
     }
 
     /**
-     * verifică metoda {@code deleteAdoption} atunci când înregistrarea nu există și este aruncată excepția așteptată
+     * verifica metoda {@code deleteAdoption} atunci cand inregistrarea nu exista si este aruncata exceptia asteptata
      */
     @Test
     @DisplayName("deleteAdoption - ID inexistent arunca exceptie")

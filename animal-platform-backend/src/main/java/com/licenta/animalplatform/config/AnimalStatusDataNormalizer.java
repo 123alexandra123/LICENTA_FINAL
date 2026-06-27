@@ -7,7 +7,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 /**
- * corectează la pornirea aplicației valorile mai vechi ale statusurilor animalelor, astfel încât baza de date să folosească aceeași convenție peste tot
+ * corecteaza la pornirea aplicatiei valorile mai vechi ale statusurilor animalelor, astfel incat baza de date sa foloseasca aceeasi conventie peste tot
  */
 @Component
 public class AnimalStatusDataNormalizer implements CommandLineRunner {
@@ -16,14 +16,18 @@ public class AnimalStatusDataNormalizer implements CommandLineRunner {
     private final AnimalService animalService;
 
     /**
-     * construiește o instanță de AnimalStatusDataNormalizer și inițializează datele de care aceasta are nevoie
+     * construieste normalizatorul care foloseste serviciul de animale pentru corectarea statusurilor vechi
+     *
+     * @param animalService serviciul care stie sa normalizeze statusurile animalelor din baza de date
      */
     public AnimalStatusDataNormalizer(AnimalService animalService) {
         this.animalService = animalService;
     }
 
     /**
-     * rulează normalizarea datelor imediat după inițializarea aplicației
+     * ruleaza normalizarea datelor imediat dupa initializarea aplicatiei
+     *
+     * @param args argumentele primite la pornirea aplicatiei, nefolosite aici
      */
     @Override
     public void run(String... args) {

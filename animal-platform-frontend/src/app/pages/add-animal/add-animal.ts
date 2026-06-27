@@ -9,7 +9,7 @@ import { Animal } from '../../models/animal.model';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { resolveBackendUrl } from '../../config/api.config';
 
-/** gestionează formularul prin care administratorul adaugă animale noi */
+/** gestioneaza formularul prin care administratorul adauga animale noi */
 @Component({
   selector: 'app-add-animal',
   standalone: true,
@@ -49,11 +49,11 @@ export class AddAnimalComponent implements OnInit {
     private animalService: AnimalService,
     private router: Router
   ) {}
-  /** inițializează datele și abonările necesare componentei */
+  /** initializeaza datele si abonarile necesare componentei */
   ngOnInit(): void {
     this.loadSpeciesOptions();
   }
-  /** încarcă datele pentru load species options */
+  /** incarca datele pentru load species options */
   private loadSpeciesOptions(): void {
     this.animalService.getDistinctSpecies().subscribe({
       next: (species) => {
@@ -66,7 +66,7 @@ export class AddAnimalComponent implements OnInit {
       }
     });
   }
-  /** gestionează pasul sync species selection din fluxul componentei */
+  /** gestioneaza pasul sync species selection din fluxul componentei */
   private syncSpeciesSelection(): void {
     const normalizedCurrent = this.normalizeSpeciesValue(this.animal.species);
 
@@ -94,7 +94,11 @@ export class AddAnimalComponent implements OnInit {
     this.animal.species = '';
     this.customSpecies = '';
   }
-  /** tratează evenimentul on species selection change */
+  /**
+   * trateaza evenimentul on species selection change
+   *
+   * @param selected valoarea selectata de utilizator
+   */
   onSpeciesSelectionChange(selected: string): void {
     this.selectedSpecies = selected;
 
@@ -106,16 +110,29 @@ export class AddAnimalComponent implements OnInit {
     this.customSpecies = '';
     this.animal.species = selected;
   }
-  /** tratează evenimentul on custom species change */
+  /**
+   * trateaza evenimentul on custom species change
+   *
+   * @param value valoarea care trebuie curatata sau formatata
+   */
   onCustomSpeciesChange(value: string): void {
     this.customSpecies = value;
     this.animal.species = this.normalizeSpeciesValue(value);
   }
-  /** gestionează pasul normalize species value din fluxul componentei */
+  /**
+   * gestioneaza pasul normalize species value din fluxul componentei
+   *
+   * @param value valoarea care trebuie curatata sau formatata
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private normalizeSpeciesValue(value: string): string {
     return (value || '').trim().replace(/\s+/g, ' ');
   }
-  /** gestionează pasul resolve species for save din fluxul componentei */
+  /**
+   * gestioneaza pasul resolve species for save din fluxul componentei
+   *
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private resolveSpeciesForSave(): string {
     if (this.selectedSpecies === this.customSpeciesValue) {
       return this.normalizeSpeciesValue(this.customSpecies);
@@ -123,7 +140,11 @@ export class AddAnimalComponent implements OnInit {
 
     return this.normalizeSpeciesValue(this.selectedSpecies);
   }
-  /** tratează evenimentul on file selected */
+  /**
+   * trateaza evenimentul on file selected
+   *
+   * @param event evenimentul declansat din interfata
+   */
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (file) {
@@ -150,12 +171,15 @@ export class AddAnimalComponent implements OnInit {
       reader.readAsDataURL(file);
     }
   }
-  /** gestionează pasul remove image din fluxul componentei */
+  /** gestioneaza pasul remove image din fluxul componentei */
   removeImage(): void {
     this.selectedFile = null;
     this.imagePreview = null;
   }
 
+  /**
+   * valideaza formularul, incarca imaginea daca exista si salveaza animalul in backend
+   */
   async saveAnimal(): Promise<void> {
     const resolvedSpecies = this.resolveSpeciesForSave();
 
@@ -212,7 +236,7 @@ export class AddAnimalComponent implements OnInit {
       this.loading = false;
     }
   }
-  /** verifică permisiunea pentru cancel */
+  /** verifica permisiunea pentru cancel */
   cancel(): void {
     this.router.navigate(['/animals']);
   }

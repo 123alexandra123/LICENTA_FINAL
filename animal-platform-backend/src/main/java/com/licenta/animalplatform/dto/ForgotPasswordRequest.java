@@ -1,20 +1,24 @@
 package com.licenta.animalplatform.dto;
 
 /**
- * conține adresa de e-mail pentru care se solicită recuperarea parolei
+ * contine adresa de e-mail pentru care se solicita recuperarea parolei
  */
 public class ForgotPasswordRequest {
     private String email;
 
     /**
-     * oferă acces la adresa de e-mail din această înregistrare
+     * ofera acces la adresa de e-mail pentru recuperarea parolei
+     *
+     * @return adresa de e-mail pentru care se cere resetarea parolei
      */
     public String getEmail() {
         return email;
     }
 
     /**
-     * actualizează adresa de e-mail pentru această înregistrare
+     * actualizeaza adresa de e-mail pentru recuperarea parolei
+     *
+     * @param email adresa de e-mail trimisa din formular
      */
     public void setEmail(String email) {
         this.email = email;

@@ -1,4 +1,4 @@
-/** pornește aplicația angular și atașează configurația principală */
+/** porneste aplicatia angular si ataseaza configuratia principala */
 
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';

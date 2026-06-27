@@ -1,4 +1,4 @@
-/** verifică cererile HTTP și tratarea erorilor din serviciul pentru adopții */
+/** verifica cererile HTTP si tratarea erorilor din serviciul pentru adoptii */
 
 import { TestBed } from '@angular/core/testing';
 import {

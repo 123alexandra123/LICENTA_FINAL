@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * testează prin MockMvc înregistrarea, autentificarea și recuperarea parolei
+ * testeaza prin MockMvc inregistrarea, autentificarea si recuperarea parolei
  */
 @WebMvcTest(AuthController.class)
 @Import({SecurityConfig.class, TestSecurityBeans.class})
@@ -58,7 +58,7 @@ class AuthControllerTest {
     private User savedUser;
 
     /**
-     * pregătește obiectele simulate și datele curate folosite înaintea fiecărui test
+     * pregateste obiectele simulate si datele curate folosite inaintea fiecarui test
      */
     @BeforeEach
     void setUp() {
@@ -79,7 +79,7 @@ class AuthControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/register - înregistrare reușită întoarce 200 cu token
+     * verifica scenariul HTTP: POST /api/auth/register - inregistrare reusita intoarce 200 cu token
      */
     @Test
     @DisplayName("POST /api/auth/register - inregistrare reusita returneaza 200 cu token")
@@ -98,7 +98,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/register - username deja existent întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/register - username deja existent intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/register - username deja existent returneaza 400")
@@ -113,7 +113,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/register - email deja existent întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/register - email deja existent intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/register - email deja existent returneaza 400")
@@ -129,7 +129,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/register - username lipsa întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/register - username lipsa intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/register - username lipsa returneaza 400")
@@ -144,7 +144,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/register - parola lipsa întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/register - parola lipsa intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/register - parola lipsa returneaza 400")
@@ -159,7 +159,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/register - email lipsa întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/register - email lipsa intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/register - email lipsa returneaza 400")
@@ -175,7 +175,7 @@ class AuthControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/login - autentificare reușită întoarce 200 cu token
+     * verifica scenariul HTTP: POST /api/auth/login - autentificare reusita intoarce 200 cu token
      */
     @Test
     @DisplayName("POST /api/auth/login - autentificare reusita returneaza 200 cu token")
@@ -195,7 +195,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/login - email inexistent întoarce 401
+     * verifica scenariul HTTP: POST /api/auth/login - email inexistent intoarce 401
      */
     @Test
     @DisplayName("POST /api/auth/login - email inexistent returneaza 401")
@@ -212,7 +212,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/login - body gol întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/login - body gol intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/login - body gol returneaza 400")
@@ -226,7 +226,7 @@ class AuthControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/forgot-password - email valid întoarce mesaj generic
+     * verifica scenariul HTTP: POST /api/auth/forgot-password - email valid intoarce mesaj generic
      */
     @Test
     @DisplayName("POST /api/auth/forgot-password - email valid returneaza mesaj generic")
@@ -244,7 +244,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/forgot-password - email lipsa întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/forgot-password - email lipsa intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/forgot-password - email lipsa returneaza 400")
@@ -261,7 +261,7 @@ class AuthControllerTest {
 
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/reset-password - token valid întoarce mesaj de succes
+     * verifica scenariul HTTP: POST /api/auth/reset-password - token valid intoarce mesaj de succes
      */
     @Test
     @DisplayName("POST /api/auth/reset-password - token valid returneaza mesaj de succes")
@@ -277,7 +277,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/reset-password - parola prea scurtă întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/reset-password - parola prea scurta intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/reset-password - parola prea scurta returneaza 400")
@@ -293,7 +293,7 @@ class AuthControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/auth/reset-password - token invalid întoarce 400
+     * verifica scenariul HTTP: POST /api/auth/reset-password - token invalid intoarce 400
      */
     @Test
     @DisplayName("POST /api/auth/reset-password - token invalid returneaza 400")

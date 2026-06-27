@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 /**
- * gestionează înregistrarea, autentificarea și recuperarea accesului la cont
+ * gestioneaza inregistrarea, autentificarea si recuperarea accesului la cont
  */
 @RestController
 @RequestMapping("/api/auth")
@@ -35,7 +35,10 @@ public class AuthController {
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     /**
-     * validează datele primite și creează un cont nou
+     * valideaza datele primite din formular si creeaza un cont nou de utilizator
+     *
+     * @param request datele completate la inregistrare, precum nume, e-mail, parola si informatii de profil
+     * @return raspuns cu tokenul jwt si utilizatorul creat, sau mesaj de eroare daca datele nu sunt valide
      */
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
@@ -80,7 +83,10 @@ public class AuthController {
     }
 
     /**
-     * verifică datele de autentificare și întoarce tokenul necesar cererilor ulterioare
+     * verifica datele de autentificare si intoarce tokenul necesar cererilor ulterioare
+     *
+     * @param request e-mailul si parola introduse in formularul de login
+     * @return raspuns cu tokenul jwt si datele utilizatorului, sau mesaj de eroare daca autentificarea esueaza
      */
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
@@ -101,7 +107,9 @@ public class AuthController {
     }
 
     /**
-     * confirmă că serviciul de autentificare este disponibil
+     * confirma ca serviciul de autentificare este disponibil
+     *
+     * @return mesaj simplu care arata ca backend-ul raspunde
      */
     @GetMapping("/health")
     public ResponseEntity<String> healthCheck() {
@@ -109,7 +117,10 @@ public class AuthController {
     }
 
     /**
-     * inițiază recuperarea parolei pentru adresa de e-mail primită
+     * initiaza recuperarea parolei pentru adresa de e-mail primita
+     *
+     * @param request adresa de e-mail pentru care se cere trimiterea linkului de resetare
+     * @return mesaj generic de confirmare, fara a dezvalui daca adresa exista in sistem
      */
     @PostMapping("/forgot-password")
     public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordRequest request) {
@@ -126,7 +137,10 @@ public class AuthController {
     }
 
     /**
-     * validează tokenul de recuperare și salvează parola nouă
+     * valideaza tokenul de recuperare si salveaza parola noua
+     *
+     * @param request tokenul de resetare si parola noua aleasa de utilizator
+     * @return mesaj de confirmare daca parola a fost schimbata, sau mesaj de eroare daca tokenul nu este valid
      */
     @PostMapping("/reset-password")
     public ResponseEntity<?> resetPassword(@RequestBody ResetPasswordRequest request) {

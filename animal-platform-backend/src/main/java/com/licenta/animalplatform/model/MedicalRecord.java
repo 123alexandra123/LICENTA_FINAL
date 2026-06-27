@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 /**
- * păstrează informațiile unei consultații și recomandările medicale asociate unui animal
+ * pastreaza informatiile unei consultatii si recomandarile medicale asociate unui animal
  */
 @Entity
 @Table(name = "medical_records")
@@ -53,7 +53,7 @@ public class MedicalRecord {
     private Double aiConfidence;
 
     /**
-     * construiește o instanță de MedicalRecord și inițializează datele de care aceasta are nevoie
+     * construieste o instanta de MedicalRecord si initializeaza datele de care aceasta are nevoie
      */
     public MedicalRecord() {
         this.recordDate = LocalDateTime.now();
@@ -61,210 +61,270 @@ public class MedicalRecord {
     }
 
     /**
-     * oferă acces la identificatorul din această înregistrare
+     * ofera acces la identificatorul din aceasta inregistrare
+     *
+     * @return id-ul fisei medicale din baza de date
      */
     public Long getId() {
         return id;
     }
 
     /**
-     * actualizează identificatorul pentru această înregistrare
+     * actualizeaza identificatorul pentru aceasta inregistrare
+     *
+     * @param id id-ul fisei medicale primit din baza de date
      */
     public void setId(Long id) {
         this.id = id;
     }
 
     /**
-     * oferă acces la identificatorul animalului din această înregistrare
+     * ofera acces la identificatorul animalului din aceasta inregistrare
+     *
+     * @return id-ul animalului pentru care este creata fisa
      */
     public Long getAnimalId() {
         return animalId;
     }
 
     /**
-     * actualizează identificatorul animalului pentru această înregistrare
+     * actualizeaza identificatorul animalului pentru aceasta inregistrare
+     *
+     * @param animalId id-ul animalului pentru care se salveaza fisa
      */
     public void setAnimalId(Long animalId) {
         this.animalId = animalId;
     }
 
     /**
-     * oferă acces la identificatorul medicului veterinar din această înregistrare
+     * ofera acces la identificatorul medicului veterinar din aceasta inregistrare
+     *
+     * @return id-ul medicului veterinar care completeaza fisa
      */
     public Integer getVetId() {
         return vetId;
     }
 
     /**
-     * actualizează identificatorul medicului veterinar pentru această înregistrare
+     * actualizeaza identificatorul medicului veterinar pentru aceasta inregistrare
+     *
+     * @param vetId id-ul medicului veterinar asociat fisei
      */
     public void setVetId(Integer vetId) {
         this.vetId = vetId;
     }
 
     /**
-     * oferă acces la data înregistrării din această înregistrare
+     * ofera acces la data inregistrarii din aceasta inregistrare
+     *
+     * @return data si ora la care a fost creata fisa medicala
      */
     public LocalDateTime getRecordDate() {
         return recordDate;
     }
 
     /**
-     * actualizează data înregistrării pentru această înregistrare
+     * actualizeaza data inregistrarii pentru aceasta inregistrare
+     *
+     * @param recordDate data si ora care trebuie salvate pentru fisa
      */
     public void setRecordDate(LocalDateTime recordDate) {
         this.recordDate = recordDate;
     }
 
     /**
-     * oferă acces la tipul înregistrării din această înregistrare
+     * ofera acces la tipul inregistrarii din aceasta inregistrare
+     *
+     * @return tipul fisei, de exemplu consultatie, vaccin sau control
      */
     public String getRecordType() {
         return recordType;
     }
 
     /**
-     * actualizează tipul înregistrării pentru această înregistrare
+     * actualizeaza tipul inregistrarii pentru aceasta inregistrare
+     *
+     * @param recordType tipul fisei medicale completate
      */
     public void setRecordType(String recordType) {
         this.recordType = recordType;
     }
 
     /**
-     * oferă acces la simptomele din această înregistrare
+     * ofera acces la simptomele din aceasta inregistrare
+     *
+     * @return simptomele observate la animal
      */
     public String getSymptoms() {
         return symptoms;
     }
 
     /**
-     * actualizează simptomele pentru această înregistrare
+     * actualizeaza simptomele pentru aceasta inregistrare
+     *
+     * @param symptoms simptomele care trebuie trecute in fisa
      */
     public void setSymptoms(String symptoms) {
         this.symptoms = symptoms;
     }
 
     /**
-     * oferă acces la diagnosticul din această înregistrare
+     * ofera acces la diagnosticul din aceasta inregistrare
+     *
+     * @return diagnosticul notat pentru animal
      */
     public String getDiagnosis() {
         return diagnosis;
     }
 
     /**
-     * actualizează diagnosticul pentru această înregistrare
+     * actualizeaza diagnosticul pentru aceasta inregistrare
+     *
+     * @param diagnosis diagnosticul care trebuie salvat in fisa
      */
     public void setDiagnosis(String diagnosis) {
         this.diagnosis = diagnosis;
     }
 
     /**
-     * oferă acces la tratamentul din această înregistrare
+     * ofera acces la tratamentul din aceasta inregistrare
+     *
+     * @return tratamentul recomandat pentru animal
      */
     public String getTreatment() {
         return treatment;
     }
 
     /**
-     * actualizează tratamentul pentru această înregistrare
+     * actualizeaza tratamentul pentru aceasta inregistrare
+     *
+     * @param treatment tratamentul care trebuie salvat in fisa
      */
     public void setTreatment(String treatment) {
         this.treatment = treatment;
     }
 
     /**
-     * oferă acces la observațiile din această înregistrare
+     * ofera acces la observatiile din aceasta inregistrare
+     *
+     * @return observatiile suplimentare notate de medic
      */
     public String getNotes() {
         return notes;
     }
 
     /**
-     * actualizează observațiile pentru această înregistrare
+     * actualizeaza observatiile pentru aceasta inregistrare
+     *
+     * @param notes observatiile suplimentare care trebuie salvate
      */
     public void setNotes(String notes) {
         this.notes = notes;
     }
 
     /**
-     * oferă acces la temperatura din această înregistrare
+     * ofera acces la temperatura din aceasta inregistrare
+     *
+     * @return temperatura animalului, daca a fost completata
      */
     public Double getTemperature() {
         return temperature;
     }
 
     /**
-     * actualizează temperatura pentru această înregistrare
+     * actualizeaza temperatura pentru aceasta inregistrare
+     *
+     * @param temperature temperatura animalului care trebuie salvata
      */
     public void setTemperature(Double temperature) {
         this.temperature = temperature;
     }
 
     /**
-     * oferă acces la greutatea din această înregistrare
+     * ofera acces la greutatea din aceasta inregistrare
+     *
+     * @return greutatea animalului, daca a fost completata
      */
     public Double getWeight() {
         return weight;
     }
 
     /**
-     * actualizează greutatea pentru această înregistrare
+     * actualizeaza greutatea pentru aceasta inregistrare
+     *
+     * @param weight greutatea animalului care trebuie salvata
      */
     public void setWeight(Double weight) {
         this.weight = weight;
     }
 
     /**
-     * oferă acces la medicamentele recomandate din această înregistrare
+     * ofera acces la medicamentele recomandate din aceasta inregistrare
+     *
+     * @return medicamentele recomandate pentru animal
      */
     public String getMedications() {
         return medications;
     }
 
     /**
-     * actualizează medicamentele recomandate pentru această înregistrare
+     * actualizeaza medicamentele recomandate pentru aceasta inregistrare
+     *
+     * @param medications lista sau descrierea medicamentelor recomandate
      */
     public void setMedications(String medications) {
         this.medications = medications;
     }
 
     /**
-     * oferă acces la data următoarei consultații din această înregistrare
+     * ofera acces la data urmatoarei consultatii din aceasta inregistrare
+     *
+     * @return data urmatoarei vizite, daca a fost stabilita
      */
     public LocalDateTime getNextVisitDate() {
         return nextVisitDate;
     }
 
     /**
-     * actualizează data următoarei consultații pentru această înregistrare
+     * actualizeaza data urmatoarei consultatii pentru aceasta inregistrare
+     *
+     * @param nextVisitDate data la care animalul ar trebui sa revina la control
      */
     public void setNextVisitDate(LocalDateTime nextVisitDate) {
         this.nextVisitDate = nextVisitDate;
     }
 
     /**
-     * oferă acces la originea automată a diagnosticului din această înregistrare
+     * ofera acces la originea automata a diagnosticului din aceasta inregistrare
+     *
+     * @return true daca diagnosticul provine din analiza AI, altfel false
      */
     public Boolean getIsAiDiagnosis() {
         return isAiDiagnosis;
     }
 
     /**
-     * actualizează originea automată a diagnosticului pentru această înregistrare
+     * actualizeaza originea automata a diagnosticului pentru aceasta inregistrare
+     *
+     * @param isAiDiagnosis true daca diagnosticul a fost generat cu ajutorul AI, altfel false
      */
     public void setIsAiDiagnosis(Boolean isAiDiagnosis) {
         this.isAiDiagnosis = isAiDiagnosis;
     }
 
     /**
-     * oferă acces la gradul de încredere al diagnosticului AI din această înregistrare
+     * ofera acces la gradul de incredere al diagnosticului AI din aceasta inregistrare
+     *
+     * @return scorul de incredere al diagnosticului AI, daca exista
      */
     public Double getAiConfidence() {
         return aiConfidence;
     }
 
     /**
-     * actualizează gradul de încredere al diagnosticului AI pentru această înregistrare
+     * actualizeaza gradul de incredere al diagnosticului AI pentru aceasta inregistrare
+     *
+     * @param aiConfidence scorul de incredere care trebuie salvat pentru diagnosticul AI
      */
     public void setAiConfidence(Double aiConfidence) {
         this.aiConfidence = aiConfidence;

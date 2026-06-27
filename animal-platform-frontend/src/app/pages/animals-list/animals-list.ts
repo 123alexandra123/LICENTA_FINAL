@@ -11,7 +11,7 @@ import { Animal } from '../../models/animal.model';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { debounceTime, Subject, Subscription, interval } from 'rxjs';
 
-/** afișează dashboardul de animale și aplică filtrele de căutare */
+/** afiseaza dashboardul de animale si aplica filtrele de cautare */
 @Component({
   selector: 'app-animals-list',
   standalone: true,
@@ -38,7 +38,10 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
 
   filterPopupOpen: boolean = false;
 
+  /** schimba vizibilitatea panoului de filtre */
   toggleFilterPopup(): void { this.filterPopupOpen = !this.filterPopupOpen; }
+
+  /** inchide panoul de filtre */
   closeFilterPopup(): void  { this.filterPopupOpen = false; }
 
   get activeFilterCount(): number {
@@ -70,7 +73,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     private adoptionService: AdoptionService,
     private route: ActivatedRoute
   ) {}
-  /** inițializează datele și abonările necesare componentei */
+  /** initializeaza datele si abonarile necesare componentei */
   ngOnInit(): void {
     window.scrollTo(0, 0);
 
@@ -114,7 +117,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       this.applyFilters();
     });
   }
-  /** încarcă datele pentru load pending adoption requests */
+  /** incarca datele pentru load pending adoption requests */
   loadPendingAdoptionRequests(): void {
     this.adoptionService.getAllAdoptions().subscribe({
       next: (adoptions) => {
@@ -129,11 +132,16 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       error: (err) => console.error('Error loading adoption requests:', err)
     });
   }
-  /** gestionează pasul has adoption request din fluxul componentei */
+  /**
+   * gestioneaza pasul has adoption request din fluxul componentei
+   *
+   * @param animalId id-ul animalului pentru care se incarca datele
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   hasAdoptionRequest(animalId: number): boolean {
     return this.animalsWithPendingRequests.has(animalId);
   }
-  /** încarcă animalele folosind filtrele curente */
+  /** incarca animalele folosind filtrele curente */
   loadAnimals(): void {
     this.loading = true;
 
@@ -150,11 +158,11 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** tratează evenimentul on filter change */
+  /** trateaza evenimentul on filter change */
   onFilterChange(): void {
     this.searchSubject.next();
   }
-  /** resetează filtrele la valorile inițiale */
+  /** reseteaza filtrele la valorile initiale */
   clearFilters(): void {
     this.filters = {
       species: '',
@@ -168,7 +176,11 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     sessionStorage.removeItem(this.FILTERS_KEY);
     this.applyFilters();
   }
-  /** aplică filtrele selectate și actualizează lista afișată */
+  /**
+   * aplica filtrele selectate si actualizeaza lista afisata
+   *
+   * @param resetPage arata daca paginarea trebuie resetata dupa filtrare
+   */
   applyFilters(resetPage: boolean = true): void {
     const query = this.filters.query.trim().toLowerCase();
     const species = this.filters.species.trim().toLowerCase();
@@ -236,7 +248,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
         .filter((species) => species.length > 0)
     )].sort((a, b) => a.localeCompare(b));
   }
-  /** trece la pagina următoare dacă aceasta există */
+  /** trece la pagina urmatoare daca aceasta exista */
   nextPage(): void {
     if (this.currentPage < this.totalPages) {
       this.currentPage += 1;
@@ -244,7 +256,7 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
-  /** revine la pagina anterioară dacă aceasta există */
+  /** revine la pagina anterioara daca aceasta exista */
   previousPage(): void {
     if (this.currentPage > 1) {
       this.currentPage -= 1;
@@ -252,7 +264,12 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
-  /** formatează vârsta animalului pentru afișare */
+  /**
+   * formateaza varsta animalului pentru afisare
+   *
+   * @param ageInMonths valoarea ageInMonths primita de metoda
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   getAgeDisplay(ageInMonths: number | undefined): string {
     if (!ageInMonths) return 'Unknown';
     if (ageInMonths < 12) {
@@ -262,11 +279,20 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     const months = ageInMonths % 12;
     return months > 0 ? `${years}y ${months}m` : `${years} years`;
   }
-  /** alege clasa css potrivită stării animalului */
+  /**
+   * alege clasa css potrivita starii animalului
+   *
+   * @param status statusul folosit pentru afisare sau filtrare
+   * @return clasa CSS folosita pentru afisare
+   */
   getStatusClass(status: string): string {
     return status.toLowerCase().replace(/\s+/g, '-');
   }
-  /** tratează evenimentul on animal image error */
+  /**
+   * trateaza evenimentul on animal image error
+   *
+   * @param event evenimentul declansat din interfata
+   */
   onAnimalImageError(event: Event): void {
     const img = event.target as HTMLImageElement;
     if (!img || img.src.includes(this.defaultAnimalImageUrl)) {
@@ -274,11 +300,15 @@ export class AnimalsListComponent implements OnInit, OnDestroy {
     }
     img.src = this.defaultAnimalImageUrl;
   }
-  /** verifică dacă utilizatorul poate modifica înregistrarea */
+  /**
+   * verifica daca utilizatorul poate modifica inregistrarea
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   canEdit(): boolean {
     return this.userRole === 'ADMIN';
   }
-  /** eliberează abonările și resursele folosite de componentă */
+  /** elibereaza abonarile si resursele folosite de componenta */
   ngOnDestroy(): void {
     this.adoptionPollSubscription?.unsubscribe();
   }

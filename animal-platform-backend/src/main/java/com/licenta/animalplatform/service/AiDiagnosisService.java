@@ -17,7 +17,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * pregătește cererea pentru modelul medical și adaptează răspunsul acestuia la formatul folosit de aplicație
+ * pregateste cererea pentru modelul medical si adapteaza raspunsul acestuia la formatul folosit de aplicatie
  */
 @Service
 public class AiDiagnosisService {
@@ -37,7 +37,7 @@ public class AiDiagnosisService {
     private boolean useFallbackOnError;
 
     /**
-     * construiește o instanță de AiDiagnosisService și inițializează datele de care aceasta are nevoie
+     * construieste serviciul care comunica prin HTTP cu modelul AI local
      */
     public AiDiagnosisService() {
         this.httpClient = HttpClient.newBuilder()
@@ -47,7 +47,10 @@ public class AiDiagnosisService {
     }
 
     /**
-     * trimite simptomele către serviciul de analiză și întoarce rezultatul într-un format ușor de afișat
+     * trimite simptomele catre serviciul de analiza si intoarce rezultatul intr-un format usor de afisat
+     *
+     * @param request datele medicale introduse pentru animal
+     * @return diagnosticul orientativ primit de la model sau raspunsul de rezerva daca serviciul AI nu raspunde
      */
     public AiDiagnosisResponse diagnose(AiDiagnosisRequest request) {
         try {
@@ -66,7 +69,10 @@ public class AiDiagnosisService {
     }
 
     /**
-     * trimite datele către serviciul modelului AI și transformă răspunsul primit
+     * trimite datele catre serviciul modelului AI si transforma raspunsul primit
+     *
+     * @param request datele care trebuie trimise catre endpoint-ul Python al modelului
+     * @return raspunsul modelului transformat in obiectul folosit de backend
      */
     private AiDiagnosisResponse callMlApi(AiDiagnosisRequest request) throws Exception {
 
@@ -102,7 +108,10 @@ public class AiDiagnosisService {
     }
 
     /**
-     * construiește un răspuns prudent atunci când serviciul modelului nu poate fi contactat
+     * construieste un raspuns prudent atunci cand serviciul modelului nu poate fi contactat
+     *
+     * @param request datele medicale folosite pentru aplicarea regulilor simple de rezerva
+     * @return un diagnostic orientativ generat local, fara apel catre modelul AI
      */
     private AiDiagnosisResponse fallbackDiagnosis(AiDiagnosisRequest request) {
         String symptoms = request.getSymptoms().toLowerCase();

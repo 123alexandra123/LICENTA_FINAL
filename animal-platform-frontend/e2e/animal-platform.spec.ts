@@ -1,8 +1,12 @@
-/** verifică în browser traseele esențiale ale aplicației folosind răspunsuri backend controlate */
+/** verifica in browser traseele esentiale ale aplicatiei folosind raspunsuri backend controlate */
 
 import { expect, test } from '@playwright/test';
 
-/** pregătește răspunsuri stabile pentru API, astfel încât testele să nu depindă de servicii externe */
+/**
+ * pregateste raspunsuri stabile pentru API, astfel incat testele sa nu depinda de servicii externe
+ *
+ * @param page pagina Playwright pe care se configureaza raspunsurile simulate
+ */
 async function mockBackend(page: import('@playwright/test').Page) {
   await page.route('http://localhost:8080/api/animals**', async route => {
     if (route.request().method() === 'GET') {

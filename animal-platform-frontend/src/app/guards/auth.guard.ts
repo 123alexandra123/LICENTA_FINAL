@@ -1,16 +1,21 @@
-/** protejează rutele în funcție de autentificare și rol */
+/** protejeaza rutele in functie de autentificare si rol */
 
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { CanActivateFn } from '@angular/router';
-/** expune configurația authGuard folosită de aplicație */
+/**
+ * expune configuratia authGuard folosita de aplicatie
+ *
+ * @param route ruta Angular pentru care se verifica accesul
+ * @param state starea navigarii folosita la decizia de acces
+ */
 export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
 
 
   const token = sessionStorage.getItem('jwtToken');
   const currentUser = sessionStorage.getItem('currentUser');
-  /** gestionează pasul if din fluxul componentei */
+  /** gestioneaza pasul if din fluxul componentei */
   if (token && currentUser) {
     return true;
   }
@@ -19,14 +24,19 @@ export const authGuard: CanActivateFn = (route, state) => {
   router.navigate(['/login']);
   return false;
 };
-/** expune configurația loginGuard folosită de aplicație */
+/**
+ * expune configuratia loginGuard folosita de aplicatie
+ *
+ * @param route ruta Angular pentru care se verifica accesul
+ * @param state starea navigarii folosita la decizia de acces
+ */
 export const loginGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
 
 
   const token = sessionStorage.getItem('jwtToken');
   const currentUser = sessionStorage.getItem('currentUser');
-  /** gestionează pasul if din fluxul componentei */
+  /** gestioneaza pasul if din fluxul componentei */
   if (token && currentUser) {
     router.navigate(['/main-page']);
     return false;
@@ -34,11 +44,16 @@ export const loginGuard: CanActivateFn = (route, state) => {
 
   return true;
 };
-/** expune configurația adminGuard folosită de aplicație */
+/**
+ * expune configuratia adminGuard folosita de aplicatie
+ *
+ * @param route ruta Angular pentru care se verifica accesul
+ * @param state starea navigarii folosita la decizia de acces
+ */
 export const adminGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   const currentUser = sessionStorage.getItem('currentUser');
-  /** gestionează pasul if din fluxul componentei */
+  /** gestioneaza pasul if din fluxul componentei */
   if (!currentUser) {
     router.navigate(['/login']);
     return false;
@@ -57,11 +72,16 @@ export const adminGuard: CanActivateFn = (route, state) => {
   router.navigate(['/main-page']);
   return false;
 };
-/** expune configurația vetStaffGuard folosită de aplicație */
+/**
+ * expune configuratia vetStaffGuard folosita de aplicatie
+ *
+ * @param route ruta Angular pentru care se verifica accesul
+ * @param state starea navigarii folosita la decizia de acces
+ */
 export const vetStaffGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   const currentUser = sessionStorage.getItem('currentUser');
-  /** gestionează pasul if din fluxul componentei */
+  /** gestioneaza pasul if din fluxul componentei */
   if (!currentUser) {
     router.navigate(['/login']);
     return false;

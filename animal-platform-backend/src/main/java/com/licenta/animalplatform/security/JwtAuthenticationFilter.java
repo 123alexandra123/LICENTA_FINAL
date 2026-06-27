@@ -16,7 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 /**
- * verifică tokenul JWT al fiecărei cereri și completează contextul de securitate când tokenul este valid
+ * verifica tokenul JWT al fiecarei cereri si completeaza contextul de securitate cand tokenul este valid
  */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -28,7 +28,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private CustomUserDetailsService userDetailsService;
 
     /**
-     * măsoară durata cererii și înregistrează în log rezultatul ei după continuarea lanțului de filtre
+     * verifica headerul Authorization, valideaza tokenul JWT si lasa cererea sa mearga mai departe prin filtre
+     *
+     * @param request cererea HTTP primita de backend
+     * @param response raspunsul HTTP care va fi trimis catre client
+     * @param filterChain lantul de filtre care continua procesarea cererii
      */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)

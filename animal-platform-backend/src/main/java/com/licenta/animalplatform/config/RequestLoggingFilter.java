@@ -12,14 +12,18 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 /**
- * înregistrează informațiile esențiale despre cererile HTTP, fără a păstra date sensibile în loguri
+ * inregistreaza informatiile esentiale despre cererile HTTP, fara a pastra date sensibile in loguri
  */
 @Component
 public class RequestLoggingFilter extends OncePerRequestFilter {
     private static final Logger log = LoggerFactory.getLogger(RequestLoggingFilter.class);
 
     /**
-     * urmărește o cerere HTTP de la intrare până la răspuns și notează în log cât a durat și ce status a primit
+     * urmareste o cerere HTTP de la intrare pana la raspuns si noteaza in log cat a durat si ce status a primit
+     *
+     * @param request cererea HTTP primita de backend
+     * @param response raspunsul HTTP pregatit de backend
+     * @param filterChain lantul de filtre prin care cererea trebuie sa treaca mai departe
      */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -45,7 +49,10 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
     }
 
     /**
-     * decide dacă cererea merită păstrată în log, evitând zgomotul produs de citirile obișnuite
+     * decide daca cererea merita pastrata in log, evitand zgomotul produs de citirile obisnuite
+     *
+     * @param request cererea HTTP verificata inainte de scrierea in log
+     * @return true daca cererea trebuie scrisa in log, altfel false
      */
     private boolean shouldLog(HttpServletRequest request) {
         String method = request.getMethod();
@@ -54,7 +61,10 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
     }
 
     /**
-     * ascunde id-urile numerice din adresă înainte să fie afișate în log
+     * ascunde id-urile numerice din adresa inainte sa fie afisate in log
+     *
+     * @param path adresa cererii HTTP care urmeaza sa fie afisata in log
+     * @return adresa in care id-urile numerice sunt inlocuite cu un text generic
      */
     private String sanitizePath(String path) {
         return path.replaceAll("/\\d+(?=/|$)", "/{id}");

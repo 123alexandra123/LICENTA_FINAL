@@ -1,4 +1,4 @@
-/** verifică dacă pagina de înregistrare este creată corect în mediul de test */
+/** verifica daca pagina de inregistrare este creata corect in mediul de test */
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';

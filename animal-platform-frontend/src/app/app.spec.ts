@@ -1,4 +1,4 @@
-/** verifică inițializarea componentei-rădăcină și spațiul în care sunt afișate rutele aplicației */
+/** verifica initializarea componentei-radacina si spatiul in care sunt afisate rutele aplicatiei */
 
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';

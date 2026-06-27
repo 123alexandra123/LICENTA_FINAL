@@ -30,7 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * verifică regulile de acces pentru diagnosticul AI și fișele medicale
+ * verifica regulile de acces pentru diagnosticul AI si fisele medicale
  */
 @WebMvcTest({AiDiagnosisController.class, MedicalRecordController.class})
 @Import({SecurityConfig.class, TestSecurityBeans.class})
@@ -56,7 +56,7 @@ class SecurityRulesControllerTest {
     private CustomUserDetailsService customUserDetailsService;
 
     /**
-     * verifică scenariul HTTP: POST /api/ai/diagnose - rol VET are acces
+     * verifica scenariul HTTP: POST /api/ai/diagnose - rol VET are acces
      */
     @Test
     @DisplayName("POST /api/ai/diagnose - rol VET are acces")
@@ -81,7 +81,7 @@ class SecurityRulesControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/ai/diagnose - rol USER nu are acces
+     * verifica scenariul HTTP: POST /api/ai/diagnose - rol USER nu are acces
      */
     @Test
     @DisplayName("POST /api/ai/diagnose - rol USER nu are acces")
@@ -95,7 +95,7 @@ class SecurityRulesControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: GET /api/medical-records - utilizator autentificat poate consulta
+     * verifica scenariul HTTP: GET /api/medical-records - utilizator autentificat poate consulta
      */
     @Test
     @DisplayName("GET /api/medical-records - utilizator autentificat poate citi")
@@ -114,7 +114,7 @@ class SecurityRulesControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/medical-records - rol USER nu poate crea fișă medicala
+     * verifica scenariul HTTP: POST /api/medical-records - rol USER nu poate crea fisa medicala
      */
     @Test
     @DisplayName("POST /api/medical-records - rol USER nu poate crea fisa medicala")
@@ -128,7 +128,7 @@ class SecurityRulesControllerTest {
     }
 
     /**
-     * verifică scenariul HTTP: POST /api/medical-records - rol VET poate crea fișă medicala
+     * verifica scenariul HTTP: POST /api/medical-records - rol VET poate crea fisa medicala
      */
     @Test
     @DisplayName("POST /api/medical-records - rol VET poate crea fisa medicala")

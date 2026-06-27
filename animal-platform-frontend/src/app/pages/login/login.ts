@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService, LoginRequest } from '../../services/auth.service';
 
-/** gestionează formularul de autentificare și validarea lui de bază */
+/** gestioneaza formularul de autentificare si validarea lui de baza */
 @Component({
   selector: 'app-login',
   imports: [RouterLink, FormsModule, CommonModule],
@@ -32,7 +32,7 @@ export class Login {
       this.loginData.password = '';
     }, 200);
   }
-  /** validează formularul și trimite datele către serviciul potrivit */
+  /** valideaza formularul si trimite datele catre serviciul potrivit */
   onSubmit(): void {
     if (!this.loginData.email || !this.loginData.password) {
       this.errorMessage = 'Please fill in all fields';
@@ -53,7 +53,7 @@ export class Login {
       }
     });
   }
-  /** schimbă vizibilitatea câmpului de parolă */
+  /** schimba vizibilitatea campului de parola */
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }

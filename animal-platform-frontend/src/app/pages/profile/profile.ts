@@ -11,7 +11,7 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { UiDialogService } from '../../services/ui-dialog.service';
 import { resolveBackendUrl } from '../../config/api.config';
 
-/** gestionează profilul utilizatorului, parola și fotografia de profil */
+/** gestioneaza profilul utilizatorului, parola si fotografia de profil */
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -45,12 +45,12 @@ export class ProfileComponent implements OnInit {
     private router: Router,
     private uiDialog: UiDialogService
   ) {}
-  /** inițializează datele și abonările necesare componentei */
+  /** initializeaza datele si abonarile necesare componentei */
   ngOnInit(): void {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     this.loadUserProfile();
   }
-  /** încarcă datele pentru load user profile */
+  /** incarca datele pentru load user profile */
   loadUserProfile(): void {
     this.loading = true;
 
@@ -84,14 +84,14 @@ export class ProfileComponent implements OnInit {
     };
     this.loading = false;
   }
-  /** comută starea pentru toggle edit mode */
+  /** comuta starea pentru toggle edit mode */
   toggleEditMode(): void {
     this.editMode = !this.editMode;
     if (!this.editMode) {
       this.loadUserProfile();
     }
   }
-  /** gestionează pasul save profile din fluxul componentei */
+  /** gestioneaza pasul save profile din fluxul componentei */
   saveProfile(): void {
     this.error = '';
     this.successMessage = '';
@@ -127,14 +127,14 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-  /** comută starea pentru toggle password change */
+  /** comuta starea pentru toggle password change */
   togglePasswordChange(): void {
     this.showPasswordChange = !this.showPasswordChange;
     this.oldPassword = '';
     this.newPassword = '';
     this.confirmPassword = '';
   }
-  /** gestionează pasul change password din fluxul componentei */
+  /** gestioneaza pasul change password din fluxul componentei */
   changePassword(): void {
     if (this.newPassword !== this.confirmPassword) {
       this.error = 'Passwords do not match';
@@ -172,7 +172,11 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-  /** tratează evenimentul on file selected */
+  /**
+   * trateaza evenimentul on file selected
+   *
+   * @param event evenimentul declansat din interfata
+   */
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (file) {
@@ -213,11 +217,19 @@ export class ProfileComponent implements OnInit {
       });
     }
   }
-  /** construiește adresa sigură pentru fotografia de profil */
+  /**
+   * construieste adresa sigura pentru fotografia de profil
+   *
+   * @return adresa pregatita pentru afisare in interfata
+   */
   getAvatarUrl(): string {
     return this.user.avatar || this.defaultAvatarUrl;
   }
-  /** verifică starea pentru is default avatar */
+  /**
+   * verifica starea pentru is default avatar
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   isDefaultAvatar(): boolean {
 
     return !this.user.avatar ||
@@ -229,6 +241,9 @@ export class ProfileComponent implements OnInit {
            this.user.avatar === resolveBackendUrl('/uploads/avatars/Dog-Face-icon.png');
   }
 
+  /**
+   * confirma stergerea pozei de profil si actualizeaza utilizatorul curent
+   */
   async deleteAvatar(): Promise<void> {
     const shouldDelete = await this.uiDialog.confirm(
       'Are you sure you want to delete your profile photo?',
@@ -261,7 +276,11 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-  /** întoarce valoarea calculată pentru get role badge class */
+  /**
+   * intoarce valoarea calculata pentru get role badge class
+   *
+   * @return clasa CSS folosita pentru afisare
+   */
   getRoleBadgeClass(): string {
     switch (this.user.role) {
       case 'ADMIN': return 'badge-admin';
@@ -270,12 +289,16 @@ export class ProfileComponent implements OnInit {
       default: return 'badge-user';
     }
   }
-  /** închide sesiunea curentă și readuce utilizatorul la starea neautentificată */
+  /** inchide sesiunea curenta si readuce utilizatorul la starea neautentificata */
   logout(): void {
     this.authService.logout();
     this.router.navigate(['/']);
   }
-  /** gestionează pasul sync current user avatar din fluxul componentei */
+  /**
+   * gestioneaza pasul sync current user avatar din fluxul componentei
+   *
+   * @param avatar adresa avatarului care trebuie sincronizata local
+   */
   private syncCurrentUserAvatar(avatar: string): void {
     const currentUser = this.authService.getCurrentUser();
     if (!currentUser) {

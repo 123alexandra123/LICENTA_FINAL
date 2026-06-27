@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * expune operațiile REST folosite pentru trimiterea și administrarea cererilor de adopție
+ * expune operatiile REST folosite pentru trimiterea si administrarea cererilor de adoptie
  */
 @RestController
 @RequestMapping("/api/adoptions")
@@ -27,7 +27,10 @@ public class AdoptionController {
     private AuthenticatedUserService authenticatedUserService;
 
     /**
-     * creează o cerere de adopție nouă după verificarea datelor și a disponibilității animalului
+     * creeaza o cerere de adoptie noua pentru utilizatorul autentificat si seteaza automat starea initiala
+     *
+     * @param adoption datele cererii de adoptie trimise din formular
+     * @return cererea de adoptie salvata, sau conflict daca animalul nu mai poate fi solicitat
      */
     @PostMapping
     public ResponseEntity<Adoption> createAdoptionRequest(@RequestBody Adoption adoption) {
@@ -43,7 +46,9 @@ public class AdoptionController {
     }
 
     /**
-     * întoarce toate cererile de adopție înregistrate
+     * intoarce toate cererile de adoptie inregistrate, doar pentru utilizatorii cu rol de administrator
+     *
+     * @return lista completa a cererilor de adoptie
      */
     @GetMapping
     public ResponseEntity<List<Adoption>> getAllAdoptions() {
@@ -53,7 +58,10 @@ public class AdoptionController {
     }
 
     /**
-     * întoarce cererile de adopție depuse pentru animalul indicat
+     * intoarce cererile de adoptie depuse pentru animalul indicat
+     *
+     * @param animalId identificatorul animalului pentru care se cauta cererile
+     * @return lista cererilor de adoptie asociate animalului
      */
     @GetMapping("/animal/{animalId}")
     public ResponseEntity<List<Adoption>> getAdoptionsByAnimal(@PathVariable Long animalId) {
@@ -63,7 +71,10 @@ public class AdoptionController {
     }
 
     /**
-     * întoarce cererile de adopție trimise de utilizatorul indicat
+     * intoarce cererile de adoptie trimise de utilizatorul indicat
+     *
+     * @param userId identificatorul utilizatorului pentru care se cauta cererile
+     * @return lista cererilor trimise de utilizator
      */
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<Adoption>> getAdoptionsByUser(@PathVariable Integer userId) {
@@ -73,7 +84,10 @@ public class AdoptionController {
     }
 
     /**
-     * filtrează cererile de adopție după starea lor curentă
+     * filtreaza cererile de adoptie dupa starea lor curenta
+     *
+     * @param status starea dupa care se filtreaza cererile, de exemplu pending, approved sau rejected
+     * @return lista cererilor care au statusul indicat
      */
     @GetMapping("/status/{status}")
     public ResponseEntity<List<Adoption>> getAdoptionsByStatus(@PathVariable String status) {
@@ -83,7 +97,10 @@ public class AdoptionController {
     }
 
     /**
-     * caută o cerere de adopție după identificator
+     * cauta o cerere de adoptie dupa identificator si verifica daca utilizatorul are voie sa o vada
+     *
+     * @param id identificatorul cererii de adoptie
+     * @return cererea gasita, sau eroare daca nu exista ori utilizatorul nu are acces
      */
     @GetMapping("/{id}")
     public ResponseEntity<Adoption> getAdoptionById(@PathVariable Long id) {
@@ -97,7 +114,11 @@ public class AdoptionController {
     }
 
     /**
-     * schimbă starea cererii de adopție și păstrează răspunsul oferit solicitantului
+     * schimba starea cererii de adoptie si pastreaza raspunsul oferit solicitantului
+     *
+     * @param id identificatorul cererii de adoptie care trebuie actualizata
+     * @param request datele trimise pentru actualizare, inclusiv statusul nou si mesajul de raspuns
+     * @return cererea de adoptie actualizata, sau not found daca identificatorul nu exista
      */
     @PatchMapping("/{id}")
     public ResponseEntity<Adoption> updateAdoptionStatus(
@@ -115,7 +136,10 @@ public class AdoptionController {
     }
 
     /**
-     * șterge cererea de adopție indicată
+     * sterge cererea de adoptie indicata
+     *
+     * @param id identificatorul cererii de adoptie care trebuie stearsa
+     * @return raspuns fara continut daca stergerea reuseste, sau not found daca cererea nu exista
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAdoption(@PathVariable Long id) {
@@ -128,7 +152,10 @@ public class AdoptionController {
     }
 
     /**
-     * elimină cererile respinse rămase pentru un animal și întoarce numărul lor
+     * elimina cererile respinse ramase pentru un animal si intoarce numarul lor
+     *
+     * @param animalId identificatorul animalului pentru care se curata cererile respinse
+     * @return numarul cererilor respinse care au fost sterse
      */
     @DeleteMapping("/animal/{animalId}/rejected")
     public ResponseEntity<Map<String, Long>> deleteRejectedAdoptionsForAnimal(@PathVariable Long animalId) {

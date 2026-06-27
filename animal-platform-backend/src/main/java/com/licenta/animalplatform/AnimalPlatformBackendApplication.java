@@ -4,13 +4,15 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * punctul de pornire al aplicației Spring Boot pentru platforma de îngrijire și adopție a animalelor
+ * punctul de pornire al aplicatiei Spring Boot pentru platforma de ingrijire si adoptie a animalelor
  */
 @SpringBootApplication
 public class AnimalPlatformBackendApplication {
 
 	/**
-	 * pornește aplicația și inițializează contextul Spring
+	 * porneste aplicatia si initializeaza contextul Spring
+	 *
+	 * @param args argumentele primite de aplicatie la pornire
 	 */
 	public static void main(String[] args) {
 		SpringApplication.run(AnimalPlatformBackendApplication.class, args);

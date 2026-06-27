@@ -1,4 +1,4 @@
-/** definește structura datelor folosite pentru un utilizator în frontend */
+/** defineste structura datelor folosite pentru un utilizator in frontend */
 
 export interface User {
   id?: number;

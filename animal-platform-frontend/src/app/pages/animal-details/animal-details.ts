@@ -17,7 +17,7 @@ import { Subscription, interval } from 'rxjs';
 import { resolveBackendUrl } from '../../config/api.config';
 import { UserService } from '../../services/user.service';
 
-/** gestionează pagina de detalii pentru animal, adopții și fișe medicale */
+/** gestioneaza pagina de detalii pentru animal, adoptii si fise medicale */
 @Component({
   selector: 'app-animal-details',
   standalone: true,
@@ -85,7 +85,7 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     private userService: UserService,
     private uiDialog: UiDialogService
   ) {}
-  /** inițializează datele și abonările necesare componentei */
+  /** initializeaza datele si abonarile necesare componentei */
   ngOnInit(): void {
     window.scrollTo(0, 0);
 
@@ -109,7 +109,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       });
     });
   }
-  /** încarcă animalul și datele auxiliare afișate în pagină */
+  /**
+   * incarca animalul si datele auxiliare afisate in pagina
+   *
+   * @param id identificatorul elementului care trebuie incarcat sau actualizat
+   */
   loadAnimal(id: number): void {
     this.loading = true;
     this.animalService.getAnimalById(id).subscribe({
@@ -141,7 +145,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** gestionează pasul set active tab din fluxul componentei */
+  /**
+   * gestioneaza pasul set active tab din fluxul componentei
+   *
+   * @param tab fila care trebuie afisata in pagina
+   */
   setActiveTab(tab: string): void {
     this.activeTab = this.normalizeTab(tab);
     this.router.navigate([], {
@@ -151,7 +159,12 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       replaceUrl: true,
     });
   }
-  /** gestionează pasul normalize tab din fluxul componentei */
+  /**
+   * gestioneaza pasul normalize tab din fluxul componentei
+   *
+   * @param tab fila care trebuie afisata in pagina
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private normalizeTab(tab: string | null | undefined): string {
     const requested = (tab || 'general').trim();
     const availableTabs = ['general', 'medical'];
@@ -170,7 +183,12 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
 
     return availableTabs.includes(requested) ? requested : 'general';
   }
-  /** formatează vârsta animalului pentru afișare */
+  /**
+   * formateaza varsta animalului pentru afisare
+   *
+   * @param ageInMonths valoarea ageInMonths primita de metoda
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   getAgeDisplay(ageInMonths: number | undefined): string {
     if (!ageInMonths) return 'Unknown';
     if (ageInMonths < 12) {
@@ -180,23 +198,39 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     const months = ageInMonths % 12;
     return months > 0 ? `${years} years ${months} months` : `${years} years`;
   }
-  /** verifică dacă utilizatorul poate modifica înregistrarea */
+  /**
+   * verifica daca utilizatorul poate modifica inregistrarea
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   canEdit(): boolean {
     return this.userRole === 'ADMIN';
   }
-  /** verifică dacă utilizatorul poate șterge înregistrarea */
+  /**
+   * verifica daca utilizatorul poate sterge inregistrarea
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   canDelete(): boolean {
     return this.userRole === 'ADMIN';
   }
-  /** verifică dacă există o sesiune validă în browser */
+  /**
+   * verifica daca exista o sesiune valida in browser
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   isLoggedIn(): boolean {
     return this.authService.isLoggedIn();
   }
-  /** gestionează pasul go to login din fluxul componentei */
+  /** gestioneaza pasul go to login din fluxul componentei */
   goToLogin(): void {
     this.router.navigate(['/login']);
   }
-  /** gestionează pasul silent refresh data din fluxul componentei */
+  /**
+   * gestioneaza pasul silent refresh data din fluxul componentei
+   *
+   * @param id identificatorul elementului care trebuie incarcat sau actualizat
+   */
   silentRefreshData(id: number): void {
     if (this.activeTab === 'adoptions') {
       return;
@@ -221,30 +255,38 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       error: () => {}
     });
   }
-  /** eliberează abonările și resursele folosite de componentă */
+  /** elibereaza abonarile si resursele folosite de componenta */
   ngOnDestroy(): void {
     this.refreshSubscription?.unsubscribe();
     this.fragmentSubscription?.unsubscribe();
   }
-  /** verifică starea pentru is vet */
+  /**
+   * verifica starea pentru is vet
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   isVet(): boolean {
     return this.userRole === 'VET' || this.userRole === 'ADMIN';
   }
-  /** verifică starea pentru is user */
+  /**
+   * verifica starea pentru is user
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   isUser(): boolean {
     return this.userRole === 'USER';
   }
-  /** gestionează pasul enable edit mode din fluxul componentei */
+  /** gestioneaza pasul enable edit mode din fluxul componentei */
   enableEditMode(): void {
     this.isEditMode = true;
     this.editedAnimal = { ...this.animal! };
   }
-  /** verifică permisiunea pentru cancel edit */
+  /** verifica permisiunea pentru cancel edit */
   cancelEdit(): void {
     this.isEditMode = false;
     this.editedAnimal = { ...this.animal! };
   }
-  /** salvează modificările făcute asupra animalului */
+  /** salveaza modificarile facute asupra animalului */
   saveAnimal(): void {
     if (!this.editedAnimal || !this.animal?.id) return;
     this.loading = true;
@@ -264,14 +306,22 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** întoarce valoarea calculată pentru get animal image url */
+  /**
+   * intoarce valoarea calculata pentru get animal image url
+   *
+   * @return adresa pregatita pentru afisare in interfata
+   */
   getAnimalImageUrl(): string {
     if (this.isEditMode) {
       return this.editedAnimal?.imageUrl || this.defaultAnimalImageUrl;
     }
     return this.animal?.imageUrl || this.defaultAnimalImageUrl;
   }
-  /** verifică starea pentru is default animal image */
+  /**
+   * verifica starea pentru is default animal image
+   *
+   * @return true daca verificarea este indeplinita, altfel false
+   */
   isDefaultAnimalImage(): boolean {
     const url = this.isEditMode ? this.editedAnimal?.imageUrl : this.animal?.imageUrl;
     return !url ||
@@ -279,7 +329,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       url === this.defaultAnimalImageUrl ||
       url === '/Dog-Face-icon.png';
   }
-  /** tratează evenimentul on animal image selected */
+  /**
+   * trateaza evenimentul on animal image selected
+   *
+   * @param event evenimentul declansat din interfata
+   */
   onAnimalImageSelected(event: any): void {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -334,6 +388,9 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     event.target.value = '';
   }
 
+  /**
+   * confirma eliminarea pozei animalului si salveaza revenirea la imaginea implicita
+   */
   async removeAnimalImage(): Promise<void> {
     if (!this.animal?.id || this.isDefaultAnimalImage()) return;
 
@@ -366,6 +423,9 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * confirma stergerea animalului si trimite cererea de eliminare catre backend
+   */
   async deleteAnimal(): Promise<void> {
     if (!this.animal?.id) return;
 
@@ -389,7 +449,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** trimite noua stare a animalului către backend */
+  /**
+   * trimite noua stare a animalului catre backend
+   *
+   * @param newStatus statusul nou care trebuie salvat pentru animal
+   */
   changeStatus(newStatus: string): void {
     if (!this.animal?.id) return;
 
@@ -406,6 +470,9 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
   }
 
 
+  /**
+   * deschide formularul de adoptie dupa ce verifica autentificarea si cererile existente
+   */
   async openAdoptionModal(): Promise<void> {
     if (!this.authService.getCurrentUser()) {
       await this.uiDialog.alert(
@@ -427,12 +494,12 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     this.adoptionMessage = '';
     this.showAdoptionModal = true;
   }
-  /** închide secțiunea asociată cu close adoption modal */
+  /** inchide sectiunea asociata cu close adoption modal */
   closeAdoptionModal(): void {
     this.showAdoptionModal = false;
     this.adoptionMessage = '';
   }
-  /** trimite mesajul prin care utilizatorul solicită adopția */
+  /** trimite mesajul prin care utilizatorul solicita adoptia */
   submitAdoptionRequest(): void {
     if (!this.animal?.id || !this.adoptionMessage.trim()) {
       void this.uiDialog.alert('Please provide a message with your adoption request', 'Validation');
@@ -464,7 +531,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** încarcă cererile de adopție asociate animalului */
+  /**
+   * incarca cererile de adoptie asociate animalului
+   *
+   * @param animalId id-ul animalului pentru care se incarca datele
+   */
   loadAdoptionRequests(animalId: number): void {
     if (this.adoptionRequests.length === 0) {
       this.loadingAdoptions = true;
@@ -482,7 +553,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** încarcă datele pentru load adoption request users */
+  /**
+   * incarca datele pentru load adoption request users
+   *
+   * @param requests lista cererilor de adoptie care trebuie analizata
+   */
   private loadAdoptionRequestUsers(requests: Adoption[]): void {
     const userIds = Array.from(new Set(
       requests
@@ -497,7 +572,12 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       });
     });
   }
-  /** întoarce valoarea calculată pentru get adoption requester display */
+  /**
+   * intoarce valoarea calculata pentru get adoption requester display
+   *
+   * @param request cererea de adoptie pentru care se afiseaza informatii
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   getAdoptionRequesterDisplay(request: Adoption): string {
     const user = this.adoptionRequestUsers.get(request.userId);
     if (!user) {
@@ -506,7 +586,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
 
     return user.username;
   }
-  /** încarcă datele pentru load user adoption request */
+  /**
+   * incarca datele pentru load user adoption request
+   *
+   * @param animalId id-ul animalului pentru care se incarca datele
+   */
   loadUserAdoptionRequest(animalId: number): void {
     if (!this.userId) {
       this.userAdoptionRequest = null;
@@ -523,7 +607,13 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** gestionează pasul select current animal adoption request din fluxul componentei */
+  /**
+   * gestioneaza pasul select current animal adoption request din fluxul componentei
+   *
+   * @param requests lista cererilor de adoptie care trebuie analizata
+   * @param animalId id-ul animalului pentru care se incarca datele
+   * @return valoarea gasita sau null daca nu exista una potrivita
+   */
   private selectCurrentAnimalAdoptionRequest(requests: Adoption[], animalId: number): Adoption | null {
     const statusPriority: Record<Adoption['status'], number> = {
       APPROVED: 3,
@@ -543,6 +633,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       })[0] || null;
   }
 
+  /**
+   * aproba o cerere de adoptie dupa confirmarea mesajului trimis catre adoptator
+   *
+   * @param adoptionId id-ul cererii de adoptie care trebuie aprobata
+   */
   async approveAdoption(adoptionId: number | undefined): Promise<void> {
     if (!adoptionId) return;
 
@@ -567,6 +662,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * respinge o cerere de adoptie dupa completarea motivului pentru utilizator
+   *
+   * @param adoptionId id-ul cererii de adoptie care trebuie respinsa
+   */
   async rejectAdoption(adoptionId: number | undefined): Promise<void> {
     if (!adoptionId) return;
 
@@ -590,6 +690,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * revoca aprobarea unei adoptii si readuce cererea in starea de asteptare
+   *
+   * @param adoptionId id-ul cererii de adoptie pentru care se anuleaza aprobarea
+   */
   async revokeApproval(adoptionId: number | undefined): Promise<void> {
     if (!adoptionId) return;
 
@@ -616,6 +721,9 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * sterge cererile de adoptie respinse pentru animalul curent, dupa confirmarea managerului
+   */
   async cleanRejectedAdoptionRequests(): Promise<void> {
     if (!this.animal?.id) return;
 
@@ -644,7 +752,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** gestionează pasul change animal status silent din fluxul componentei */
+  /**
+   * gestioneaza pasul change animal status silent din fluxul componentei
+   *
+   * @param newStatus statusul nou care trebuie salvat pentru animal
+   */
   changeAnimalStatusSilent(newStatus: string): void {
     if (!this.animal?.id) return;
     this.animalService.updateAnimalStatus(this.animal.id, newStatus).subscribe({
@@ -652,7 +764,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       error: (err) => console.error('Error updating animal status:', err)
     });
   }
-  /** încarcă fișele medicale ale animalului */
+  /**
+   * incarca fisele medicale ale animalului
+   *
+   * @param animalId id-ul animalului pentru care se incarca datele
+   */
   loadMedicalRecords(animalId: number): void {
     this.medicalRecordService.getRecordsByAnimal(animalId).subscribe({
       next: (records) => {
@@ -664,7 +780,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       }
     });
   }
-  /** încarcă datele pentru load medical record creators */
+  /**
+   * incarca datele pentru load medical record creators
+   *
+   * @param records lista fiselor medicale care trebuie prelucrata
+   */
   private loadMedicalRecordCreators(records: MedicalRecord[]): void {
     const creatorIds = Array.from(new Set(
       records
@@ -679,7 +799,12 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
       });
     });
   }
-  /** întoarce valoarea calculată pentru get medical record creator display */
+  /**
+   * intoarce valoarea calculata pentru get medical record creator display
+   *
+   * @param record fisa medicala selectata sau afisata
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   getMedicalRecordCreatorDisplay(record: MedicalRecord): string {
     const creator = this.medicalRecordCreators.get(record.vetId);
     if (!creator) {
@@ -689,7 +814,12 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     const fullName = `${creator.firstName || ''} ${creator.lastName || ''}`.trim() || creator.username;
     return `Created by: ${fullName} (${this.getCreatorRoleLabel(creator.role)})`;
   }
-  /** întoarce valoarea calculată pentru get medical record type display */
+  /**
+   * intoarce valoarea calculata pentru get medical record type display
+   *
+   * @param record fisa medicala selectata sau afisata
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   getMedicalRecordTypeDisplay(record: MedicalRecord): string {
     if (record.recordType === 'OTHER' && record.notes?.trim()) {
       return record.notes.trim();
@@ -697,13 +827,22 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
 
     return record.recordType;
   }
-  /** întoarce valoarea calculată pentru get creator role label */
+  /**
+   * intoarce valoarea calculata pentru get creator role label
+   *
+   * @param role rolul folosit pentru filtrare sau verificare
+   * @return textul pregatit pentru afisare sau folosire mai departe
+   */
   private getCreatorRoleLabel(role: string): string {
     if (role === 'ADMIN') return 'Manager';
     if (role === 'VET') return 'Vet';
     return role;
   }
-  /** deschide secțiunea asociată cu open medical modal */
+  /**
+   * deschide sectiunea asociata cu open medical modal
+   *
+   * @param record fisa medicala selectata sau afisata
+   */
   openMedicalModal(record?: MedicalRecord): void {
     if (record) {
       this.editingMedicalRecord = { ...record };
@@ -718,22 +857,30 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     }
     this.showMedicalModal = true;
   }
-  /** închide secțiunea asociată cu close medical modal */
+  /** inchide sectiunea asociata cu close medical modal */
   closeMedicalModal(): void {
     this.showMedicalModal = false;
     this.editingMedicalRecord = null;
   }
-  /** gestionează pasul select medical record din fluxul componentei */
+  /**
+   * gestioneaza pasul select medical record din fluxul componentei
+   *
+   * @param record fisa medicala selectata sau afisata
+   */
   selectMedicalRecord(record: MedicalRecord): void {
     this.selectedMedicalRecord = this.selectedMedicalRecord?.id === record.id ? null : record;
   }
-  /** tratează evenimentul on medical record type change */
+  /**
+   * trateaza evenimentul on medical record type change
+   *
+   * @param recordType tipul fisei medicale selectat in formular
+   */
   onMedicalRecordTypeChange(recordType: MedicalRecord['recordType']): void {
     if (this.editingMedicalRecord && recordType !== 'OTHER') {
       this.editingMedicalRecord.notes = '';
     }
   }
-  /** salvează o fișă medicală nouă sau modificată */
+  /** salveaza o fisa medicala noua sau modificata */
   saveMedicalRecord(): void {
     if (!this.editingMedicalRecord) return;
 
@@ -778,6 +925,11 @@ export class AnimalDetailsComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * confirma stergerea unei fise medicale si trimite cererea catre backend
+   *
+   * @param recordId id-ul fisei medicale care trebuie stearsa
+   */
   async deleteMedicalRecord(recordId: number | undefined): Promise<void> {
     if (!recordId) return;
 
