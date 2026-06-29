@@ -417,6 +417,12 @@ cd ..
 .\.venv\Scripts\python.exe -m pytest TESTS\python -v
 ```
 
+Smoke tests (cu serviciile specificate mai sus pornite):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest TESTS\smoke -v
+```
+
 ```powershell
 cd animal-platform-frontend
 npm run e2e
@@ -428,6 +434,7 @@ Rezumat așteptat:
 Backend Java : 138 passed
 Angular      : 61 success
 Python AI    : 46 passed
+Smoke tests  : 19 passed
 Playwright   : 5 passed
 ```
 

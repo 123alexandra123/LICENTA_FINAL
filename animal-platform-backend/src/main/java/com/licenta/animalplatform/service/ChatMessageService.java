@@ -72,11 +72,11 @@ public class ChatMessageService {
     }
 
     /**
-     * marcheaza mesajul indicat ca fiind citit, doar daca solicitantul are dreptul sa faca asta
+     * marcheaza mesajul ca citit
      *
      * @param messageId identificatorul mesajului care trebuie marcat ca citit
      * @param requesterId identificatorul utilizatorului care cere actualizarea
-     * @param requesterIsAdmin arata daca solicitantul are rol de administrator
+     * @param requesterIsAdmin arata daca utilizatorul are rol de administrator
      */
     public void markAsRead(Long messageId, Integer requesterId, boolean requesterIsAdmin) {
         ChatMessage message = chatMessageRepository.findById(messageId)
